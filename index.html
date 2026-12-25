@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f7f6f3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f7f6f3;--surface:#fff;--sunk:#eeebe5;--line:#e0dbd1;--line2:#c7c0b2;
@@ -32,8 +32,9 @@ html.dark{
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
 h1,h2,h3,h4{margin:0 0 .45em;line-height:1.08;letter-spacing:-.025em;font-weight:500}
-h1{font-size:clamp(42px,6.4vw,84px);font-weight:400;letter-spacing:-.035em}
-h2{font-size:clamp(32px,4.2vw,56px);font-weight:400;letter-spacing:-.03em}
+h1,h2,.disp{font-family:Calistoga,Georgia,serif;font-weight:400;letter-spacing:-.012em}
+h1{font-size:clamp(40px,5.8vw,78px);line-height:1.04}
+h2{font-size:clamp(30px,3.8vw,52px);line-height:1.06}
 h3{font-size:clamp(20px,1.8vw,24px);font-weight:600;letter-spacing:-.015em}
 p{margin:0 0 1em;max-width:64ch}
 a{color:inherit}
@@ -80,7 +81,7 @@ header.scrolled{box-shadow:0 1px 0 var(--line)}
 .mark svg{width:24px;height:24px}
 .brand small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
 .tabs{display:flex;gap:2px;margin:0 auto;height:100%}
-.tabs a{position:relative;display:flex;align-items:center;padding:0 13px;text-decoration:none;font-size:15px;font-weight:500;color:var(--muted);transition:color .2s}
+.tabs a{position:relative;display:flex;align-items:center;padding:0 12px;white-space:nowrap;text-decoration:none;font-size:15px;font-weight:500;color:var(--muted);transition:color .2s}
 .tabs a:hover,.tabs a.on{color:var(--ink)}
 .tabs a::after{content:"";position:absolute;left:13px;right:13px;bottom:16px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .35s var(--ease)}
 .tabs a.on::after{transform:scaleX(1)}
@@ -98,8 +99,8 @@ body.menu-open .overlay{opacity:1;pointer-events:auto}
 .overlay a{font-size:clamp(34px,9vw,52px);letter-spacing:-.03em;text-decoration:none;padding:6px 0;transform:translateY(16px);opacity:0;transition:transform .5s var(--ease),opacity .5s}
 body.menu-open .overlay a{transform:none;opacity:1}
 .overlay a.on{color:var(--accent)}
-@media(max-width:1080px){.tabs{display:none}.burger{display:grid}.hd .btn{display:none}}
-@media(min-width:1081px){.overlay{display:none}}
+@media(max-width:1200px){.tabs{display:none}.burger{display:grid}.hd .btn{display:none}}
+@media(min-width:1201px){.overlay{display:none}}
 
 /* views */
 .view{display:none}
@@ -267,6 +268,38 @@ dialog::backdrop{background:rgb(15 18 23/.5);backdrop-filter:blur(6px)}
 .tli:last-child::before{display:none}
 .tli h3{margin-bottom:4px}
 @media(max-width:560px){.tli{grid-template-columns:28px minmax(0,1fr)}.tli b{grid-column:2;order:-1}.tli .pin{grid-row:1/3}.tli::before{left:6px}}
+
+.giant,.mc .big,.outs b,.cmp .n,.clock span{font-family:Calistoga,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+
+/* horizontal journey */
+.hj{position:relative;background:var(--hjbg,var(--bg));transition:background .7s var(--ease)}
+.hj-pin{position:sticky;top:76px;height:calc(100vh - 76px);height:calc(100dvh - 76px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);overflow:hidden;padding-block:20px}
+.hj-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 30px;width:100%}
+.hj-head h2{margin:0}
+.hj-ctrl{display:flex;align-items:center;gap:10px}
+.hj-ctrl .num{min-width:52px;text-align:center;font-weight:600;color:var(--muted)}
+.hj-ctrl .ib:disabled{opacity:.4;cursor:default}
+.hj-track{display:flex;gap:clamp(14px,2vw,26px);padding:0 max(calc((100vw - 1280px)/2 + 48px),clamp(16px,4vw,48px));will-change:transform}
+.chap{flex:0 0 min(80vw,880px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--surface);border:1px solid var(--line);border-radius:32px;overflow:hidden;height:min(58vh,520px);box-shadow:var(--shadow);transition:transform .6s var(--ease),opacity .6s var(--ease)}
+.hj:not(.native) .chap:not(.act){transform:scale(.95);opacity:.55}
+.chap .ill{position:relative;overflow:hidden}
+.chap .ill svg{position:absolute;inset:0;width:100%;height:100%}
+.chap .ill .season{position:absolute;left:18px;top:18px;background:rgb(255 255 255/.92);color:#16181d;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+.chap .tx{padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+.chap h3{font-family:Calistoga,Georgia,serif;font-weight:400;font-size:clamp(26px,2.8vw,38px);line-height:1.08;margin:0}
+.chap .ph{font-size:14px;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px;margin-top:6px}
+.chap.now .ill .season{background:var(--accent);color:var(--accent-ink)}
+.hj-prog{height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.hj-prog i{display:block;height:100%;width:0;background:var(--ink);border-radius:2px}
+.hj-dots{display:flex;gap:8px;flex-wrap:wrap}
+.hj-dots button{min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);border:1px solid transparent;transition:background .3s,color .3s,border-color .3s}
+.hj-dots button[aria-current=true]{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.hj-foot{display:flex;flex-direction:column;gap:14px}
+.hj.native .hj-pin{position:static;height:auto;padding-block:clamp(48px,8vw,90px)}
+.hj.native .hj-track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:6px;scrollbar-width:none}
+.hj.native .hj-track::-webkit-scrollbar{display:none}
+.hj.native .chap{scroll-snap-align:center;height:auto}
+@media(max-width:760px){.chap{grid-template-columns:1fr;grid-template-rows:200px auto;flex-basis:86vw}}
 
 /* journal */
 .jtool{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
@@ -457,9 +490,18 @@ document.documentElement.classList.add('js');
   </div>
   <div class="wrap" style="padding-bottom:clamp(64px,9vw,140px)">
     <div class="founders" id="founders"></div>
-    <div class="shead" style="margin-top:clamp(64px,8vw,120px)"><h2>Where we are</h2><p class="small" style="margin:0">Milestones are placeholders to update as you go.</p></div>
-    <div class="tl" id="tl"></div>
   </div>
+  <section class="hj" id="hj" aria-label="The road so far">
+    <div class="hj-pin" id="hjpin">
+      <div class="wrap hj-head">
+        <div><h2>The road so far</h2><p class="muted" style="margin:6px 0 0">Keep scrolling. The story moves sideways, one chapter at a time.</p></div>
+        <div class="hj-ctrl"><button class="ib" id="hjprev" aria-label="Previous chapter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="num" id="hjn">1 / 6</span><button class="ib" id="hjnext" aria-label="Next chapter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      </div>
+      <div class="hj-track" id="hjt"></div>
+      <div class="wrap hj-foot"><div class="hj-prog"><i id="hjp"></i></div><div class="hj-dots" id="hjd"></div></div>
+    </div>
+  </section>
+  <div class="wrap" style="padding-block:clamp(40px,6vw,80px) clamp(64px,9vw,140px)"><p class="small" style="margin:0">Chapters marked "In your words" are placeholders for Elijah and Arvin Jay to write.</p></div>
 </section>
 
 <!-- ============ JOURNAL ============ -->
@@ -810,8 +852,39 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.c
 /* ---------- story ---------- */
 $('#founders').innerHTML=[['Elijah','#2f6b4a','E','Space for Elijah\'s own words: what coffee means to him, what recovery has taught him, and the part of the business he loves most.'],['Arvin Jay','#7c2d12','AJ','Space for Arvin Jay\'s own words: why he wanted to build this, what a good morning looks like now, and what he hopes customers feel.']]
  .map(f=>`<div class="fc rv"><div class="mono" style="background:${f[1]}">${f[2]}</div><div><h3 style="font-size:28px;font-weight:500;margin-bottom:2px">${f[0]}</h3><div class="small">Co-founder</div></div><p class="muted" style="margin:0">${f[3]}</p><div class="small" style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line)">Add a real photo here when you have one.</div></div>`).join('');
-$('#tl').innerHTML=[['done','Fall 2026','Picked a name','Steady Ground Co. Something solid to stand on.'],['now','Winter 2026','This website','A first look at the brand, built to share and shape together.'],['','Next','First sample roasts','Finding a roasting partner and cupping until one tastes like home.'],['','Then','Open the shop','Orders, the first giveaway draw and the first Morning Note.']]
- .map(s=>`<div class="tli ${s[0]}"><b>${s[1]}</b><span class="pin"></span><div><h3>${s[2]}</h3><p class="muted" style="margin:0">${s[3]}</p></div></div>`).join('');
+/* horizontal journey */
+const CH=[
+ {s:'Before',t:'The chase',d:'Both of us know what it is to chase the next win, and what it costs the people around you.',ph:'In your words: what the chase looked like for each of you, as much as you want to share.',c:['#e6e2ef','#4b4f7a'],dc:['#1c1b2a','#5b5f8f'],bg:'#ebe7f0',dbg:'#14131c',k:3},
+ {s:'The turn',t:'Choosing to stop',d:'Recovery started with one decision, then the next one, then the one after that.',ph:'In your words: the moment or the person that helped you turn around.',c:['#dde8dc','#2f6b4a'],dc:['#17241b','#3d7a57'],bg:'#e4ece2',dbg:'#111a14',k:3},
+ {s:'Mornings',t:'A ritual worth keeping',d:'Grinding beans and waiting on the kettle became the calm, steady start that every day needed.',ph:'In your words: what your mornings look like now.',c:['#f6e2c6','#e0a35f'],dc:['#2e2416','#b07a3c'],bg:'#f3e7d6',dbg:'#1b160f',k:2},
+ {s:'Fall 2026',t:'Steady Ground Co.',d:'Two notebooks of names later, one stuck: something solid to stand on. The company had a name.',ph:'',c:['#efdcd0','#9a4317'],dc:['#2b1d16','#c2642f'],bg:'#efe2d8',dbg:'#1c1410',k:0},
+ {s:'Winter 2026',t:'This website',d:'A first look at the brand, built to share, argue over and shape together.',ph:'',c:['#e2ddd4','#1f2328'],dc:['#20242a','#8a93a3'],bg:'#ebe7e0',dbg:'#12151a',k:4,now:1},
+ {s:'Next',t:'First roasts, then the shop',d:'Find a roasting partner, cup until one tastes like home, then open orders, the first giveaway and the first Morning Note.',ph:'',c:['#f8ebc8','#c98a12'],dc:['#2c2614','#d2a33a'],bg:'#f5ecd6',dbg:'#1a170e',k:1}
+];
+const hj=$('#hj'),hjt=$('#hjt'),hjpin=$('#hjpin');
+let hjIdx=0;
+function drawHJ(){hjt.innerHTML=CH.map((c,i)=>{const col=dark()?c.dc:c.c;return `<article class="chap ${c.now?'now':''}" data-ci="${i}"><div class="ill">${cover(col[0],col[1],c.k)}<span class="season">${c.s}${c.now?' · We are here':''}</span></div><div class="tx"><h3>${c.t}</h3><p class="muted" style="margin:0">${c.d}</p>${c.ph?`<p class="ph">${c.ph}</p>`:''}</div></article>`}).join('');
+ $('#hjd').innerHTML=CH.map((c,i)=>`<button data-go="${i}">${c.s}</button>`).join('');delete hj.dataset.set;hjLayout()}
+function hjNative(){return calm||innerWidth<760}
+function hjLayout(){const nat=hjNative();hj.classList.toggle('native',nat);hj.style.height=nat?'':`calc(${CH.length*55}vh + 100vh)`;hjScroll()}
+function hjSet(i){if(i===hjIdx&&hj.dataset.set)return;hj.dataset.set=1;hjIdx=i;const c=CH[i];hj.style.setProperty('--hjbg',dark()?c.dbg:c.bg);
+ $('#hjn').textContent=(i+1)+' / '+CH.length;$('#hjprev').disabled=i===0;$('#hjnext').disabled=i===CH.length-1;
+ $$('#hjd button').forEach((b,j)=>b.setAttribute('aria-current',j===i));$$('#hjt .chap').forEach((el,j)=>el.classList.toggle('act',j===i))}
+function hjScroll(){if(!$('#v-story').classList.contains('on'))return;
+ if(hj.classList.contains('native')){const w=hjt.scrollWidth-hjt.clientWidth;const p=w>0?hjt.scrollLeft/w:0;$('#hjp').style.width=(p*100)+'%';hjSet(Math.round(p*(CH.length-1)));return}
+ const r=hj.getBoundingClientRect(),total=hj.offsetHeight-hjpin.offsetHeight;const p=Math.min(1,Math.max(0,-r.top/total));
+ const maxX=hjt.scrollWidth-hjpin.clientWidth;hjt.style.transform=`translate3d(${(-p*maxX).toFixed(1)}px,0,0)`;
+ $('#hjp').style.width=(p*100)+'%';hjSet(Math.round(p*(CH.length-1)))}
+function hjGo(i){i=Math.max(0,Math.min(CH.length-1,i));
+ if(hj.classList.contains('native')){hjt.children[i].scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest',inline:'center'});return}
+ const total=hj.offsetHeight-hjpin.offsetHeight;const top=hj.getBoundingClientRect().top+scrollY+total*(i/(CH.length-1))+2;scrollTo({top,behavior:calm?'auto':'smooth'})}
+let hjRaf=0;addEventListener('scroll',()=>{cancelAnimationFrame(hjRaf);hjRaf=requestAnimationFrame(hjScroll)},{passive:true});
+hjt.addEventListener('scroll',()=>{cancelAnimationFrame(hjRaf);hjRaf=requestAnimationFrame(hjScroll)},{passive:true});
+let hjRs=0;addEventListener('resize',()=>{clearTimeout(hjRs);hjRs=setTimeout(hjLayout,120)});
+$('#hjprev').addEventListener('click',()=>hjGo(hjIdx-1));$('#hjnext').addEventListener('click',()=>hjGo(hjIdx+1));
+$('#hjd').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)hjGo(+b.dataset.go)});
+addEventListener('keydown',e=>{if(!$('#v-story').classList.contains('on')||dlg.open)return;const r=hj.getBoundingClientRect();if(r.top>innerHeight*.5||r.bottom<innerHeight*.5)return;
+ if(e.key==='ArrowRight'){e.preventDefault();hjGo(hjIdx+1)}if(e.key==='ArrowLeft'){e.preventDefault();hjGo(hjIdx-1)}});
 
 /* ---------- giveaway ---------- */
 const spend=$('#spend');
@@ -869,7 +942,7 @@ const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 function observeReveal(){$$('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=((i%3)*70)+'ms';ro.observe(el)})}
 
 /* ---------- theme repaint ---------- */
-function paintArt(){paintMosaic();paintPanels();drawShop();drawFinder();drawCart();panelScale()}
+function paintArt(){paintMosaic();paintPanels();drawShop();drawFinder();drawCart();drawHJ();panelScale()}
 
 /* ---------- routing ---------- */
 const views=V.map(v=>v[0]);
@@ -879,11 +952,11 @@ function route(){let v=location.hash.slice(1);if(!views.includes(v))v='home';
  document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');
  window.scrollTo({top:0,behavior:'instant'});
  if(tRun&&v!=='brew'){}
- observeReveal();panelScale();
+ observeReveal();panelScale();if(v==='story'){delete hj.dataset.set;hjLayout()}
  document.title=(v==='home'?'':V.find(x=>x[0]===v)[1]+' · ')+'Steady Ground Co.'}
 addEventListener('hashchange',route);
 
-paintMosaic();paintPanels();drawFinder();drawShop();drawJ();drawSpend();drawM(false);drawCart();route();
+paintMosaic();paintPanels();drawFinder();drawShop();drawJ();drawSpend();drawM(false);drawCart();drawHJ();route();
 }
 </script>
 </body>
