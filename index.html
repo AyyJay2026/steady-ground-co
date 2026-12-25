@@ -97,6 +97,7 @@ body.mopen .mnav{clip-path:inset(0)}
 .mnav a{font-family:var(--serif);font-size:clamp(34px,9vw,54px);text-decoration:none;padding:4px 0;transform:translateY(20px);opacity:0;transition:transform .6s var(--ease),opacity .6s}
 body.mopen .mnav a{transform:none;opacity:1}
 .mnav .x{position:absolute;top:14px;right:clamp(16px,4vw,48px)}
+@media(max-width:420px){.logo b{font-size:18px}.hr #theme{display:none}}
 @media(max-width:1180px){.nav{display:none}.burger{display:grid}.hd{grid-template-columns:auto 1fr auto}.logo{justify-self:start}}
 
 /* views */
@@ -136,7 +137,10 @@ html.js .rv:not(.in){opacity:0;transform:translateY(34px)}
 .ctrls button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 /* product tile (Onyx-like) */
-.tile{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.tile{position:relative;display:flex;flex-direction:column;color:inherit}
+.tile a{text-decoration:none;color:inherit}.imw{position:relative;overflow:hidden}.tile .im{display:block}
+.tile.pickme .im{box-shadow:0 0 0 2px var(--accent)}
+.tile.pickme .imw::after{content:"Our pick for you";position:absolute;right:0;top:0;z-index:2;background:var(--accent);color:var(--accent-ink);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px}
 .tile .im{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--tbg)}
 .tile .im .pk{position:absolute;inset:0;display:grid;place-items:center;transition:transform .9s var(--ease),opacity .6s var(--ease)}
 .tile .im .pk svg{height:74%;width:auto;filter:drop-shadow(0 18px 18px rgb(40 25 15/.22))}
@@ -385,6 +389,57 @@ details>div{padding:0 0 18px;color:var(--muted)}
 html.dark .gcalc{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 @media(max-width:900px){.gcalc{grid-template-columns:1fr}}
 .range{width:100%;accent-color:var(--accent);height:36px}
+.gq{border-color:color-mix(in srgb,currentColor 35%,transparent)}.gq button:disabled{opacity:.35}
+.gbagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;min-height:70px;align-items:flex-end}
+.gbagrow div{width:44px;animation:bagin .5s var(--spring)}.gbagrow svg{width:100%;height:auto}
+@keyframes bagin{from{transform:translateY(-24px) scale(.6);opacity:0}}
+.gout{display:grid}
+.gout>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.gout>div:first-child{padding-top:0}
+.gout span{font-weight:600}.gout em{font-style:normal;font-size:14px;opacity:.7;grid-column:1}
+.gout b{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--accent);display:inline-block}
+.optout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center;padding:clamp(24px,4vw,48px);border:1px solid var(--line);background:var(--surface)}
+@media(max-width:760px){.optout{grid-template-columns:1fr}}
+.switch{display:inline-flex;align-items:center;gap:14px;font-weight:700;cursor:pointer;min-height:44px;position:relative}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.sw{width:56px;height:32px;border-radius:16px;background:var(--ok);position:relative;transition:background .3s;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:28px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .35s var(--spring)}
+.switch input:checked+.sw{background:var(--line2)}.switch input:checked+.sw::after{left:4px}
+.switch input:focus-visible+.sw{outline:2px solid var(--accent);outline-offset:3px}
+.fmap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:900px){.fmap{grid-template-columns:1fr}}
+.fmbox{position:relative;aspect-ratio:16/11;background:linear-gradient(90deg,#f2e6c9,#d9a774 45%,#7a4426 80%,#2e1c14);overflow:hidden;touch-action:pan-y;user-select:none}
+.fmbox::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgb(255 255 255/.18) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.18) 1px,transparent 1px);background-size:12.5% 16.66%}
+.fmbox::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 180px at var(--mx,50%) var(--my,50%),rgb(255 255 255/.28),transparent 70%);pointer-events:none}
+.ax{position:absolute;z-index:2;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgb(0 0 0/.35);padding:12px 14px}
+.ax.l{left:0;top:50%;transform:translateY(-50%);color:#5a3a1c;text-shadow:none}.ax.r{right:0;top:50%;transform:translateY(-50%)}.ax.t{top:0;left:50%;transform:translateX(-50%)}.ax.b{bottom:0;left:50%;transform:translateX(-50%)}
+.fdot{position:absolute;z-index:3;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.fdot i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff,0 4px 12px rgb(0 0 0/.25);transition:transform .45s var(--spring)}
+.fdot b{white-space:nowrap;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:#1b1815;padding:3px 8px;border-radius:2px;transition:background .3s,color .3s}
+.fdot.on i{transform:scale(1.7)}.fdot.on b{background:#1b1815;color:#fff}
+.fmk{position:absolute;z-index:4;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:2px solid #fff;background:rgb(255 255 255/.18);backdrop-filter:blur(2px);box-shadow:0 6px 24px rgb(0 0 0/.25);cursor:grab}
+.fmk::after{content:"";position:absolute;inset:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff}
+.fmres{display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;align-items:center;margin-top:24px;padding:18px;background:var(--surface);border:1px solid var(--line)}
+.fmres .th{width:88px;height:88px;display:grid;place-items:center}.fmres .th svg{height:84%;width:auto}
+.fmres .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.helper{display:none;margin:-10px 0 28px;padding:clamp(20px,3vw,32px);background:var(--surface);border:1px solid var(--line)}
+.helper.on{display:block;animation:vin .5s var(--ease)}
+.helper .q{display:grid;gap:10px;margin-top:16px}
+.helper .q>span{font-weight:700}
+dialog.reader{border:0;padding:0;width:min(780px,100%);max-width:100%;max-height:100dvh;height:100dvh;margin:0 0 0 auto;background:var(--bg);color:var(--ink);overflow:auto}
+dialog.reader[open]{animation:rdin .55s var(--ease)}
+@keyframes rdin{from{transform:translateX(40px);opacity:0}}
+dialog.reader::backdrop{background:rgb(15 12 10/.5)}
+html.fx dialog,html.fx dialog *{cursor:auto}html.fx dialog button,html.fx dialog a{cursor:pointer}
+.rbar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 18px}
+.rprog{position:sticky;top:64px;z-index:2;height:3px;background:var(--line)}.rprog i{display:block;height:100%;width:0;background:var(--accent)}
+.rbody{padding:clamp(22px,4vw,48px)}
+.rbody .cv{aspect-ratio:16/9;overflow:hidden;margin-bottom:28px}.rbody .cv img{width:100%;height:100%;object-fit:cover}
+.rbody h2{font-size:clamp(32px,4vw,48px);margin:10px 0 12px}
+.rph{border:1.5px dashed var(--line2);padding:22px;color:var(--muted);margin:26px 0}
+.rnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:22px;margin-top:30px}
+.rnav button{text-align:left;padding:14px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s}.rnav button:hover{border-color:var(--ink)}
+.rnav button:last-child{text-align:right}.rnav button:disabled{visibility:hidden}
 .cmp{display:grid;gap:18px}
 .cmp .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
 .cmp .tr{grid-column:1/-1;height:10px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
@@ -517,12 +572,27 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   <div class="usp wrap" style="padding:0">
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 2-6 5-9z"/><path d="M12 21v-4"/></svg><div><strong>Roasted to order</strong><span>Ships within 3 days of roasting</span></div></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><strong>Free shipping over $40</strong><span>Across the US, every order</span></div></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><div><strong>One order, one entry</strong><span>Giveaways that never reward spending more</span></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><div><strong>One order, one entry</strong><span>Monthly thank-you, never more for spending more</span></div></div>
   </div>
 
   <div class="wrap sec">
     <div class="sh rv"><div><div class="eyebrow" style="margin-bottom:10px">The roasts</div><h2>Start your morning here</h2></div><div class="ctrls"><button id="rprev" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button id="rnext" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
     <div class="rail rv" id="rail" data-cursor="Drag"></div>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(64px,8vw,128px)">
+    <div class="fmap rv">
+      <div class="fmtx">
+        <div class="eyebrow" style="margin-bottom:12px">Find your roast</div>
+        <h2 style="max-width:12ch">Point to the cup you like.</h2>
+        <p class="lede">Move across the map. Lighter, brighter coffees sit on the left, deeper and richer on the right. The closest roast lights up.</p>
+        <div class="fmres" id="fmres" aria-live="polite"></div>
+      </div>
+      <div class="fmbox" id="fmbox" data-cursor="Explore" role="group" aria-label="Flavor map. Use arrow keys to move the marker.">
+        <span class="ax l">Light &amp; bright</span><span class="ax r">Dark &amp; rich</span><span class="ax t">Delicate body</span><span class="ax b">Full body</span>
+        <div id="fmdots"></div>
+        <div class="fmk" id="fmk" tabindex="0" aria-label="Flavor marker"></div>
+      </div>
+    </div>
   </div>
 
   <div class="split">
@@ -572,6 +642,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     <div class="shopbar">
       <div class="cats" id="cats" role="group" aria-label="Category"></div>
       <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn ghost sm" id="helpme" aria-expanded="false" aria-controls="helper">Help me choose</button>
         <button class="btn ghost sm fbtn" id="fopen">Filter</button>
         <span class="small num" id="pcount"></span>
         <label class="small" style="display:flex;gap:8px;align-items:center"><span class="eyebrow" style="font-size:11.5px">Sort</span><select class="sel" id="sort"><option value="feat">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="lt">Lightest first</option><option value="dk">Darkest first</option></select></label>
@@ -584,6 +655,12 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
         <button class="btn full fbtn" id="fdone" style="margin-top:18px">Show results</button>
       </aside>
       <div>
+        <div class="helper" id="helper">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><div class="eyebrow">Help me choose</div><div class="serif" style="font-size:26px;margin-top:6px">Two quick questions.</div></div><button class="ib" id="hclose" aria-label="Close helper"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+          <div class="q"><span>What flavors do you reach for?</span><div class="chips" data-hq="fl"><button data-hv="bright" aria-pressed="false">Bright &amp; fruity</button><button data-hv="sweet" aria-pressed="false">Sweet &amp; balanced</button><button data-hv="rich" aria-pressed="false">Rich &amp; chocolatey</button></div></div>
+          <div class="q"><span>Caffeine?</span><div class="chips" data-hq="caf"><button data-hv="yes" aria-pressed="false">Yes, please</button><button data-hv="no" aria-pressed="false">Decaf for me</button></div></div>
+          <p class="small" id="hout" style="margin:16px 0 0" aria-live="polite"></p>
+        </div>
         <div class="active" id="active"></div>
         <div class="pgrid" id="pgrid"></div>
         <div class="nores" id="nores">No coffees match those filters. <button class="ulink" id="fclear2">Clear filters</button></div>
@@ -667,35 +744,41 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 <!-- GIVEAWAY -->
 <section class="view" id="v-giveaway">
   <div class="wrap sec" style="padding-top:clamp(40px,6vw,80px)">
-    <div class="eyebrow">Monthly giveaway · Opens at launch</div>
-    <h1 style="max-width:14ch;margin-top:16px">A giveaway without the chase.</h1>
-    <p class="lede">We want to thank the people who support the mission. We also know what chasing a win does to a person, so we built this to take the chase out.</p>
+    <div class="eyebrow">Monthly thank-you · Starts at launch</div>
+    <h1 style="max-width:14ch;margin-top:16px">A simple thank-you, every month.</h1>
+    <p class="lede">Once a month we give something back to one person who supports the mission. We kept it simple on purpose: one entry per order, a free way to enter, and nothing that rewards spending more.</p>
   </div>
   <div class="wrap">
     <div class="gcalc">
       <div>
-        <h2 style="font-size:clamp(28px,3.4vw,44px)">Spending more never changes your odds.</h2>
-        <p style="opacity:.7">Drag to set an order total. Many "spend and win" promotions give one entry per dollar. Ours gives one entry per order, every time.</p>
-        <label for="spend" style="display:block;font-weight:700;margin-top:22px">Order total: <span id="spendv" class="num">$40</span></label>
-        <input class="range" type="range" id="spend" min="10" max="250" step="5" value="40">
+        <h2 style="font-size:clamp(28px,3.4vw,44px)">A bigger order gives more to recovery. Not more entries.</h2>
+        <p style="opacity:.72">Add bags and watch what changes. The support we send to recovery programs grows with your order. Your entry stays exactly the same.</p>
+        <div style="display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap"><span style="font-weight:700">Bags in this order</span><div class="qty gq"><button id="gminus" aria-label="One fewer bag">−</button><span id="gbags" class="num">1</span><button id="gplus" aria-label="One more bag">+</button></div></div>
+        <div class="gbagrow" id="gbagrow" aria-hidden="true"></div>
       </div>
-      <div class="cmp">
-        <div class="r"><span>Typical "1 entry per $1" promotion</span><span class="n" id="tn">40</span><div class="tr"><i id="tb" style="background:color-mix(in srgb,currentColor 45%,transparent)"></i></div></div>
-        <div class="r"><span><strong>Steady Ground: any order</strong></span><span class="n" style="color:var(--accent)">1</span><div class="tr"><i style="width:1.5%;background:var(--accent)"></i></div></div>
-        <div class="r"><span><strong>Steady Ground: free by mail</strong></span><span class="n" style="color:var(--accent)">1</span><div class="tr"><i style="width:1.5%;background:var(--accent)"></i></div></div>
+      <div class="gout">
+        <div><span>Entries this month</span><b class="num" id="gent">1</b><em id="gentn">Always one per order</em></div>
+        <div><span>Toward recovery programs</span><b class="num" id="ggive">$1</b><em>Proposed: $1 per bag</em></div>
+        <div><span>Shipping</span><b id="gship">$5</b><em id="gshipn">Free over $40</em></div>
       </div>
     </div>
   </div>
   <div class="wrap sec">
-    <div class="sh"><h2>What you won't see here</h2></div>
+    <div class="sh"><div><h2>What we leave out on purpose</h2><p class="lede" style="margin:8px 0 0">We know how pressure feels. None of these will ever be part of this.</p></div></div>
     <div class="grid3" id="never"></div>
   </div>
-  <div class="wrap" style="padding-bottom:clamp(64px,9vw,140px)">
-    <div class="sh"><h2>How it works</h2><p class="small" style="margin:0">Prizes are sample content. Have official rules reviewed for your state before launch.</p></div>
+  <div class="wrap">
+    <div class="sh"><h2>How it works</h2><p class="small" style="margin:0">Thank-you gifts are sample content. Have the official rules reviewed for your state before launch.</p></div>
     <div class="steps3">
-      <div><h3>Order anything, or mail a postcard</h3><p class="muted" style="margin:0">Any order enters you once for that month. A postcard with your name and email enters you once, free, with the same odds.</p></div>
-      <div><h3>One draw a month</h3><p class="muted" style="margin:0">On the last day of the month we draw one winner on camera and post it in the journal.</p></div>
-      <div><h3>Prizes about mornings</h3><p class="muted" style="margin:0">A pour-over kit, a few months of coffee, or a donation to a recovery program in the winner's name.</p></div>
+      <div><h3>Order anything, or send a postcard</h3><p class="muted" style="margin:0">Any order enters you once for that month. A postcard with your name and email enters you once too, free, on the same terms.</p></div>
+      <div><h3>One name each month</h3><p class="muted" style="margin:0">On the last day of the month we draw one name and share it in the journal, with their permission.</p></div>
+      <div><h3>Thank-yous about mornings</h3><p class="muted" style="margin:0">A pour-over kit, a few months of coffee, or a donation to a recovery program in their name.</p></div>
+    </div>
+  </div>
+  <div class="wrap sec">
+    <div class="optout">
+      <div><div class="eyebrow" style="margin-bottom:10px">Your recovery comes first</div><h2 style="font-size:clamp(26px,3vw,40px);max-width:20ch">Prefer to skip the draw? That's completely fine.</h2><p class="muted" style="margin:0">If any kind of prize draw feels risky for your own recovery, turn entries off. Your orders still support the mission, and nothing else changes. If you're struggling, call or text 1-800-GAMBLER, any time.</p></div>
+      <label class="switch"><input type="checkbox" id="optout"><span class="sw"></span><span id="optl">Entries are on</span></label>
     </div>
   </div>
 </section>
@@ -705,7 +788,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   <div class="wrap sec" style="padding-top:clamp(40px,6vw,80px)">
     <div class="eyebrow">Brew guide</div>
     <h1 style="max-width:12ch;margin-top:16px">Make it at home.</h1>
-    <p class="lede">Pick a method and how many cups. We'll do the maths, then talk you through it with a timer.</p>
+    <p class="lede">Pick a method and how many cups. We'll do the math, then talk you through it with a timer.</p>
     <div class="chips" id="methods" role="group" aria-label="Brew method" style="margin:32px 0 22px"></div>
     <div class="brew">
       <div class="card">
@@ -734,7 +817,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   <div class="wrap sec" style="padding-top:clamp(40px,6vw,80px)">
     <div class="eyebrow">@steadygroundco</div>
     <h1 style="max-width:12ch;margin-top:16px">Follow the build.</h1>
-    <p class="lede">Roast days, honest check-ins, behind-the-scenes and every giveaway winner.</p>
+    <p class="lede">Roast days, honest check-ins, behind-the-scenes and each month's thank-you.</p>
     <div class="socials" style="margin:30px 0 40px">
       <a href="#community"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
       <a href="#community"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.2 1.7 3.7 4 4v3a7 7 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg>TikTok</a>
@@ -781,8 +864,13 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   <div class="dh"><h3>Your cart</h3><button class="ib" id="cx" aria-label="Close cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="ship" id="ship"></div>
   <div class="items" id="items"></div>
-  <div class="df"><div class="sumr"><span>Subtotal</span><span id="sum" class="num">$0.00</span></div><p class="small" style="margin:0 0 14px">Shipping calculated at checkout. This order counts as one giveaway entry, whatever its size.</p><button class="btn full" id="checkout">Checkout</button></div>
+  <div class="df"><div class="sumr"><span>Subtotal</span><span id="sum" class="num">$0.00</span></div><p class="small" style="margin:0 0 14px">Shipping calculated at checkout. $1 per bag goes to recovery programs.</p><button class="btn full" id="checkout">Checkout</button></div>
 </aside>
+<dialog class="reader" id="reader" aria-labelledby="rtitle">
+  <div class="rbar"><span class="eyebrow" id="rlab"></span><button class="ib" id="rclose" aria-label="Close entry"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="rprog"><i id="rprog"></i></div>
+  <article class="rbody" id="rbody"></article>
+</dialog>
 <div class="float" id="float" aria-hidden="true"><img alt=""></div>
 <div class="cur" id="cur" aria-hidden="true"><span id="curt"></span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -804,7 +892,7 @@ const P=[
  {id:'steady',name:'Steady',type:'Blend',roast:'Medium',lvl:3,origin:'Huila, Colombia',notes:['Caramel','Red apple','Cocoa'],taste:['Sweet','Chocolatey'],process:'Washed',price:18,big:40,col:'#8a3a1c',ink:'#f6e9dc',bg:'#ece3da',dbg:'#2a211c',tag:'Bestseller',alt:'1495862433577-132cf20d7902',blurb:'Our everyday roast. Balanced, sweet and easy to love, black or with milk. This is the cup we drink every single morning.',spec:{Producer:'Asociación de Caficultores (sample)',Region:'Huila, Colombia',Elevation:'1,600–1,900 m',Process:'Washed',Varietal:'Caturra, Castillo'},brew:'Pour-over 1:16 · French press 1:15'},
  {id:'first',name:'First Light',type:'Single origin',roast:'Light',lvl:1,origin:'Yirgacheffe, Ethiopia',notes:['Jasmine','Lemon','Honey'],taste:['Fruity','Floral'],process:'Washed',price:19,big:42,col:'#e8cf96',ink:'#3b2a12',bg:'#f2ecdd',dbg:'#2a261c',tag:'New',alt:'1758221052634-33f352d1318b',blurb:'Bright and floral, like the first hour of a clear morning. Best as a pour-over, where the jasmine really comes through.',spec:{Producer:'Smallholders of Gedeb (sample)',Region:'Yirgacheffe, Ethiopia',Elevation:'1,900–2,200 m',Process:'Washed',Varietal:'Heirloom Ethiopian'},brew:'Pour-over 1:16 · Cold brew 1:8'},
  {id:'haul',name:'Long Haul',type:'Single origin',roast:'Dark',lvl:5,origin:'Aceh, Sumatra',notes:['Dark chocolate','Cedar','Molasses'],taste:['Chocolatey','Bold'],process:'Wet-hulled',price:18,big:40,col:'#2b2724',ink:'#e9a074',bg:'#e4e0db',dbg:'#232120',alt:'1609050471053-8636409f9f5b',blurb:'Deep and syrupy, for the mornings that need a little more. Holds up beautifully to milk and makes a heavy, rich espresso.',spec:{Producer:'Gayo Highlands co-op (sample)',Region:'Aceh, Sumatra',Elevation:'1,400–1,700 m',Process:'Wet-hulled',Varietal:'Ateng, Tim Tim'},brew:'Espresso 1:2 · French press 1:15'},
- {id:'slate',name:'Clean Slate',type:'Decaf',roast:'Medium',lvl:3,origin:'Cajamarca, Peru',notes:['Brown sugar','Almond','Plum'],taste:['Sweet'],process:'Swiss Water decaf',price:19,big:42,col:'#8fa58a',ink:'#1f2a1e',bg:'#e5eae1',dbg:'#1e241d',tag:'Decaf',alt:'1771736385651-c071580a9d78',blurb:'All the flavour, none of the caffeine. Swiss Water processed with no chemicals, for evenings and for anyone cutting back.',spec:{Producer:'Cajamarca growers (sample)',Region:'Cajamarca, Peru',Elevation:'1,700–2,000 m',Process:'Swiss Water decaf',Varietal:'Bourbon, Typica'},brew:'Pour-over 1:16 · Drip 1:16'},
+ {id:'slate',name:'Clean Slate',type:'Decaf',roast:'Medium',lvl:3,origin:'Cajamarca, Peru',notes:['Brown sugar','Almond','Plum'],taste:['Sweet'],process:'Swiss Water decaf',price:19,big:42,col:'#8fa58a',ink:'#1f2a1e',bg:'#e5eae1',dbg:'#1e241d',tag:'Decaf',alt:'1771736385651-c071580a9d78',blurb:'All the flavor, none of the caffeine. Swiss Water processed with no chemicals, for evenings and for anyone cutting back.',spec:{Producer:'Cajamarca growers (sample)',Region:'Cajamarca, Peru',Elevation:'1,700–2,000 m',Process:'Swiss Water decaf',Varietal:'Bourbon, Typica'},brew:'Pour-over 1:16 · Drip 1:16'},
  {id:'daybreak',name:'Daybreak Sampler',type:'Sampler',roast:'Assorted',lvl:0,origin:'Three 4 oz bags',notes:['First Light','Steady','Long Haul'],taste:['Fruity','Sweet','Chocolatey'],process:'Mixed',price:24,col:'#c9622f',ink:'#fff3e8',bg:'#efe2d6',dbg:'#2a1f18',tag:'Gift',alt:'1447933601403-0c6688de566e',blurb:'Not sure yet? Try three of our roasts side by side, light to dark. Makes a great first box or gift.',spec:{Contents:'3 × 4 oz bags',Roasts:'Light, medium, dark',Ships:'Whole bean'},brew:'See each bag'},
  {id:'mug',name:'One Morning Mug',type:'Gear',roast:'',lvl:0,origin:'Stoneware · 12 oz',notes:['Hand-glazed','Dishwasher safe'],taste:[],process:'',price:16,col:'#f1ece4',ink:'#1b1815',bg:'#e9e5df',dbg:'#24211e',alt:'1522012188892-24beb302783d',mug:1,blurb:'Heavy, warm in the hand and made for slow mornings. Glazed by hand, so each one is slightly different.',spec:{Material:'Stoneware',Capacity:'12 oz / 355 ml',Care:'Dishwasher & microwave safe'},brew:''}
 ];
@@ -835,22 +923,23 @@ function pack(p,uid){
  <text x="100" y="208" text-anchor="middle" font-family="Figtree,sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.4" fill="${p.ink}" opacity=".65">12 OZ · ${(p.roast||'').toUpperCase()} ROAST</text>
  </svg>`}
 const roastTxt=p=>p.lvl?`Roast level: ${['','Light','Light–medium','Medium','Medium–dark','Dark'][p.lvl]}`:(p.mug?'Gear':'Three roasts');
-function tile(p){return `<a class="tile" href="#coffee-${p.id}" style="--tbg:${tbg(p)}" data-cursor="View">
- <div class="im">${p.tag?`<span class="tag ${p.tag==='New'?'lt':''}">${p.tag}</span>`:''}<div class="pk">${pack(p)}</div><img class="alt" src="${U(p.alt,700)}" alt="" loading="lazy">
- ${p.big?`<div class="qa"><button data-quick="${p.id}|12 oz">+ 12 oz · $${p.price}</button><button data-quick="${p.id}|2 lb">+ 2 lb · $${p.big}</button></div>`:`<div class="qa" style="grid-template-columns:1fr"><button data-quick="${p.id}|">+ Add · $${p.price}</button></div>`}</div>
- <div class="tx"><div class="nm"><span>${p.name}</span><span class="num">$${p.price}</span></div><div class="nt">${p.notes.join(' | ')}</div><div class="rl">${roastTxt(p)}</div></div></a>`}
+function tile(p){return `<article class="tile" data-id="${p.id}" style="--tbg:${tbg(p)}">
+ <div class="imw"><a class="im" href="#coffee-${p.id}" data-cursor="View" aria-label="${p.name}, $${p.price}">${p.tag?`<span class="tag ${p.tag==='New'?'lt':''}">${p.tag}</span>`:''}<div class="pk">${pack(p)}</div><img class="alt" src="${U(p.alt,700)}" alt="" loading="lazy"></a>
+ ${p.big?`<div class="qa"><button data-quick="${p.id}|12 oz" aria-label="Add ${p.name} 12 oz to cart">+ 12 oz · $${p.price}</button><button data-quick="${p.id}|2 lb" aria-label="Add ${p.name} 2 lb to cart">+ 2 lb · $${p.big}</button></div>`:`<div class="qa" style="grid-template-columns:1fr"><button data-quick="${p.id}|" aria-label="Add ${p.name} to cart">+ Add · $${p.price}</button></div>`}</div>
+ <a class="tx" href="#coffee-${p.id}" tabindex="-1" data-cursor="View"><div class="nm"><span>${p.name}</span><span class="num">$${p.price}</span></div><div class="nt">${p.notes.join(' | ')}</div><div class="rl">${roastTxt(p)}</div></a></article>`}
 
 /* ---------------- nav ---------------- */
 const V=[['shop','Shop'],['subscribe','Subscribe'],['story','Our story'],['journal','Journal'],['giveaway','Giveaways'],['brew','Brew guide'],['community','Community']];
 const navA=v=>`<a href="#${v[0]}" data-v="${v[0]}">${v[1]}</a>`;
 $('#nav').innerHTML=V.slice(0,4).map(navA).join('');$('#nav2').innerHTML=V.slice(4).map(navA).join('');
 $('#mnav').insertAdjacentHTML('beforeend',[['home','Home'],...V].map((v,i)=>`<a href="#${v[0]}" data-v="${v[0]}" style="transition-delay:${120+i*45}ms">${v[1]}</a>`).join(''));
-const ann=['Free US shipping on orders over $40','Roasted Mondays &amp; Thursdays, shipped within 3 days','One order = one giveaway entry. Always.','Pre-launch mockup: no real orders yet'];
+$('#mnav').insertAdjacentHTML('beforeend','<button class="btn ghost sm" id="mtheme" style="margin-top:22px;align-self:flex-start">Light / dark mode</button>');$('#mtheme').addEventListener('click',()=>$('#theme').click());
+const ann=['Free US shipping on orders over $40','Roasted Mondays &amp; Thursdays, shipped within 3 days','$1 from every bag supports recovery programs','Pre-launch mockup: no real orders yet'];
 $('#ann1').innerHTML=$('#ann2').innerHTML=ann.map(a=>`<span>${a}</span>`).join('');
 const burger=$('#burger');
 function menu(o){document.body.classList.toggle('mopen',o);burger.setAttribute('aria-expanded',o)}
 burger.addEventListener('click',()=>menu(true));$('#mclose').addEventListener('click',()=>menu(false));
-$('#theme').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');store.set('sg-theme',d?'dark':'light');repaint()});
+$('#theme').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');store.set('sg-theme',d?'dark':'light');document.querySelector('meta[name=theme-color]').content=d?'#121110':'#f4f1ec';repaint()});
 let lastY=0;
 addEventListener('scroll',()=>{const y=scrollY;const h=y>lastY&&y>240;$('#hdr').classList.toggle('hide',h);document.body.classList.toggle('hdhide',h);lastY=y},{passive:true});
 $('#giant').innerHTML='Steady Ground'.split('').map(c=>c===' '?'<span>&nbsp;</span>':`<span>${c}</span>`).join('');
@@ -890,17 +979,33 @@ addEventListener('scroll',()=>requestAnimationFrame(plx),{passive:true});
  el.addEventListener('pointerup',()=>{const r=el.getBoundingClientRect();tr=Math.min(r.width,r.height)*.19});
  el.addEventListener('pointerleave',()=>{inside=false;tr=0;setTimeout(()=>{if(!inside){auto=true;t0=performance.now()}},1400)})})();
 
+/* ---------------- flavor map ---------------- */
+const FM={first:[.16,.24],slate:[.47,.36],steady:[.52,.6],haul:[.86,.8]};
+(function(){const box=$('#fmbox'),k=$('#fmk');let x=.35,y=.42,tx=x,ty=y,raf=0,cur='';
+ $('#fmdots').innerHTML=Object.entries(FM).map(([id,[a,b]])=>`<div class="fdot" data-fd="${id}" style="left:${a*100}%;top:${b*100}%;--c:${byId(id).col}"><i></i><b>${byId(id).name}</b></div>`).join('');
+ function nearest(){let best='',d=9;for(const [id,[a,b]] of Object.entries(FM)){const dd=(a-x)**2+(b-y)**2;if(dd<d){d=dd;best=id}}return best}
+ function paint(){const r=box.getBoundingClientRect();k.style.transform=`translate(${x*r.width}px,${y*r.height}px)`;box.style.setProperty('--mx',(x*100)+'%');box.style.setProperty('--my',(y*100)+'%');
+  const n=nearest();if(n!==cur){cur=n;$$('#fmdots .fdot').forEach(d=>d.classList.toggle('on',d.dataset.fd===n));const p=byId(n);
+   $('#fmres').innerHTML=`<div class="th" style="background:${tbg(p)}">${pack(p)}</div><div><div class="serif" style="font-size:26px;line-height:1.1">${p.name}</div><div class="small">${p.notes.join(', ')} · ${p.roast} roast · $${p.price}</div><div class="acts"><a class="btn sm" href="#coffee-${p.id}">View coffee</a><button class="btn sm ghost" data-quick="${p.id}|12 oz">Add 12 oz</button></div></div>`}}
+ function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;paint();if(Math.abs(tx-x)+Math.abs(ty-y)>.001)raf=requestAnimationFrame(loop);else raf=0}
+ function go(a,b){tx=Math.min(.97,Math.max(.03,a));ty=Math.min(.95,Math.max(.05,b));if(calm){x=tx;y=ty;paint()}else if(!raf)raf=requestAnimationFrame(loop)}
+ const at=e=>{const r=box.getBoundingClientRect();go((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)};
+ box.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)at(e)});
+ box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);at(e)});
+ k.addEventListener('keydown',e=>{const s=.05,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(m){e.preventDefault();go(tx+m[0],ty+m[1])}});
+ addEventListener('resize',paint);window.fmPaint=()=>{cur='';paint()};paint()})();
+
 /* ---------------- journal data ---------------- */
 const J=[
  {t:'rec',a:'Arvin Jay',ttl:'Why coffee, of all things',ex:'The first thing that felt good again was the routine: grinding beans, waiting on the kettle. Here\'s why we built a company around it.',d:'Dec 20, 2026',img:'1662038271111-5b1c0b4157e8'},
  {t:'bld',a:'Elijah',ttl:'Naming the company',ex:'Two notebooks of names. Steady Ground stuck because it said what we were both looking for.',d:'Dec 14, 2026',img:'1524350876685-274059332603'},
- {t:'rec',a:'Elijah',ttl:'What a "win" means now',ex:'It used to be a jackpot. Now it\'s a full night\'s sleep and a morning I don\'t regret. Writing that down helped.',d:'Dec 8, 2026',img:'1771736385651-c071580a9d78'},
+ {t:'rec',a:'Elijah',ttl:'What a good day looks like now',ex:'A full night\'s sleep, an honest conversation and a morning I don\'t regret. Writing that list down helped.',d:'Dec 8, 2026',img:'1771736385651-c071580a9d78'},
  {t:'bld',a:'Arvin Jay',ttl:'Our first cupping session',ex:'Six coffees, two friends, a lot of slurping. What we tasted and what we\'re looking for in a roasting partner.',d:'Dec 2, 2026',img:'1442512595331-e89e73853f31'},
  {t:'bld',a:'Elijah',ttl:'The boring paperwork post',ex:'LLC, EIN, food handling, sales tax. None of it is glamorous and all of it is real. Here\'s our checklist.',d:'Nov 25, 2026',img:'1573628684835-ca186702bbde'},
  {t:'rec',a:'Arvin Jay',ttl:'Telling people the truth',ex:'Putting our story on a website was scary. Here\'s why being open is part of the product.',d:'Nov 18, 2026',img:'1522012188892-24beb302783d'}
 ];
 const TG={rec:['Recovery','rec'],bld:['Building','bld']};
-$('#jlist').innerHTML=J.slice(0,4).map((p,i)=>`<a class="jrow" href="#journal" data-float="${p.img}" data-cursor="Read"><span class="meta">${p.d}</span><span class="t">${p.ttl}</span><span class="lbl ${TG[p.t][1]}">${TG[p.t][0]}</span></a>`).join('');
+$('#jlist').innerHTML=J.slice(0,4).map((p,i)=>`<a class="jrow" href="#journal" data-post="${i}" data-float="${p.img}" data-cursor="Read"><span class="meta">${p.d}</span><span class="t">${p.ttl}</span><span class="lbl ${TG[p.t][1]}">${TG[p.t][0]}</span></a>`).join('');
 
 /* floating image reveal (Codrops-style) */
 (function(){const f=$('#float'),img=f.querySelector('img');let x=0,y=0,cx=0,cy=0,vx=0,on=false,raf=0;
@@ -925,7 +1030,7 @@ function drawShop(){
  const s={lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price,lt:(a,b)=>(a.lvl||9)-(b.lvl||9),dk:(a,b)=>(b.lvl||-1)-(a.lvl||-1)}[sort];if(s)l=[...l].sort(s);
  const ed=`<a class="edit" href="#coffee-daybreak" data-cursor="Try"><img src="${U('1607681034540-2c46cc71896d',800)}" alt="Scooping freshly roasted coffee beans" loading="lazy"><div class="eyebrow" style="color:rgb(255 255 255/.75)">Not sure where to start?</div><div class="serif" style="font-size:30px;line-height:1.1;margin:8px 0 14px">Try all three with the Daybreak Sampler.</div><span class="ulink" style="width:max-content">Shop the sampler</span></a>`;
  const html=l.map(tile);if(l.length>3&&cat==='All coffee'&&!act.length)html.splice(3,0,ed);
- $('#pgrid').innerHTML=html.join('');
+ $('#pgrid').innerHTML=html.join('');if(pickId){const t=$(`#pgrid .tile[data-id="${pickId}"]`);if(t)t.classList.add('pickme')}
  $('#pcount').textContent=l.length+(l.length===1?' product':' products');
  $('#nores').style.display=l.length?'none':'block'}
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;drawShop()}});
@@ -935,6 +1040,14 @@ const clearF=()=>{sel={Roast:[],Taste:[],Process:[]};cat='All coffee';drawShop()
 $('#fclear').addEventListener('click',clearF);$('#fclear2').addEventListener('click',clearF);
 $('#sort').addEventListener('change',e=>{sort=e.target.value;drawShop()});
 const filt=$('#filters');
+let hq={fl:'',caf:''},pickId='';
+$('#helpme').addEventListener('click',()=>{const o=$('#helper').classList.toggle('on');$('#helpme').setAttribute('aria-expanded',o)});
+$('#hclose').addEventListener('click',()=>{$('#helper').classList.remove('on');$('#helpme').setAttribute('aria-expanded',false)});
+$('#helper').addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b)return;const g=b.parentElement.dataset.hq;hq[g]=b.dataset.hv;
+ b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(hq.caf==='no'){pickId='slate'}else if(hq.fl&&hq.caf){pickId={bright:'first',sweet:'steady',rich:'haul'}[hq.fl]}else{$('#hout').textContent=hq.fl?'One more to go.':'';return}
+ const p=byId(pickId);$('#hout').innerHTML=`We'd start with <strong>${p.name}</strong>: ${p.notes.join(', ').toLowerCase()}. <a class="ulink" href="#coffee-${p.id}">See it</a>`;
+ sel={Roast:[],Taste:[],Process:[]};cat='All coffee';drawShop();const t=$(`#pgrid .tile[data-id="${pickId}"]`);if(t)t.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
 $('#fopen').addEventListener('click',()=>{filt.classList.add('on');shade.classList.add('on')});
 $('#fdone').addEventListener('click',()=>{filt.classList.remove('on');shade.classList.remove('on')});
 
@@ -969,12 +1082,12 @@ function pdp(id){const p=byId(id);if(!p){location.hash='shop';return}
   <div class="perks">
    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 2-6 5-9z"/></svg>Roasted to order, ships within 3 days</div>
    <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Free US shipping over $40</div>
-   <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18"/></svg>Includes one giveaway entry (same as any order)</div>
+   <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>$1 of every bag goes to recovery programs</div>
   </div>
   <dl class="spec">${Object.entries(p.spec).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
   <details open><summary>How we brew it</summary><div>${p.brew||'Pairs with any of our coffees.'} <a class="ulink" href="#brew">Open the brew guide</a></div></details>
   <details><summary>Freshness &amp; shipping</summary><div>We roast on Mondays and Thursdays and ship within 3 days. Coffee tastes best 5 to 30 days after roasting. Free US shipping on orders over $40.</div></details>
-  <details><summary>Our promise</summary><div>A share of every bag supports recovery programs. Giveaway entries are one per order, never more for spending more, with a free mail-in option.</div></details>
+  <details><summary>Our promise</summary><div>A share of every bag supports recovery programs. Our monthly thank-you is one entry per order, never more for spending more. You can enter free by postcard, or turn entries off completely.</div></details>
  </div>`;
  $('#related').innerHTML=P.filter(x=>x.id!==id).slice(0,4).map(tile).join('');
  $('#stickybuy').innerHTML=`<div class="wrap"><div class="th" style="--tbg:${tbg(p)};background:var(--tbg)">${pack(p)}</div><div style="flex:1"><strong>${p.name}</strong><div class="small" id="sbsub">12 oz · Whole bean</div></div><button class="btn" id="sbadd">Add · <span id="sbtot" class="num">$${p.price}.00</span></button></div>`;
@@ -985,7 +1098,7 @@ function pdPrice(){const p=byId(pd.id);const u=pdUnit();const base=pd.size==='2 
  if($('#ponce')){$('#ponce').textContent=money(base);$('#psub').textContent=money(base*.9)}
  $('#ptot').textContent=money(u*pd.qty);$('#pq').textContent=pd.qty;
  if($('#sbtot')){$('#sbtot').textContent=money(u*pd.qty);$('#sbsub').textContent=p.big?[pd.size,pd.grind,pd.plan==='sub'?pd.freq:''].filter(Boolean).join(' · '):p.origin}}
-function pdAdd(){const p=byId(pd.id);const key=[pd.id,p.big?pd.size:'',p.big?pd.grind:'',pd.plan,pd.plan==='sub'?pd.freq:''].join('|');addCart(key,pd.qty);openCart(true)}
+function pdAdd(){const p=byId(pd.id);const key=[pd.id,p.big?pd.size:'',p.big?pd.grind:'',pd.plan,pd.plan==='sub'?pd.freq:''].join('|');fly($('#pmain [data-st="0"] svg'));addCart(key,pd.qty);setTimeout(()=>openCart(true),calm?0:650)}
 $('#pdp').addEventListener('click',e=>{
  const s=e.target.closest('[data-o] [data-v]');if(s){pd.size=s.dataset.v;s.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===s));pdPrice()}
  const pl=e.target.closest('[data-plan]');if(pl&&!e.target.closest('select')){pd.plan=pl.dataset.plan;$$('#pdp [data-plan]').forEach(b=>b.setAttribute('aria-pressed',b===pl));pdPrice()}
@@ -1028,6 +1141,10 @@ let cart=store.get('sg-cart3',{});
 const FREE=40;
 function pk(k){const [id,size,grind,plan,freq]=k.split('|');return {id,size,grind,plan:plan||'once',freq}}
 function unit(k){const o=pk(k),p=byId(o.id);if(!p)return 0;let u=o.size==='2 lb'?p.big:p.price;return o.plan==='sub'?u*.9:u}
+function fly(el){if(calm||!el)return;$('#hdr').classList.remove('hide');document.body.classList.remove('hdhide');const r=el.getBoundingClientRect();if(!r.width)return;const c=$('#cartbtn').getBoundingClientRect();
+ const g=el.cloneNode(true);g.removeAttribute('style');Object.assign(g.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',zIndex:400,pointerEvents:'none',margin:0});document.body.append(g);
+ const dx=c.left+c.width/2-(r.left+r.width/2),dy=c.top+c.height/2-(r.top+r.height/2);
+ g.animate([{transform:'none',opacity:1},{transform:`translate(${dx*.45}px,${dy*.45-90}px) scale(.5) rotate(-10deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.1) rotate(-18deg)`,opacity:.5}],{duration:820,easing:'cubic-bezier(.45,0,.55,1)'}).onfinish=()=>g.remove()}
 function addCart(key,n=1){if(!cart[key])cart[key]=0;cart[key]+=n;drawCart();toast(byId(pk(key).id).name+' added to your cart');
  if(!calm)$('#cartbtn').animate([{transform:'scale(1)'},{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'})}
 function drawCart(){const keys=Object.keys(cart).filter(k=>cart[k]>0&&byId(pk(k).id));
@@ -1046,7 +1163,7 @@ shade.addEventListener('click',()=>{openCart(false);filt.classList.remove('on');
 addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);menu(false);filt.classList.remove('on');shade.classList.remove('on')}});
 $('#checkout').addEventListener('click',()=>toast('Checkout opens at launch. This is a design mockup.'));
 document.addEventListener('click',e=>{
- const q=e.target.closest('[data-quick]');if(q){e.preventDefault();e.stopPropagation();const [id,size]=q.dataset.quick.split('|');addCart([id,size,size?'Whole bean':'','once',''].join('|'));return}
+ const q=e.target.closest('[data-quick]');if(q){e.preventDefault();e.stopPropagation();const [id,size]=q.dataset.quick.split('|');const tl=q.closest('.tile,.fmres');fly(tl&&tl.querySelector('svg'));addCart([id,size,size?'Whole bean':'','once',''].join('|'));return}
  const ck=e.target.closest('[data-ck]');if(ck){const k=ck.dataset.ck;cart[k]=Math.max(0,(cart[k]||0)+ +ck.dataset.d);if(!cart[k])delete cart[k];drawCart();return}
  const rm=e.target.closest('[data-rmk]');if(rm){delete cart[rm.dataset.rmk];drawCart();return}
  if(e.target.closest('[data-closecart]'))openCart(false)},true);
@@ -1087,16 +1204,39 @@ addEventListener('keydown',e=>{if(!$('#v-story').classList.contains('on'))return
 let jf='all',jq='';
 function drawJ(){$('#jf').innerHTML=[['all','All'],['rec','Recovery'],['bld','Building the company']].map(f=>`<button aria-pressed="${f[0]===jf}" data-j="${f[0]}">${f[1]}</button>`).join('');
  const l=J.filter(p=>(jf==='all'||p.t===jf)&&(!jq||(p.ttl+' '+p.ex+' '+p.a).toLowerCase().includes(jq)));
- $('#posts').innerHTML=l.map(p=>`<a class="post" href="#journal" data-cursor="Read" onclick="return false"><div class="cv"><img src="${U(p.img,800)}" alt="" loading="lazy"></div><span class="lbl ${TG[p.t][1]}">${TG[p.t][0]} · ${p.d}</span><h3>${p.ttl}</h3><p class="muted" style="margin:0">${p.ex}</p><span class="small">By ${p.a}</span></a>`).join('');
+ $('#posts').innerHTML=l.map(p=>`<a class="post" href="#journal" data-post="${J.indexOf(p)}" data-cursor="Read"><div class="cv"><img src="${U(p.img,800)}" alt="" loading="lazy"></div><span class="lbl ${TG[p.t][1]}">${TG[p.t][0]} · ${p.d}</span><h3>${p.ttl}</h3><p class="muted" style="margin:0">${p.ex}</p><span class="small">By ${p.a}</span></a>`).join('');
  $('#jnores').style.display=l.length?'none':'block'}
 $('#jf').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){jf=b.dataset.j;drawJ()}});
 $('#jq').addEventListener('input',e=>{jq=e.target.value.trim().toLowerCase();drawJ()});
 
+const reader=$('#reader');let rIdx=0;
+function openPost(i){rIdx=i;const p=J[i];$('#rlab').textContent=TG[p.t][0]+' · '+p.d;
+ $('#rbody').innerHTML=`<div class="cv"><img src="${U(p.img,1400)}" alt=""></div><span class="lbl ${TG[p.t][1]}">${TG[p.t][0]}</span><h2 class="serif" id="rtitle">${p.ttl}</h2><div class="small">By ${p.a} · ${p.d} · About 4 min read</div><p class="lede" style="margin-top:22px;color:var(--ink)">${p.ex}</p>
+ <div class="rph"><strong style="color:var(--ink)">The full entry goes here.</strong><br>This is a layout sample. ${p.a} writes the rest in their own words: what happened, how it felt, and what they'd tell someone a few steps behind.</div>
+ <p class="muted">If anything here hits close to home, the National Problem Gambling Helpline is free and confidential: call or text 1-800-GAMBLER.</p>
+ <div class="rnav"><button data-rgo="${i-1}" ${i?'':'disabled'}><span class="small">Previous</span><br><strong>${i?J[i-1].ttl:''}</strong></button><button data-rgo="${i+1}" ${i<J.length-1?'':'disabled'}><span class="small">Next</span><br><strong>${i<J.length-1?J[i+1].ttl:''}</strong></button></div>`;
+ if(!reader.open)reader.showModal();reader.scrollTop=0;rProg()}
+function rProg(){const m=reader.scrollHeight-reader.clientHeight;$('#rprog').style.width=(m>0?reader.scrollTop/m*100:100)+'%'}
+reader.addEventListener('scroll',rProg,{passive:true});
+$('#rclose').addEventListener('click',()=>reader.close());
+reader.addEventListener('click',e=>{if(e.target===reader)reader.close();const g=e.target.closest('[data-rgo]');if(g)openPost(+g.dataset.rgo)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-post]');if(a){e.preventDefault();$('#float').classList.remove('on');openPost(+a.dataset.post)}});
+
 /* ---------------- giveaway ---------------- */
-const spend=$('#spend');
-function drawSpend(){const v=+spend.value;$('#spendv').textContent='$'+v;$('#tn').textContent=v;$('#tb').style.width=(v/250*100)+'%'}
-spend.addEventListener('input',drawSpend);
-$('#never').innerHTML=[['Countdown clocks','No ticking timers pushing you to buy right now.'],['Spin-to-win wheels','No games of chance anywhere near checkout.'],['"Buy more, win more"','A bigger order never means better odds.'],['Streaks to protect','Skip a month and you lose nothing.']]
+let gb=1;
+function drawSpend(){const tot=gb*18;$('#gbags').textContent=gb;$('#ggive').textContent='$'+gb;$('#gent').textContent=store.get('sg-optout',false)?'0':'1';
+ $('#gship').textContent=tot>=40?'Free':'$5';$('#gshipn').textContent=tot>=40?'Order total $'+tot:'$'+(40-tot)+' more for free shipping';
+ const row=$('#gbagrow');const cur=row.children.length;
+ if(gb>cur){for(let i=cur;i<gb;i++){const d=document.createElement('div');d.innerHTML=pack(P[i%4]);row.append(d)}}else{while(row.children.length>gb)row.lastChild.remove()}
+ $('#gminus').disabled=gb<=1;$('#gplus').disabled=gb>=8}
+function bump(sel){if(calm)return;$(sel).animate([{transform:'translateY(6px)',opacity:.3},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}
+$('#gminus').addEventListener('click',()=>{gb=Math.max(1,gb-1);drawSpend();bump('#ggive')});
+$('#gplus').addEventListener('click',()=>{gb=Math.min(8,gb+1);drawSpend();bump('#ggive')});
+const oo=$('#optout');
+function drawOpt(){const off=store.get('sg-optout',false);oo.checked=off;$('#optl').textContent=off?'Entries are off':'Entries are on';$('#gent').textContent=off?'0':'1';$('#gentn').textContent=off?'You turned entries off':'Always one per order'}
+oo.addEventListener('change',()=>{store.set('sg-optout',oo.checked);drawOpt();toast(oo.checked?'Entries turned off. Your orders still support the mission.':'Entries turned back on.')});
+drawOpt();
+$('#never').innerHTML=[['Countdown clocks','No ticking timers pushing you to buy right now.'],['Spinning wheels or scratch cards','Nothing that looks or feels like a game of chance.'],['Extra entries for spending more','Every order counts the same, big or small.'],['Streaks or "don\'t miss out"','Skip a month and you lose nothing.']]
  .map(n=>`<div class="card rv" style="display:flex;gap:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" style="flex:none;margin-top:3px"><circle cx="12" cy="12" r="10"/><path d="M5 5l14 14"/></svg><div><strong>${n[0]}</strong><div class="muted">${n[1]}</div></div></div>`).join('');
 
 /* ---------------- brew ---------------- */
@@ -1156,7 +1296,7 @@ const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 function observeReveal(){$$('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=((i%3)*80)+'ms';ro.observe(el)})}
 
 /* ---------------- theme repaint ---------------- */
-function repaint(){$('#rail').innerHTML=P.map(tile).join('');drawShop();drawSub();drawCart();drawHJ();if(pd.id&&$('#v-product').classList.contains('on'))pdp(pd.id)}
+function repaint(){if(window.fmPaint)fmPaint();$('#rail').innerHTML=P.map(tile).join('');drawShop();drawSub();drawCart();drawHJ();if(pd.id&&$('#v-product').classList.contains('on'))pdp(pd.id)}
 
 /* ---------------- routing ---------------- */
 const views=['home',...V.map(v=>v[0])];
@@ -1169,6 +1309,7 @@ function route(){let h=location.hash.slice(1);let v=h;
  window.scrollTo({top:0,behavior:'instant'});
  if(v==='product')pdp(h.slice(7));
  if(v==='story'){delete hj.dataset.set;hjLayout()}
+ if(v==="home"&&window.fmPaint)requestAnimationFrame(fmPaint);
  cur.classList.remove('lab','lnk');
  observeReveal();plx();
  const name=v==='product'?(byId(h.slice(7))||{}).name:(V.find(x=>x[0]===v)||[,''])[1];
