@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady Ground Co.</title>
+<meta name="description" content="Steady Ground Co. — small-batch coffee founded by two friends in recovery. Good coffee. Greater purpose. One morning at a time.">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f3;--surface:#fff;--sunk:#eeebe5;--line:#e0dbd1;--line2:#c7c0b2;
+  --ink:#16181d;--muted:#625c52;--accent:#9a4317;--accent-soft:#f6e9df;--accent-ink:#fff;
+  --gold:#d99a1b;--ok:#2f7d4f;--ok-soft:#e3f1e8;
+  --kraft:#c9a57a;--kraft2:#b48c5f;
+  --shadow:0 1px 2px rgb(23 27 34/.04),0 2px 6px rgb(23 27 34/.05);
+  --lift:0 2px 4px rgb(23 27 34/.05),0 16px 36px -10px rgb(23 27 34/.18);
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.4,.5,1);
+  --font:Figtree,"Segoe UI Variable Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+html.dark{
+  --bg:#0f1217;--surface:#171b22;--sunk:#13171d;--line:#262c36;--line2:#3a4250;
+  --ink:#eef0f3;--muted:#a3abb7;--accent:#f0a473;--accent-soft:#2a1d15;--accent-ink:#1a0e07;
+  --gold:#ecbc4c;--ok:#5fc489;--ok-soft:#14281d;
+  --shadow:0 1px 2px rgb(0 0 0/.3);--lift:0 2px 4px rgb(0 0 0/.3),0 18px 40px -12px rgb(0 0 0/.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .3s,color .3s}
+h1,h2,h3,h4{margin:0 0 .45em;line-height:1.08;letter-spacing:-.025em;font-weight:500}
+h1{font-size:clamp(42px,6.4vw,84px);font-weight:400;letter-spacing:-.035em}
+h2{font-size:clamp(32px,4.2vw,56px);font-weight:400;letter-spacing:-.03em}
+h3{font-size:clamp(20px,1.8vw,24px);font-weight:600;letter-spacing:-.015em}
+p{margin:0 0 1em;max-width:64ch}
+a{color:inherit}
+svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,select{font:inherit;color:inherit}
+:where(a,button,input,select,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.sec{padding-block:clamp(64px,9vw,140px)}
+.muted{color:var(--muted)}
+.lede{font-size:clamp(18px,1.5vw,21px);color:var(--muted);max-width:56ch}
+.small{font-size:14px;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-999px;top:8px;z-index:999;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px}
+.skip:focus{left:12px}
+
+/* pills & buttons */
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:500;box-shadow:var(--shadow)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:transform .25s var(--spring)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);border-radius:inherit;transition:transform .4s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn:hover{color:var(--accent-ink)}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.btn.line::before{background:var(--ink)}
+.btn.line:hover{color:var(--bg)}
+.btn.sm{min-height:44px;padding:0 20px;font-size:15px}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;color:var(--accent);min-height:44px}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);transition:background .2s,border-color .2s}
+.ib:hover{border-color:var(--line2)}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--ink);display:grid;place-items:center;flex:none;transition:transform .5s var(--spring)}
+.brand:hover .mark{transform:rotate(-8deg)}
+.mark svg{width:24px;height:24px}
+.brand small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.tabs{display:flex;gap:2px;margin:0 auto;height:100%}
+.tabs a{position:relative;display:flex;align-items:center;padding:0 13px;text-decoration:none;font-size:15px;font-weight:500;color:var(--muted);transition:color .2s}
+.tabs a:hover,.tabs a.on{color:var(--ink)}
+.tabs a::after{content:"";position:absolute;left:13px;right:13px;bottom:16px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .35s var(--ease)}
+.tabs a.on::after{transform:scaleX(1)}
+.hr{display:flex;align-items:center;gap:10px;margin-left:auto}
+.cartb{position:relative}
+.cartb b{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:12px;display:grid;place-items:center;transform:scale(0);transition:transform .35s var(--spring)}
+.cartb b.has{transform:scale(1)}
+.burger{display:none}
+.burger span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .35s var(--ease)}
+.burger span+span{margin-top:5px}
+body.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}
+body.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.overlay{position:fixed;inset:76px 0 0;background:var(--bg);z-index:55;padding:24px clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:4px;opacity:0;pointer-events:none;transition:opacity .3s}
+body.menu-open .overlay{opacity:1;pointer-events:auto}
+.overlay a{font-size:clamp(34px,9vw,52px);letter-spacing:-.03em;text-decoration:none;padding:6px 0;transform:translateY(16px);opacity:0;transition:transform .5s var(--ease),opacity .5s}
+body.menu-open .overlay a{transform:none;opacity:1}
+.overlay a.on{color:var(--accent)}
+@media(max-width:1080px){.tabs{display:none}.burger{display:grid}.hd .btn{display:none}}
+@media(min-width:1081px){.overlay{display:none}}
+
+/* views */
+.view{display:none}
+.view.on{display:block;animation:vin .6s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rv{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+html.js .rv:not(.in){opacity:0;transform:translateY(28px)}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,90px)}
+.hero h1{max-width:13ch;margin-top:22px}
+.hero .lede{margin:8px 0 34px}
+.hrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.mosaic{position:relative;margin-top:clamp(48px,6vw,80px);height:clamp(440px,52vw,620px);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;height:100%;transition:transform .6s var(--ease)}
+.col{display:flex;flex-direction:column;gap:18px;animation:drift 46s linear infinite}
+.col:nth-child(2){animation-duration:58s;animation-direction:reverse}
+.col:nth-child(3){animation-duration:52s}
+.col:nth-child(4){animation-duration:64s;animation-direction:reverse}
+.mosaic:hover .col{animation-play-state:paused}
+@keyframes drift{to{transform:translateY(calc(-50% - 9px))}}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(n+3){display:none}}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);transition:transform .4s var(--spring),box-shadow .4s}
+.mc:hover{transform:translateY(-4px) scale(1.015);box-shadow:var(--lift)}
+.mc.art{padding:0;overflow:hidden;aspect-ratio:4/5;display:grid;place-items:center}
+.mc.art svg{width:62%}
+.mc .lb{font-size:13px;color:var(--muted);font-weight:500}
+.mc .big{font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.mc .q{font-size:22px;line-height:1.25;letter-spacing:-.02em}
+.tline{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:12px}
+.tline i{display:block;height:100%;width:62%;background:var(--accent);border-radius:3px}
+.avs{display:flex}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;border:2px solid var(--surface)}
+.av+.av{margin-left:-8px}
+
+/* proof row */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.proof>div{border-left:2px solid var(--ink);padding-left:20px}
+.proof h3{margin-top:14px}
+.proof svg{width:30px;height:30px;color:var(--accent)}
+@media(max-width:760px){.proof{grid-template-columns:1fr}}
+
+/* finder */
+.finder{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);box-shadow:var(--shadow)}
+@media(max-width:900px){.finder{grid-template-columns:1fr}}
+.q-step{margin-bottom:24px}
+.q-step>div:first-child{font-weight:600;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:500;font-size:15px;transition:border-color .2s,background .2s,color .2s,transform .2s var(--spring)}
+.seg button:hover{border-color:var(--line2)}
+.seg button:active{transform:scale(.96)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.result{border-radius:24px;background:var(--sunk);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:16px;min-height:100%}
+.result .bagw{border-radius:18px;aspect-ratio:16/11;display:grid;place-items:center;overflow:hidden;transition:background .5s}
+.result .bagw svg{height:84%;width:auto;transition:transform .6s var(--spring)}
+.result.swap .bagw svg{transform:translateY(10px) rotate(-6deg) scale(.92)}
+.match{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--ok);background:var(--ok-soft);padding:4px 12px;border-radius:999px;width:max-content}
+
+/* showcase panels */
+.panel{border-radius:32px;overflow:hidden;position:relative;aspect-ratio:16/8;display:grid;place-items:center;transform:scale(var(--s,1));transition:transform .1s linear;will-change:transform}
+@media(max-width:760px){.panel{aspect-ratio:4/4}}
+.panel>svg{position:absolute;inset:0;width:100%;height:100%}
+.panel .pbag{position:relative;height:72%;filter:drop-shadow(0 30px 30px rgb(40 20 10/.35));transition:transform .4s var(--ease)}
+.pcap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:26px;align-items:start}
+.pcap h3{font-size:clamp(22px,2.2vw,30px);font-weight:500;letter-spacing:-.02em}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.note svg{color:var(--accent);width:28px;height:28px}
+@media(max-width:760px){.pcap{grid-template-columns:1fr}}
+
+/* rows list (journal latest) */
+.rows{border:1px solid var(--line);border-radius:22px;background:var(--surface);overflow:hidden}
+.rowi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 24px;border-top:1px solid var(--line);text-decoration:none;transition:background .2s}
+.rowi:first-child{border-top:0}
+.rowi:hover{background:var(--sunk)}
+.rowi strong{display:block;font-weight:600}
+.badge{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-rec{background:var(--ok-soft);color:var(--ok)}
+.b-bld{background:var(--accent-soft);color:var(--accent)}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.shead h2{margin:0}
+
+/* product grid */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.prod{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:14px 14px 20px;display:flex;flex-direction:column;transition:box-shadow .35s,transform .35s var(--ease);isolation:isolate}
+.prod::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 10%,transparent),transparent 60%);opacity:0;transition:opacity .3s;z-index:-1;pointer-events:none}
+.prod:hover::before{opacity:1}
+.prod:hover{box-shadow:var(--lift);transform:translateY(-4px)}
+.prod .art{border-radius:18px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;margin-bottom:16px;position:relative}
+.prod .art svg{height:78%;width:auto;transition:transform .6s var(--spring)}
+.prod:hover .art svg{transform:translateY(-8px) rotate(-3deg)}
+.prod .qv{position:absolute;left:50%;bottom:14px;transform:translate(-50%,12px);opacity:0;transition:transform .35s var(--ease),opacity .3s;background:var(--surface);color:var(--ink);border-radius:999px;padding:0 18px;min-height:40px;font-size:14px;font-weight:600;box-shadow:var(--lift)}
+.prod:hover .qv,.prod:focus-within .qv{transform:translate(-50%,0);opacity:1}
+@media(hover:none){.prod .qv{transform:translate(-50%,0);opacity:1}}
+.prod .px{padding:0 6px;display:flex;flex-direction:column;flex:1}
+.pt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pt h3{margin:0}
+.price{font-weight:600;font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.roast{display:flex;align-items:center;gap:3px;margin-top:6px;font-size:13px;color:var(--muted)}
+.roast i{width:14px;height:5px;border-radius:3px;background:var(--line)}
+.roast i.f{background:var(--accent)}
+.prod .btn{margin-top:auto;width:100%}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:28px}
+select.sel{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);padding:0 40px 0 18px;font-size:15px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+
+/* modal */
+dialog{border:0;padding:0;border-radius:28px;background:var(--surface);color:var(--ink);width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:0 40px 100px -20px rgb(0 0 0/.5)}
+dialog[open]{animation:pop .4s var(--spring)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+dialog::backdrop{background:rgb(15 18 23/.5);backdrop-filter:blur(6px)}
+.qvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.qvg .art{display:grid;place-items:center;min-height:340px}
+.qvg .art svg{height:76%;max-height:420px;width:auto}
+.qvg .body{padding:clamp(22px,3vw,40px);overflow:auto}
+@media(max-width:760px){.qvg{grid-template-columns:1fr}.qvg .art{min-height:240px}}
+.close{position:absolute;top:14px;right:14px;z-index:2}
+.opt{margin:18px 0}
+.opt>div:first-child{font-size:14px;font-weight:600;margin-bottom:8px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;height:48px}
+.qty button{width:44px;height:44px;font-size:20px}
+.qty span{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* drawer */
+.shade{position:fixed;inset:0;background:rgb(15 18 23/.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(440px,100%);background:var(--surface);z-index:90;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .5s var(--ease)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.ship{padding:16px 22px;border-bottom:1px solid var(--line);font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:3px;transition:width .6s var(--ease)}
+.items{flex:1;overflow:auto;padding:6px 22px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .th{width:64px;height:64px;border-radius:14px;display:grid;place-items:center}
+.it .th svg{height:80%;width:auto}
+.it .qty{height:38px}.it .qty button{width:34px;height:36px;font-size:17px}
+.df{padding:18px 22px 24px;border-top:1px solid var(--line)}
+.sumr{display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin-bottom:4px}
+.empty{text-align:center;padding:56px 12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:120;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:500;font-size:15px;display:flex;gap:10px;align-items:center;transition:transform .5s var(--spring);max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+
+/* rotating badge */
+.orbit{position:fixed;right:clamp(14px,2.5vw,32px);bottom:clamp(14px,2.5vw,32px);width:112px;height:112px;z-index:50;display:grid;place-items:center;transition:transform .4s var(--spring)}
+.orbit:hover{transform:scale(1.06)}
+.orbit::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:var(--lift)}
+.orbit svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.orbit:hover svg.ring{animation-duration:6s}
+.orbit .core{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:var(--lift)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.orbit{width:88px;height:88px}.orbit .core{width:48px;height:48px}}
+
+/* story */
+.founders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.fc{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+.mono{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:26px;font-weight:600;color:#fff}
+.tl{position:relative;display:grid;gap:0;max-width:860px}
+.tli{display:grid;grid-template-columns:130px 28px minmax(0,1fr);gap:16px;padding-bottom:34px;position:relative}
+.tli b{font-weight:600;color:var(--muted);font-size:15px;padding-top:2px}
+.tli .pin{width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--line2);margin-top:6px;position:relative;z-index:1}
+.tli.done .pin{background:var(--ink);border-color:var(--ink)}
+.tli.now .pin{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px var(--accent-soft)}
+.tli::before{content:"";position:absolute;left:calc(130px + 16px + 6px);top:20px;bottom:0;width:2px;background:var(--line)}
+.tli:last-child::before{display:none}
+.tli h3{margin-bottom:4px}
+@media(max-width:560px){.tli{grid-template-columns:28px minmax(0,1fr)}.tli b{grid-column:2;order:-1}.tli .pin{grid-row:1/3}.tli::before{left:6px}}
+
+/* journal */
+.jtool{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
+.search{position:relative;flex:1 1 260px;max-width:420px}
+.search input{width:100%;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);padding:0 18px 0 46px;font-size:16px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+.post:hover{transform:translateY(-5px);box-shadow:var(--lift)}
+.post .cv{aspect-ratio:16/10;overflow:hidden}
+.post .cv svg{width:100%;height:100%;transition:transform .8s var(--ease)}
+.post:hover .cv svg{transform:scale(1.06)}
+.post .pb{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
+.post h3{margin:0}
+.by{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.by .av{width:28px;height:28px;font-size:11px;border:0}
+.nores{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:22px;display:none}
+
+/* giveaway */
+.gcalc{background:var(--ink);color:var(--bg);border-radius:32px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+html.dark .gcalc{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:900px){.gcalc{grid-template-columns:1fr}}
+.gcalc .muted{color:color-mix(in srgb,currentColor 62%,transparent)}
+.range{width:100%;accent-color:var(--accent);height:36px}
+.cmp{display:grid;gap:18px}
+.cmp .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
+.cmp .tr{grid-column:1/-1;height:12px;border-radius:6px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.cmp .tr i{display:block;height:100%;border-radius:6px;transition:width .5s var(--ease)}
+.cmp .n{font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.never{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.never>div{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.never .x{width:36px;height:36px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;counter-reset:s}
+.steps3>div{counter-increment:s;padding:24px;border-radius:22px;border:1px solid var(--line);background:var(--surface)}
+.steps3>div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;margin-bottom:14px}
+
+/* brew */
+.brew{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}
+@media(max-width:900px){.brew{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.stepper{display:flex;align-items:center;gap:14px}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.outs div{background:var(--sunk);border-radius:18px;padding:18px}
+.outs b{display:block;font-size:clamp(36px,4.5vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.timer{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:18px 0 22px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.clock{position:relative;width:96px;height:96px;flex:none}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock span{position:absolute;inset:0;display:grid;place-items:center;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+ol.how{list-style:none;margin:0;padding:0}
+ol.how li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 12px;border-radius:16px;transition:background .3s,opacity .3s}
+ol.how li time{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:15px}
+ol.how.running li{opacity:.45}
+ol.how li.cur{background:var(--accent-soft);opacity:1}
+ol.how li.cur time{color:var(--accent)}
+ol.how li.past{opacity:.8}
+
+/* community */
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);text-decoration:none;font-weight:600;transition:background .25s,color .25s,border-color .25s}
+.socials a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.feed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden}
+.tile svg{width:100%;height:100%;transition:transform .7s var(--ease)}
+.tile:hover svg{transform:scale(1.08)}
+.tile span{position:absolute;inset:auto 0 0;padding:30px 14px 12px;color:#fff;font-size:14px;font-weight:600;text-align:left;background:linear-gradient(transparent,rgb(0 0 0/.6));transform:translateY(100%);transition:transform .4s var(--ease)}
+.tile:hover span,.tile:focus-visible span{transform:none}
+.newsbox{background:var(--ink);color:var(--bg);border-radius:32px;padding:clamp(26px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+html.dark .newsbox{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:860px){.newsbox{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600}
+.frow{display:flex;gap:10px;flex-wrap:wrap}
+.frow input{flex:1 1 220px;min-height:52px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;padding:0 22px;font-size:16px}
+.frow .btn{background:var(--accent);color:var(--accent-ink)}
+.frow .btn::before{background:var(--bg)}
+.frow .btn:hover{color:var(--ink)}
+.err{font-size:14px;color:#ff9c8a;min-height:20px}
+.ok{color:var(--ok)}
+
+/* help + footer */
+.help{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.help .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:center;padding-block:34px}
+.help strong{font-size:22px;font-weight:600;letter-spacing:-.02em}
+footer{padding-block:64px 120px}
+.fcols{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px}
+@media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+footer h4{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px;letter-spacing:0}
+footer a{display:block;text-decoration:none;padding:5px 0}
+footer a:hover{color:var(--accent)}
+.giant{font-size:clamp(56px,13vw,200px);font-weight:500;letter-spacing:-.05em;line-height:.9;margin-top:60px;color:var(--ink);opacity:.08;white-space:nowrap;overflow:hidden;user-select:none}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}html.js .rv:not(.in){opacity:1;transform:none}.panel{transform:none!important}}
+</style>
+<script>
+try{var t=localStorage.getItem('sg-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}
+document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="hdr">
+  <div class="wrap hd">
+    <a class="brand" href="#home" aria-label="Steady Ground Co. home">
+      <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="5.5" fill="#f0a473"/><rect x="3" y="13" width="18" height="8" fill="currentColor" style="color:var(--ink)"/><rect x="4" y="13.2" width="16" height="2" rx="1" fill="#fff"/></svg></span>
+      <span>Steady Ground Co.<small>Small-batch coffee · Founded in recovery</small></span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Main"></nav>
+    <div class="hr">
+      <button class="ib" id="theme" aria-label="Switch light or dark mode"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="ib cartb" id="cartbtn" aria-label="Open cart"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count" class="num">0</b></button>
+      <a class="btn sm" href="#shop">Shop coffee</a>
+      <button class="ib burger" id="burger" aria-label="Menu" aria-expanded="false"><span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="overlay" id="overlay" aria-label="Mobile"></nav>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<section class="view" id="v-home">
+  <div class="wrap hero">
+    <span class="pill"><span class="dot"></span>Pre-launch · Sample roasts in progress</span>
+    <h1>Good coffee. Greater purpose.</h1>
+    <p class="lede">One morning at a time. Small-batch coffee from two friends in recovery, roasted to order, with the whole journey shared in the open.</p>
+    <div class="hrow">
+      <a class="btn" href="#shop">Shop the roasts <svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn line" href="#story">Read our story</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="mosaic" id="mosaic" aria-hidden="true"><div class="cols" id="cols"></div></div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="proof">
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg><h3>Roasted to order</h3><p class="muted">Small batches, shipped within days of roasting. Specialty-grade beans and nothing to hide behind.</p></div>
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><h3>One order, one entry</h3><p class="muted">Giveaways that never reward spending more. Every order counts once, and there's always a free way in.</p></div>
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg><h3>Built on recovery</h3><p class="muted">A share of every bag supports recovery programs, and we document the honest story of building this.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:clamp(64px,9vw,140px)">
+    <div class="shead rv"><h2>Find your roast</h2><p class="lede" style="margin:0">Two quick questions. We'll point you to the bag that fits your mornings.</p></div>
+    <div class="finder rv">
+      <div>
+        <div class="q-step"><div>How do you brew?</div><div class="seg" id="q1"></div></div>
+        <div class="q-step"><div>What do you like in a cup?</div><div class="seg" id="q2"></div></div>
+        <p class="small" style="margin:0">Change an answer any time. The match updates as you go.</p>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="shead rv"><h2>What we're building</h2><a class="link" href="#journal">Follow the journal →</a></div>
+    <div id="panels"></div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="shead rv"><div><h2>Latest from the journal</h2><p class="lede" style="margin:0">Recovery and business, posted as it happens.</p></div><a class="link" href="#journal">View all →</a></div>
+    <div class="rows rv" id="latest"></div>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="view" id="v-shop">
+  <div class="wrap sec" style="padding-top:clamp(40px,6vw,80px)">
+    <h1 style="max-width:12ch">The roasts</h1>
+    <p class="lede">Four coffees, a sampler and one good mug. Roasted to order and shipped in 12 oz bags.</p>
+    <div class="toolbar" style="margin-top:36px">
+      <div class="seg" id="filters" role="group" aria-label="Filter"></div>
+      <label class="small" style="display:flex;align-items:center;gap:10px">Sort <select class="sel" id="sort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="roast">Roast level</option></select></label>
+    </div>
+    <div class="grid" id="plist"></div>
+    <p class="small" style="margin-top:22px">Coffees, origins and prices are sample content for this mockup.</p>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="view" id="v-story">
+  <div class="wrap sec" style="padding-top:clamp(40px,6vw,80px)">
+    <span class="pill"><span class="dot"></span>Elijah &amp; Arvin Jay</span>
+    <h1 style="max-width:15ch;margin-top:22px">Two friends, one table, a lot of mornings.</h1>
+    <p class="lede">We both know what it's like to chase the next win, and what it takes to stop. Coffee was there for the quiet mornings that followed. Steady Ground Co. is what we're building with them.</p>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(64px,9vw,140px)">
+    <div class="founders" id="founders"></div>
+    <div class="shead" style="margin-top:clamp(64px,8vw,120px)"><h2>Where we are</h2><p class="small" style="margin:0">Milestones are placeholders to update as you go.</p></div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section class="view" id="v-journal">
+  <div class="wrap sec" style="padding-top:clamp(40px,6vw,80px)">
+    <h1 style="max-width:12ch">The journal</h1>
+    <p class="lede">Two tracks, told honestly: staying in recovery, and starting a company from nothing.</p>
+    <div class="jtool" style="margin-top:36px">
+      <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="jq" type="search" placeholder="Search posts" aria-label="Search posts"></div>
+      <div class="seg" id="jf" role="group" aria-label="Filter posts"></div>
+    </div>
+    <div class="posts" id="posts"></div>
+    <div class="nores" id="nores">No posts match that search yet.</div>
+    <p class="small" style="margin-top:22px">Sample entries to show the layout. Replace them with your own posts.</p>
+  </div>
+</section>
+
+<!-- ============ GIVEAWAY ============ -->
+<section class="view" id="v-giveaway">
+  <div class="wrap sec" style="padding-top:clamp(40px,6vw,80px)">
+    <span class="pill"><span class="dot"></span>Monthly · Opens at launch</span>
+    <h1 style="max-width:14ch;margin-top:22px">A giveaway without the chase.</h1>
+    <p class="lede">We want to thank the people who support the mission. We also know what chasing a win does to a person, so we built this to take the chase out.</p>
+  </div>
+  <div class="wrap">
+    <div class="gcalc">
+      <div>
+        <h2 style="font-size:clamp(28px,3.4vw,44px)">Spending more never changes your odds.</h2>
+        <p class="muted">Drag to set an order total. Many "spend and win" promotions give one entry per dollar spent. Ours gives one entry per order, every time.</p>
+        <label for="spend" style="display:block;font-weight:600;margin-top:22px">Order total: <span id="spendv" class="num">$40</span></label>
+        <input class="range" type="range" id="spend" min="10" max="250" step="5" value="40">
+      </div>
+      <div class="cmp">
+        <div class="r"><span>Typical "1 entry per $1" promotion</span><span class="n" id="tn">40</span><div class="tr"><i id="tb" style="background:color-mix(in srgb,currentColor 45%,transparent)"></i></div></div>
+        <div class="r"><span><strong>Steady Ground: any order</strong></span><span class="n" style="color:var(--accent)">1</span><div class="tr"><i id="ob" style="background:var(--accent)"></i></div></div>
+        <div class="r"><span><strong>Steady Ground: free by mail</strong></span><span class="n" style="color:var(--accent)">1</span><div class="tr"><i id="mb" style="background:var(--accent)"></i></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap sec">
+    <div class="shead"><div><h2>What you won't see here</h2><p class="lede" style="margin:0">Some promotions are designed to feel like a slot machine. We left these out on purpose.</p></div></div>
+    <div class="never" id="never"></div>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(64px,9vw,140px)">
+    <div class="shead"><h2>How it works</h2><p class="small" style="margin:0">Prizes are sample content. Have official rules reviewed for your state before launch.</p></div>
+    <div class="steps3">
+      <div><h3>Order anything, or mail a postcard</h3><p class="muted" style="margin:0">Any order enters you once for that month. A postcard with your name and email enters you once, free, with the same odds.</p></div>
+      <div><h3>One draw a month</h3><p class="muted" style="margin:0">On the last day of the month we draw one winner, on camera, and post it in the journal.</p></div>
+      <div><h3>Prizes about mornings</h3><p class="muted" style="margin:0">A pour-over kit, a few months of coffee, or a donation to a recovery program in the winner's name.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BREW ============ -->
+<section class="view" id="v-brew">
+  <div class="wrap sec" style="padding-top:clamp(40px,6vw,80px)">
+    <h1 style="max-width:12ch">Brew guide</h1>
+    <p class="lede">Pick a method and how many cups. We'll do the maths, then talk you through it with a timer.</p>
+    <div class="seg" id="methods" role="group" aria-label="Brew method" style="margin:32px 0 22px"></div>
+    <div class="brew">
+      <div class="card">
+        <div style="font-weight:600;margin-bottom:10px">Cups</div>
+        <div class="stepper"><div class="qty"><button id="cminus" aria-label="Fewer cups">−</button><span id="cups" class="num">2</span><button id="cplus" aria-label="More cups">+</button></div><span class="small">About 240 g of water per cup</span></div>
+        <label for="ratio" style="display:block;font-weight:600;margin:24px 0 4px">Strength · 1 : <span id="ratiov" class="num">16</span></label>
+        <input class="range" type="range" id="ratio" min="12" max="18" value="16">
+        <div class="small" style="display:flex;justify-content:space-between"><span>Stronger</span><span>Lighter</span></div>
+        <div class="outs"><div><b id="og">30</b><span class="small">grams of coffee</span></div><div><b id="ow">480</b><span class="small">grams of water</span></div></div>
+        <p class="small" id="grind" style="margin:18px 0 0"></p>
+      </div>
+      <div class="card">
+        <div class="timer">
+          <div class="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--sunk)" stroke-width="8"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><span id="clock">0:00</span></div>
+          <div style="flex:1 1 180px"><h3 id="mt" style="margin-bottom:4px">Pour-over</h3><div class="small" id="mtime"></div></div>
+          <div class="hrow"><button class="btn sm" id="tgo">Start brew</button><button class="btn sm line" id="treset">Reset</button></div>
+        </div>
+        <ol class="how" id="how"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="view" id="v-community">
+  <div class="wrap sec" style="padding-top:clamp(40px,6vw,80px)">
+    <h1 style="max-width:12ch">Follow the build</h1>
+    <p class="lede">Roast days, honest check-ins, behind-the-scenes and every giveaway winner.</p>
+    <div class="socials" style="margin:32px 0 40px">
+      <a href="#community"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+      <a href="#community"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.2 1.7 3.7 4 4v3a7 7 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg>TikTok</a>
+      <a href="#community"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12a31 31 0 0 0 .4 3.8 3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg>YouTube</a>
+    </div>
+    <div class="feed" id="feed"></div>
+    <p class="small" style="margin-top:14px">@steadygroundco is a placeholder handle. Tiles are illustrations until real posts are linked.</p>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(64px,9vw,140px)">
+    <div class="newsbox" id="news-sec">
+      <div><h2 style="font-size:clamp(30px,3.6vw,48px)">The Morning Note</h2><p class="muted" style="margin:0;color:inherit;opacity:.72">One short email on Sundays: what we roasted, what we learned, and one thing that kept us steady that week.</p></div>
+      <form class="field" id="news" novalidate>
+        <label for="email">Email address</label>
+        <div class="frow"><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit">Join</button></div>
+        <div class="err" id="emsg" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="help" aria-label="Gambling help">
+  <div class="wrap">
+    <div><strong>Struggling with gambling?</strong><div class="muted">Help is free, confidential and available 24/7. You're not alone.</div></div>
+    <div><strong style="color:var(--accent)">1-800-GAMBLER</strong><div class="small">National Problem Gambling Helpline (US) · 1-800-426-2537</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="#home" style="padding:0"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="5.5" fill="#f0a473"/><rect x="3" y="13" width="18" height="8" fill="var(--ink)"/><rect x="4" y="13.2" width="16" height="2" rx="1" fill="#fff"/></svg></span>Steady Ground Co.</a><p class="muted" style="margin-top:14px">Good coffee. Greater purpose. One morning at a time.</p></div>
+      <div><h4>Shop</h4><a href="#shop">All coffee</a><a href="#shop">Sampler</a><a href="#brew">Brew guide</a></div>
+      <div><h4>Mission</h4><a href="#story">Our story</a><a href="#journal">Journal</a><a href="#giveaway">Giveaways</a></div>
+      <div><h4>Connect</h4><a href="#community">Community</a><a href="#community">The Morning Note</a></div>
+    </div>
+    <div class="giant" aria-hidden="true">Steady Ground</div>
+    <p class="small" style="margin-top:24px">© 2026 Steady Ground Co. · Design mockup, not a live store.</p>
+  </div>
+</footer>
+
+<button class="orbit" id="orbit" aria-label="Join the Morning Note newsletter">
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-size="10.5" font-weight="600" letter-spacing="2.2" fill="var(--ink)" font-family="Figtree,sans-serif"><textPath href="#circ">ONE MORNING AT A TIME · THE MORNING NOTE ·</textPath></text></svg>
+  <span class="core"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg></span>
+</button>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h3 style="margin:0">Your cart</h3><button class="ib" id="cx" aria-label="Close cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="df"><div class="sumr"><span>Subtotal</span><span id="sum" class="num">$0.00</span></div><p class="small" style="margin:0 0 14px">This order counts as one giveaway entry, whatever its size.</p><button class="btn" id="checkout" style="width:100%">Checkout</button></div>
+</aside>
+
+<dialog id="dlg"><button class="ib close" id="dx" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="dbody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const money=n=>'$'+n.toFixed(2);
+let toastT;
+function toast(m){const t=$('#toast');t.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';t.append(m);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ---------- data ---------- */
+const P=[
+ {id:'steady',name:'Steady',roast:'Medium',lvl:3,origin:'Colombia · Huila',notes:['Caramel','Red apple','Cocoa'],price:18,lab:'#7c2d12',bg:'#f1ddd0',dbg:'#3a2419',blurb:'Our everyday roast. Balanced, sweet and easy to love, black or with milk.'},
+ {id:'first',name:'First Light',roast:'Light',lvl:1,origin:'Ethiopia · Yirgacheffe',notes:['Jasmine','Lemon','Honey'],price:19,lab:'#c98a12',bg:'#f8ebc8',dbg:'#3a3018',blurb:'Bright and floral, like the first hour of a clear morning.'},
+ {id:'haul',name:'Long Haul',roast:'Dark',lvl:5,origin:'Sumatra · Aceh',notes:['Dark chocolate','Cedar','Molasses'],price:18,lab:'#1f2328',bg:'#dcd4c8',dbg:'#26282c',blurb:'Deep and syrupy, for the mornings that need a little more.'},
+ {id:'slate',name:'Clean Slate',roast:'Decaf',lvl:3,origin:'Peru · Swiss Water',notes:['Brown sugar','Almond','Plum'],price:19,lab:'#2f6b4a',bg:'#d9e8dc',dbg:'#1c2c23',blurb:'All the flavour, none of the caffeine. Swiss Water processed.'},
+ {id:'daybreak',name:'Daybreak Sampler',roast:'Sampler',lvl:0,origin:'Three 4 oz bags',notes:['First Light','Steady','Long Haul'],price:24,lab:'#9a4317',bg:'#f3e2d3',dbg:'#33231a',blurb:'Not sure yet? Try three of our roasts side by side.'},
+ {id:'mug',name:'One Morning Mug',roast:'Gear',lvl:0,origin:'Stoneware · 12 oz',notes:['Hand-glazed','Dishwasher safe'],price:16,lab:'#16181d',bg:'#e8e4dc',dbg:'#24272d',mug:1,blurb:'Heavy, warm in the hand, and made for slow mornings.'}
+];
+const dark=()=>document.documentElement.classList.contains('dark');
+const pbg=p=>dark()?p.dbg:p.bg;
+function bag(p){
+ if(p.mug)return `<svg viewBox="0 0 200 200" style="height:62%"><ellipse cx="96" cy="182" rx="64" ry="9" fill="#000" opacity=".14"/><path d="M146 78c34-3 36 52 2 55" fill="none" stroke="#ece6dc" stroke-width="15" stroke-linecap="round"/><path d="M36 60h120v84c0 20-16 36-36 36H72c-20 0-36-16-36-36z" fill="#f4efe7"/><path d="M124 60h32v84c0 20-16 36-36 36h-6c18-8 10-30 10-44z" fill="#d8cfc2" opacity=".7"/><path d="M36 100h120v26H36z" fill="${p.lab}"/><circle cx="96" cy="113" r="6" fill="#f0a473"/><rect x="86" y="113" width="20" height="7" fill="${p.lab}"/><ellipse cx="96" cy="60" rx="60" ry="10" fill="#e9e2d6"/><ellipse cx="96" cy="61" rx="52" ry="6.5" fill="#3a1d12"/><path d="M44 70v70" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/></svg>`;
+ const t=p.name.split(' ');
+ return `<svg viewBox="0 0 170 230"><ellipse cx="85" cy="222" rx="62" ry="7" fill="#000" opacity=".16"/>
+ <path d="M30 34 L140 34 L148 210 Q148 218 140 218 L30 218 Q22 218 22 210 Z" fill="#c9a57a"/>
+ <path d="M118 34 L140 34 L148 210 Q148 218 140 218 L124 218 Z" fill="#000" opacity=".12"/>
+ <path d="M30 34 L52 34 L46 218 L30 218 Q22 218 22 210 Z" fill="#fff" opacity=".1"/>
+ <path d="M26 14h118v24H26z" fill="#b48c5f"/><g stroke="#8f6a42" stroke-width="1.2" opacity=".6"><path d="M28 20h114M28 25h114M28 30h114"/></g>
+ <circle cx="85" cy="58" r="7" fill="#a98256"/><circle cx="85" cy="58" r="3" fill="#8f6a42"/>
+ <rect x="38" y="82" width="94" height="104" rx="8" fill="#fbf8f2"/>
+ <circle cx="85" cy="112" r="11" fill="#f0a473"/><rect x="66" y="112" width="38" height="13" fill="#fbf8f2"/><rect x="68" y="113" width="34" height="3" rx="1.5" fill="${p.lab}"/>
+ <text x="85" y="144" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="15" fill="${p.lab}" letter-spacing="-.3">${t[0]}</text>
+ <text x="85" y="158" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="9" fill="${p.lab}" opacity=".8">${t[1]||p.roast}</text>
+ <rect x="38" y="170" width="94" height="16" fill="${p.lab}"/><text x="85" y="181" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="7" fill="#fff" letter-spacing="1">STEADY GROUND CO.</text>
+ </svg>`}
+const roastBar=p=>p.lvl?`<div class="roast">${[1,2,3,4,5].map(i=>`<i class="${i<=p.lvl?'f':''}"></i>`).join('')}<span style="margin-left:8px">${p.roast} roast</span></div>`:`<div class="roast">${p.roast}</div>`;
+const card=p=>`<article class="prod">
+ <div class="art" style="background:${pbg(p)}">${bag(p)}<button class="qv" data-qv="${p.id}">Quick view</button></div>
+ <div class="px"><div class="pt"><h3>${p.name}</h3><span class="price">$${p.price}</span></div>
+ <div class="small">${p.origin}</div>${roastBar(p)}
+ <div class="tags">${p.notes.map(n=>`<span>${n}</span>`).join('')}</div>
+ <button class="btn sm" data-add="${p.id}">Add to cart</button></div></article>`;
+
+/* ---------- nav ---------- */
+const V=[['home','Home'],['shop','Shop'],['story','Our story'],['journal','Journal'],['giveaway','Giveaways'],['brew','Brew guide'],['community','Community']];
+$('#tabs').innerHTML=V.map(v=>`<a href="#${v[0]}" data-v="${v[0]}">${v[1]}</a>`).join('');
+$('#overlay').innerHTML=V.map((v,i)=>`<a href="#${v[0]}" data-v="${v[0]}" style="transition-delay:${i*40}ms">${v[1]}</a>`).join('');
+const burger=$('#burger');
+burger.addEventListener('click',()=>{const o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o)});
+addEventListener('scroll',()=>$('#hdr').classList.toggle('scrolled',scrollY>8),{passive:true});
+$('#theme').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');store.set('sg-theme',d?'dark':'light');paintArt()});
+
+/* ---------- mosaic ---------- */
+const start=new Date(2026,10,1),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const mornings=Math.max(1,Math.round((today-start)/864e5)+1);
+const mcards=[
+ ()=>`<div class="mc art" data-p="steady">${bag(P[0])}</div>`,
+ ()=>`<div class="mc"><div class="lb">Mornings since day one</div><div class="big num">${mornings}</div><div class="small" style="margin-top:6px">Counting from 1 Nov 2026 (sample)</div></div>`,
+ ()=>`<div class="mc"><span class="badge b-rec">Recovery</span><div class="q" style="margin-top:12px">What a "win" means now</div><div class="by" style="margin-top:12px"><span class="av" style="background:#2f6b4a">E</span>Elijah · Journal</div></div>`,
+ ()=>`<div class="mc art" data-p="first">${bag(P[1])}</div>`,
+ ()=>`<div class="mc"><div class="lb">Brewing · Pour-over</div><div class="big num" style="margin-top:6px">2:14</div><div class="tline"><i></i></div><div class="small" style="margin-top:8px">Step 3 of 4 · Slow circles</div></div>`,
+ ()=>`<div class="mc"><div class="lb">Order #1042</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><strong>2 × Steady</strong><span class="badge b-bld">1 entry</span></div><div class="small" style="margin-top:8px">Same odds as every order</div></div>`,
+ ()=>`<div class="mc art" data-p="haul">${bag(P[2])}</div>`,
+ ()=>`<div class="mc" style="background:var(--ink);color:var(--bg);border-color:var(--ink)"><div class="q">Good coffee.<br>Greater purpose.<br><span style="color:#f0a473">One morning at a time.</span></div></div>`,
+ ()=>`<div class="mc"><div class="lb">Tasting notes · Steady</div><div class="tags" style="margin:10px 0 0"><span>Caramel</span><span>Red apple</span><span>Cocoa</span></div></div>`,
+ ()=>`<div class="mc art" data-p="slate">${bag(P[3])}</div>`,
+ ()=>`<div class="mc"><div class="avs"><span class="av" style="background:#2f6b4a">E</span><span class="av" style="background:#7c2d12">AJ</span></div><div class="q" style="margin-top:12px">Roast day #1 is on the calendar</div><div class="small" style="margin-top:6px">Community update</div></div>`,
+ ()=>`<div class="mc"><span class="badge b-bld">Building</span><div class="q" style="margin-top:12px">Naming the company</div><div class="by" style="margin-top:12px"><span class="av" style="background:#7c2d12">AJ</span>Arvin Jay · Journal</div></div>`
+];
+function paintMosaic(){const cols=[[0,1,2],[3,4,5],[6,7,8],[9,10,11]];
+ $('#cols').innerHTML=cols.map(c=>{const h=c.map(i=>mcards[i]()).join('');return `<div class="col">${h}${h}</div>`}).join('');
+ $$('#cols .mc.art').forEach(e=>{const p=P.find(x=>x.id===e.dataset.p);e.style.background=pbg(p)})}
+const mosaic=$('#mosaic');
+if(fine&&!calm){mosaic.addEventListener('pointermove',e=>{const r=mosaic.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;$('#cols').style.transform=`translateX(${-x*24}px)`});mosaic.addEventListener('pointerleave',()=>$('#cols').style.transform='')}
+
+/* ---------- finder ---------- */
+const Q1=['Pour-over','Drip machine','French press','Espresso','Cold brew'],Q2=['Bright & fruity','Smooth & sweet','Bold & chocolatey','No caffeine'];
+let a1=store.get('sg-q1','Pour-over'),a2=store.get('sg-q2','Smooth & sweet');
+if(!Q1.includes(a1))a1='Pour-over';if(!Q2.includes(a2))a2='Smooth & sweet';
+const segs=(el,arr,val)=>{$(el).innerHTML=arr.map(v=>`<button aria-pressed="${v===val}" data-v="${v}">${v}</button>`).join('')};
+function match(){const id={'Bright & fruity':'first','Smooth & sweet':'steady','Bold & chocolatey':'haul','No caffeine':'slate'}[a2];
+ const p=P.find(x=>x.id===id);
+ const tip={'Pour-over':'a medium-fine grind','Drip machine':'a medium grind','French press':'a coarse grind','Espresso':'a fine espresso grind','Cold brew':'an extra-coarse grind'}[a1];
+ const why={first:'Light roasts shine in '+a1.toLowerCase()+', where the floral notes come through.',steady:'A balanced medium roast that works in almost any brewer.',haul:'A dark roast holds up to milk and makes a rich, heavy cup.',slate:'Decaf that still tastes like coffee, any time of day.'}[id];
+ const r=$('#result');r.classList.add('swap');
+ setTimeout(()=>{r.innerHTML=`<span class="match"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Your match</span>
+ <div class="bagw" style="background:${pbg(p)}">${bag(p)}</div>
+ <div class="pt"><h3 style="font-size:26px;margin:0">${p.name}</h3><span class="price">$${p.price}</span></div>
+ <p class="muted" style="margin:0">${why} We'll send it in ${tip} for your ${a1.toLowerCase()}.</p>
+ <div class="hrow"><button class="btn sm" data-add="${p.id}">Add to cart</button><button class="btn sm line" data-qv="${p.id}">Details</button></div>`;
+ requestAnimationFrame(()=>r.classList.remove('swap'))},calm?0:180)}
+function drawFinder(){segs('#q1',Q1,a1);segs('#q2',Q2,a2);match()}
+$('#q1').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){a1=b.dataset.v;store.set('sg-q1',a1);drawFinder()}});
+$('#q2').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){a2=b.dataset.v;store.set('sg-q2',a2);drawFinder()}});
+
+/* ---------- showcase panels ---------- */
+function topo(c1,c2,seed){let s='';for(let k=0;k<14;k++){const R=60+k*38;let d='';for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;const rr=R*(1+.08*Math.sin(3*a+seed+k*.3)+.05*Math.cos(5*a-seed));d+=(i?'L':'M')+(600+Math.cos(a)*rr*1.5).toFixed(1)+' '+(300+Math.sin(a)*rr).toFixed(1)}s+=`<path d="${d}Z" fill="none" stroke="${c2}" stroke-width="1.4" opacity="${(.9-k*.05).toFixed(2)}"/>`}
+ return `<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="600" fill="${c1}"/>${s}</svg>`}
+const PN=[
+ {bg:['#e9d3c3','#c99b7c'],dbg:['#2b1d16','#4d3427'],p:0,t:'Steady, our everyday roast',d:'Colombia Huila, roasted medium. Caramel, red apple, cocoa. The cup we drink every single morning.',n:'Space for a line from Arvin Jay on why this is the first coffee you\'ll sell.',who:'Arvin Jay, co-founder',href:'#shop',cta:'Shop Steady'},
+ {bg:['#dfe7dc','#9db59a'],dbg:['#18241c','#2f4a37'],p:3,t:'Clean Slate, a decaf worth waking up for',d:'Because a lot of people in recovery cut caffeine too, and they deserve a great cup.',n:'Space for a line from Elijah on what a good morning looks like now.',who:'Elijah, co-founder',href:'#shop',cta:'Shop Clean Slate'}
+];
+function paintPanels(){$('#panels').innerHTML=PN.map((x,i)=>{const c=dark()?x.dbg:x.bg;return `<div class="rv" style="margin-bottom:clamp(56px,7vw,100px)"><div class="panel" data-i="${i}">${topo(c[0],c[1],i*2.1)}<div class="pbag">${bag(P[x.p]).replace('<svg ','<svg style="height:100%;width:auto" ')}</div></div>
+ <div class="pcap"><div><h3>${x.t}</h3><p class="muted">${x.d}</p><a class="link" href="${x.href}">${x.cta} →</a></div>
+ <div class="note"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4c0 3-1.5 5-4 6l-.6-1.2C8 15 8.6 13.8 8.7 12H7zm8 0h4v4c0 3-1.5 5-4 6l-.6-1.2c1.6-.8 2.2-2 2.3-3.8H15z"/></svg><div><p style="font-size:19px;line-height:1.45;margin-bottom:8px">${x.n}</p><div class="small">${x.who}</div></div></div></div></div>`}).join('');observeReveal()}
+function panelScale(){$$('.panel').forEach(el=>{const r=el.getBoundingClientRect();const vh=innerHeight;const k=Math.min(1,Math.max(0,(vh-r.top)/(vh*.8)));el.style.setProperty('--s',(.9+.1*k).toFixed(3));const b=el.querySelector('.pbag');if(b)b.style.transform=`translateY(${((1-k)*40).toFixed(1)}px)`})}
+if(!calm)addEventListener('scroll',()=>requestAnimationFrame(panelScale),{passive:true});
+
+/* ---------- journal ---------- */
+const J=[
+ {t:'rec',a:'Arvin Jay',ttl:'Why coffee, of all things',ex:'The first thing that felt good again was the routine: grinding beans, waiting on the kettle. Here\'s why we built a company around it.',d:'Dec 20, 2026',c:['#f6e2c6','#e0a35f'],k:2},
+ {t:'bld',a:'Elijah',ttl:'Naming the company',ex:'Two notebooks of names. Steady Ground stuck because it said what we were both looking for.',d:'Dec 14, 2026',c:['#efdcd0','#9a4317'],k:0},
+ {t:'rec',a:'Elijah',ttl:'What a "win" means now',ex:'It used to be a jackpot. Now it\'s a full night\'s sleep and a morning I don\'t regret. Writing that down helped.',d:'Dec 8, 2026',c:['#dde8dc','#2f6b4a'],k:3},
+ {t:'bld',a:'Arvin Jay',ttl:'Our first cupping session',ex:'Six coffees, two friends, a lot of slurping. What we tasted and what we\'re looking for in a roasting partner.',d:'Dec 2, 2026',c:['#e2ddd4','#1f2328'],k:1},
+ {t:'bld',a:'Elijah',ttl:'The boring paperwork post',ex:'LLC, EIN, food handling, sales tax. None of it is glamorous and all of it is real. Here\'s our checklist.',d:'Nov 25, 2026',c:['#f3e6d8','#7c2d12'],k:4},
+ {t:'rec',a:'Arvin Jay',ttl:'Telling people the truth',ex:'Putting our story on a website was scary. Here\'s why being open is part of the product.',d:'Nov 18, 2026',c:['#e6e2ef','#4b4f7a'],k:0}
+];
+const AV={'Elijah':['E','#2f6b4a'],'Arvin Jay':['AJ','#7c2d12']};
+const av=a=>`<span class="av" style="background:${AV[a][1]}">${AV[a][0]}</span>`;
+const TG={rec:['Recovery','b-rec'],bld:['Building the company','b-bld']};
+function cover(a,b,k){const sh=[
+ `<circle cx="300" cy="95" r="44" fill="${b}"/><path d="M0 175c110-40 230-30 400-8v83H0z" fill="${b}" opacity=".4"/><path d="M0 205c120-26 260-18 400 2v43H0z" fill="${b}"/>`,
+ `<g fill="${b}"><ellipse cx="130" cy="125" rx="36" ry="54" transform="rotate(30 130 125)"/><ellipse cx="230" cy="140" rx="30" ry="46" transform="rotate(-20 230 140)" opacity=".7"/><ellipse cx="318" cy="100" rx="26" ry="38" transform="rotate(50 318 100)" opacity=".45"/></g>`,
+ `<path d="M140 205h120v-74a60 60 0 0 0-120 0z" fill="${b}"/><path d="M260 150c32 0 32 42 0 42" stroke="${b}" stroke-width="12" fill="none"/><path d="M182 62c-10-16 10-26 0-44M218 62c-10-16 10-26 0-44" stroke="${b}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>`,
+ `<g stroke="${b}" stroke-width="9" stroke-linecap="round" fill="none"><path d="M100 210V110"/></g><path d="M100 155q-44-10-54-54 44 0 54 54zM100 132q44-10 54-54-44 0-54 54z" fill="${b}"/><circle cx="300" cy="84" r="32" fill="${b}" opacity=".6"/>`,
+ `<rect x="110" y="56" width="180" height="138" rx="12" fill="${b}"/><path d="M134 92h132M134 118h100M134 144h120" stroke="${a}" stroke-width="9" stroke-linecap="round"/>`];
+ return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="${a}"/>${sh[k%5]}</svg>`}
+let jf='all',jq='';
+function drawJ(){$('#jf').innerHTML=[['all','All'],['rec','Recovery'],['bld','Building the company']].map(f=>`<button aria-pressed="${f[0]===jf}" data-j="${f[0]}">${f[1]}</button>`).join('');
+ const list=J.map((p,i)=>[p,i]).filter(([p])=>(jf==='all'||p.t===jf)&&(!jq||(p.ttl+' '+p.ex+' '+p.a).toLowerCase().includes(jq)));
+ $('#posts').innerHTML=list.map(([p,i])=>`<button class="post" data-post="${i}"><div class="cv">${cover(...p.c,p.k)}</div><div class="pb"><span class="badge ${TG[p.t][1]}" style="width:max-content">${TG[p.t][0]}</span><h3>${p.ttl}</h3><p class="muted" style="margin:0">${p.ex}</p><div class="by">${av(p.a)}${p.a} · ${p.d}</div></div></button>`).join('');
+ $('#nores').style.display=list.length?'none':'block'}
+$('#jf').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){jf=b.dataset.j;drawJ()}});
+$('#jq').addEventListener('input',e=>{jq=e.target.value.trim().toLowerCase();drawJ()});
+$('#latest').innerHTML=J.slice(0,4).map((p,i)=>`<a class="rowi" href="#journal" data-post="${i}"><div><strong>${p.ttl}</strong><span class="small">${p.a} · ${p.d}</span></div><span class="badge ${TG[p.t][1]}">${TG[p.t][0].split(' ')[0]}</span></a>`).join('');
+
+/* ---------- dialog (quick view + posts + newsletter) ---------- */
+const dlg=$('#dlg');
+function openD(html){$('#dbody').innerHTML=html;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+$('#dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+let qv={};
+function quick(id){const p=P.find(x=>x.id===id);qv={id,size:'12 oz',grind:'Whole bean',plan:'once',qty:1};
+ const isBag=!p.mug&&p.id!=='daybreak';
+ openD(`<div class="qvg"><div class="art" style="background:${pbg(p)}">${bag(p)}</div><div class="body">
+ <div class="small">${p.origin}</div><h2 style="font-size:clamp(30px,3.4vw,42px);margin:6px 0 8px">${p.name}</h2>${roastBar(p)}
+ <p class="muted" style="margin:14px 0 4px">${p.blurb}</p>
+ ${isBag?`<div class="opt"><div>Size</div><div class="seg" data-o="size">${['12 oz','2 lb'].map(v=>`<button aria-pressed="${v==='12 oz'}" data-v="${v}">${v}${v==='2 lb'?' · +$22':''}</button>`).join('')}</div></div>
+ <div class="opt"><div>Grind</div><div class="seg" data-o="grind">${['Whole bean','Drip','Pour-over','French press','Espresso'].map(v=>`<button aria-pressed="${v==='Whole bean'}" data-v="${v}">${v}</button>`).join('')}</div></div>
+ <div class="opt"><div>Purchase</div><div class="seg" data-o="plan"><button aria-pressed="true" data-v="once">One-time</button><button aria-pressed="false" data-v="sub">Subscribe · save 10%</button></div></div>`:''}
+ <div class="hrow" style="margin-top:22px"><div class="qty"><button data-qq="-1" aria-label="One less">−</button><span id="qvq">1</span><button data-qq="1" aria-label="One more">+</button></div>
+ <button class="btn" id="qvadd" style="flex:1">Add · <span id="qvp" class="num">${money(p.price)}</span></button></div>
+ <p class="small" style="margin:14px 0 0">Ships within 3 days of roasting. Sample product.</p></div></div>`)}
+function qvPrice(){const p=P.find(x=>x.id===qv.id);let u=p.price+(qv.size==='2 lb'?22:0);if(qv.plan==='sub')u*=.9;return u}
+dlg.addEventListener('click',e=>{
+ const o=e.target.closest('[data-o] [data-v]');if(o){const g=o.parentElement;qv[g.dataset.o]=o.dataset.v;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===o));$('#qvp').textContent=money(qvPrice()*qv.qty)}
+ const q=e.target.closest('[data-qq]');if(q){qv.qty=Math.max(1,qv.qty+ +q.dataset.qq);$('#qvq').textContent=qv.qty;$('#qvp').textContent=money(qvPrice()*qv.qty)}
+ if(e.target.closest('#qvadd')){const p=P.find(x=>x.id===qv.id);const key=[qv.id,p.mug||p.id==='daybreak'?'':qv.size,p.mug||p.id==='daybreak'?'':qv.grind,qv.plan].join('|');addCart(key,qv.qty);dlg.close()}});
+function post(i){const p=J[i];openD(`<div style="aspect-ratio:16/7;overflow:hidden;border-radius:28px 28px 0 0">${cover(...p.c,p.k)}</div><div style="padding:clamp(22px,4vw,44px)"><span class="badge ${TG[p.t][1]}">${TG[p.t][0]}</span><h2 style="font-size:clamp(30px,3.6vw,46px);margin:14px 0 10px">${p.ttl}</h2><div class="by" style="margin-bottom:20px">${av(p.a)}${p.a} · ${p.d}</div><p class="lede">${p.ex}</p><p>This is where the full post goes. Write it the way you'd tell it to a friend over coffee: what happened, how it felt, and what you're doing next. Add photos or a short clip from the day.</p><p class="small" style="margin:0">Sample entry.</p></div>`)}
+$('#orbit').addEventListener('click',()=>{location.hash='community';setTimeout(()=>{$('#news-sec').scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});$('#email').focus({preventScroll:true})},120)});
+
+/* ---------- cart ---------- */
+let cart=store.get('sg-cart2',{});
+const FREE=40;
+function parseKey(k){const [id,size,grind,plan]=k.split('|');return {id,size,grind,plan:plan||'once'}}
+function unit(k){const o=parseKey(k);const p=P.find(x=>x.id===o.id);if(!p)return 0;let u=p.price+(o.size==='2 lb'?22:0);return o.plan==='sub'?u*.9:u}
+function addCart(key,n=1){if(!key.includes('|')){const p=P.find(x=>x.id===key);key=[key,p.mug||key==='daybreak'?'':'12 oz',p.mug||key==='daybreak'?'':'Whole bean','once'].join('|')}
+ cart[key]=(cart[key]||0)+n;drawCart();const p=P.find(x=>x.id===parseKey(key).id);toast(p.name+' added to your cart');
+ if(!calm)$('#cartbtn').animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'})}
+function drawCart(){const keys=Object.keys(cart).filter(k=>cart[k]>0&&P.find(x=>x.id===parseKey(k).id));
+ const n=keys.reduce((a,k)=>a+cart[k],0),t=keys.reduce((a,k)=>a+unit(k)*cart[k],0);
+ const c=$('#count');c.textContent=n;c.classList.toggle('has',n>0);
+ const left=Math.max(0,FREE-t);
+ $('#ship').innerHTML=(left>0?`You're <strong class="num">${money(left)}</strong> away from free shipping`:'<strong>Free shipping unlocked.</strong> Nice.')+`<div class="bar"><i style="width:${Math.min(100,t/FREE*100)}%"></i></div>`;
+ $('#items').innerHTML=keys.length?keys.map(k=>{const o=parseKey(k),p=P.find(x=>x.id===o.id);const sub=[o.size,o.grind,o.plan==='sub'?'Subscription':''].filter(Boolean).join(' · ');
+  return `<div class="it"><div class="th" style="background:${pbg(p)}">${bag(p)}</div><div><strong>${p.name}</strong><div class="small">${sub||p.origin}</div><div class="small num">${money(unit(k))}</div></div><div class="qty"><button data-ck="${k}" data-d="-1" aria-label="One less">−</button><span class="num">${cart[k]}</span><button data-ck="${k}" data-d="1" aria-label="One more">+</button></div></div>`}).join('')
+  :`<div class="empty"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="margin:0 auto 14px"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Your cart is empty.<br><a class="link" href="#shop" data-closecart>Start with Steady →</a></div>`;
+ $('#sum').textContent=money(t);store.set('sg-cart2',cart)}
+const drawer=$('#drawer'),shade=$('#shade');
+function openCart(o){drawer.classList.toggle('on',o);shade.classList.toggle('on',o);drawer.setAttribute('aria-hidden',!o);if(o)$('#cx').focus()}
+$('#cartbtn').addEventListener('click',()=>openCart(true));$('#cx').addEventListener('click',()=>openCart(false));shade.addEventListener('click',()=>openCart(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'){openCart(false);document.body.classList.remove('menu-open')}});
+$('#checkout').addEventListener('click',()=>toast('Checkout opens at launch. This is a design mockup.'));
+
+/* global clicks */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]');if(a){addCart(a.dataset.add);return}
+ const q=e.target.closest('[data-qv]');if(q){quick(q.dataset.qv);return}
+ const ck=e.target.closest('[data-ck]');if(ck){const k=ck.dataset.ck;cart[k]=Math.max(0,(cart[k]||0)+ +ck.dataset.d);if(!cart[k])delete cart[k];drawCart();return}
+ const ps=e.target.closest('[data-post]');if(ps){e.preventDefault();post(+ps.dataset.post);return}
+ if(e.target.closest('[data-closecart]'))openCart(false);
+});
+
+/* ---------- shop ---------- */
+const F=['All','Light','Medium','Dark','Decaf','Sampler','Gear'];let filt='All',sort='feat';
+function drawShop(){$('#filters').innerHTML=F.map(f=>`<button aria-pressed="${f===filt}" data-f="${f}">${f}</button>`).join('');
+ let l=P.filter(p=>filt==='All'||p.roast===filt);
+ if(sort==='lo')l=[...l].sort((a,b)=>a.price-b.price);if(sort==='hi')l=[...l].sort((a,b)=>b.price-a.price);if(sort==='roast')l=[...l].sort((a,b)=>(b.lvl||-1)-(a.lvl||-1));
+ $('#plist').innerHTML=l.map(card).join('')}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;drawShop()}});
+$('#sort').addEventListener('change',e=>{sort=e.target.value;drawShop()});
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.prod');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
+
+/* ---------- story ---------- */
+$('#founders').innerHTML=[['Elijah','#2f6b4a','E','Space for Elijah\'s own words: what coffee means to him, what recovery has taught him, and the part of the business he loves most.'],['Arvin Jay','#7c2d12','AJ','Space for Arvin Jay\'s own words: why he wanted to build this, what a good morning looks like now, and what he hopes customers feel.']]
+ .map(f=>`<div class="fc rv"><div class="mono" style="background:${f[1]}">${f[2]}</div><div><h3 style="font-size:28px;font-weight:500;margin-bottom:2px">${f[0]}</h3><div class="small">Co-founder</div></div><p class="muted" style="margin:0">${f[3]}</p><div class="small" style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line)">Add a real photo here when you have one.</div></div>`).join('');
+$('#tl').innerHTML=[['done','Fall 2026','Picked a name','Steady Ground Co. Something solid to stand on.'],['now','Winter 2026','This website','A first look at the brand, built to share and shape together.'],['','Next','First sample roasts','Finding a roasting partner and cupping until one tastes like home.'],['','Then','Open the shop','Orders, the first giveaway draw and the first Morning Note.']]
+ .map(s=>`<div class="tli ${s[0]}"><b>${s[1]}</b><span class="pin"></span><div><h3>${s[2]}</h3><p class="muted" style="margin:0">${s[3]}</p></div></div>`).join('');
+
+/* ---------- giveaway ---------- */
+const spend=$('#spend');
+function drawSpend(){const v=+spend.value;$('#spendv').textContent='$'+v;$('#tn').textContent=v;$('#tb').style.width=(v/250*100)+'%';$('#ob').style.width=$('#mb').style.width=(1/250*100<1.2?1.2:.4)+'%'}
+spend.addEventListener('input',drawSpend);
+const X='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+$('#never').innerHTML=[['Countdown clocks','No ticking timers pushing you to buy right now.'],['Spin-to-win wheels','No games of chance anywhere near checkout.'],['"Buy more, win more"','A bigger order never means better odds.'],['Streaks to protect','Skip a month and you lose nothing.']]
+ .map(n=>`<div class="rv"><span class="x">${X}</span><strong>${n[0]}</strong><span class="muted">${n[1]}</span></div>`).join('');
+
+/* ---------- brew ---------- */
+const M={
+ 'Pour-over':{g:'Medium-fine grind, water around 94°C (201°F).',r:16,s:[[0,'Bloom','Pour about twice the coffee\'s weight in water. Let it bubble and settle.'],[40,'First pour','Pour slowly in circles to about 60% of the total water.'],[80,'Final pour','Top up to the full water weight, keeping the bed level.'],[120,'Drawdown','Let it drip through. Aim to finish around 3:00.']],end:180},
+ 'French press':{g:'Coarse grind, water just off the boil.',r:15,s:[[0,'Pour','Add all the water and make sure every ground is wet.'],[60,'Crust','Leave it be. A crust forms on top.'],[210,'Stir & skim','Break the crust, stir gently and skim off the foam.'],[240,'Press & pour','Press slowly, then pour it all out so it doesn\'t over-steep.']],end:260},
+ 'Drip machine':{g:'Medium grind, like sand.',r:16,s:[[0,'Load','Paper filter in, coffee in, give it a shake to level.'],[10,'Water','Fill the reservoir with the water amount shown.'],[20,'Brew','Start the machine. Most take about 5 minutes.'],[300,'Serve','Pour as soon as it finishes. Don\'t leave it on the hot plate.']],end:310},
+ 'Cold brew':{g:'Extra-coarse grind, cold filtered water. Steeps overnight.',r:8,s:[[0,'Combine','Coffee and cold water in a jar. Stir well.'],[20,'Cover','Lid on, into the fridge for 14 to 18 hours.'],[40,'Strain','Next day, strain through a paper filter.'],[60,'Serve','Dilute 1:1 with water or milk over ice.']],end:60,demo:1}
+};
+let meth=store.get('sg-meth','Pour-over');if(!M[meth])meth='Pour-over';
+let cups=Math.min(8,Math.max(1,+store.get('sg-cups',2)||2));
+const ratio=$('#ratio');
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function calc(){const w=cups*240,r=+ratio.value;$('#cups').textContent=cups;$('#ratiov').textContent=r;$('#og').textContent=Math.round(w/r);$('#ow').textContent=w}
+let tRun=false,tStart=0,tAcc=0,tRaf=0;
+function drawM(reset){const m=M[meth];$('#methods').innerHTML=Object.keys(M).map(k=>`<button aria-pressed="${k===meth}" data-m="${k}">${k}</button>`).join('');
+ $('#mt').textContent=meth;$('#grind').textContent=m.g;$('#mtime').textContent=m.demo?'Steps shown as a quick walkthrough':'Total about '+fmt(m.end);
+ ratio.min=meth==='Cold brew'?4:12;ratio.max=meth==='Cold brew'?10:18;if(reset)ratio.value=m.r;
+ $('#how').innerHTML=m.s.map(s=>`<li><time>${m.demo?'':fmt(s[0])}</time><div><strong>${s[1]}</strong><div class="muted">${s[2]}</div></div></li>`).join('');
+ calc();resetT()}
+function tick(){const el=tAcc+(tRun?(performance.now()-tStart)/1000:0);const m=M[meth];const t=Math.min(el,m.end);
+ $('#clock').textContent=fmt(t);$('#arc').style.strokeDashoffset=(276.5*(1-t/m.end)).toFixed(1);
+ const lis=$$('#how li');let cur=0;m.s.forEach((s,i)=>{if(t>=s[0])cur=i});lis.forEach((l,i)=>{l.classList.toggle('cur',i===cur);l.classList.toggle('past',i<cur)});
+ if(t>=m.end){tRun=false;$('#tgo').textContent='Done · enjoy';$('#how').classList.remove('running');lis.forEach(l=>l.classList.remove('cur'));toast('Brew finished. Enjoy your morning.');return}
+ if(tRun)tRaf=requestAnimationFrame(tick)}
+function resetT(){tRun=false;cancelAnimationFrame(tRaf);tAcc=0;$('#clock').textContent='0:00';$('#arc').style.strokeDashoffset=276.5;$('#tgo').textContent='Start brew';$('#how').classList.remove('running');$$('#how li').forEach(l=>l.classList.remove('cur','past'))}
+$('#tgo').addEventListener('click',()=>{const m=M[meth];if(tRun){tAcc+=(performance.now()-tStart)/1000;tRun=false;cancelAnimationFrame(tRaf);$('#tgo').textContent='Resume';return}
+ if(tAcc>=m.end)resetT();tRun=true;tStart=performance.now();$('#tgo').textContent='Pause';$('#how').classList.add('running');tick()});
+$('#treset').addEventListener('click',resetT);
+$('#methods').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){meth=b.dataset.m;store.set('sg-meth',meth);drawM(true)}});
+$('#cminus').addEventListener('click',()=>{cups=Math.max(1,cups-1);store.set('sg-cups',cups);calc()});
+$('#cplus').addEventListener('click',()=>{cups=Math.min(8,cups+1);store.set('sg-cups',cups);calc()});
+ratio.addEventListener('input',calc);
+
+/* ---------- community ---------- */
+const FD=[['#f6e2c6','#e0a35f','Roast day #1',2],['#efdcd0','#9a4317','Morning check-in',0],['#dde8dc','#2f6b4a','Week 4 recap',3],['#e2ddd4','#1f2328','Cupping notes',1],['#f3e6d8','#7c2d12','Packing orders',4],['#e6e2ef','#4b4f7a','Giveaway winner',0],['#dfe7dc','#2f6b4a','Farm partners',3],['#f8ebc8','#c98a12','Behind the label',2]];
+$('#feed').innerHTML=FD.map(f=>`<button class="tile" data-tile>${cover(f[0],f[1],f[3]).replace('viewBox="0 0 400 250"','viewBox="75 0 250 250"')}<span>${f[2]}</span></button>`).join('');
+$('#feed').addEventListener('click',e=>{if(e.target.closest('[data-tile]'))toast('Tiles will link to your real posts once accounts are live')});
+const email=$('#email'),emsg=$('#emsg');
+const valid=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+email.addEventListener('blur',()=>{if(email.value&&!valid(email.value))emsg.textContent='That email looks incomplete. Check for a typo, like a missing ".com".';else emsg.textContent=''});
+$('#news').addEventListener('submit',e=>{e.preventDefault();if(!valid(email.value)){emsg.textContent='Enter an email like name@example.com so we can send the note.';email.focus();return}
+ const b=e.target.querySelector('button');b.textContent='Joining…';b.disabled=true;
+ setTimeout(()=>{b.textContent='Join';b.disabled=false;e.target.reset();emsg.textContent='';toast('You\'re on the list (mockup, nothing was sent)')},700)});
+
+/* ---------- reveal ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+function observeReveal(){$$('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=((i%3)*70)+'ms';ro.observe(el)})}
+
+/* ---------- theme repaint ---------- */
+function paintArt(){paintMosaic();paintPanels();drawShop();drawFinder();drawCart();panelScale()}
+
+/* ---------- routing ---------- */
+const views=V.map(v=>v[0]);
+function route(){let v=location.hash.slice(1);if(!views.includes(v))v='home';
+ $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ $$('[data-v]').forEach(a=>{if(a.closest('#tabs,#overlay')){a.classList.toggle('on',a.dataset.v===v);a.toggleAttribute('aria-current',a.dataset.v===v)}});
+ document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');
+ window.scrollTo({top:0,behavior:'instant'});
+ if(tRun&&v!=='brew'){}
+ observeReveal();panelScale();
+ document.title=(v==='home'?'':V.find(x=>x[0]===v)[1]+' · ')+'Steady Ground Co.'}
+addEventListener('hashchange',route);
+
+paintMosaic();paintPanels();drawFinder();drawShop();drawJ();drawSpend();drawM(false);drawCart();route();
+}
+</script>
+</body>
+</html>
