@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo ideas | Steady Ground Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ec;--surface:#fff;--sunk:#ebe6de;--line:#ddd5c9;--ink:#1b1815;--muted:#6b6158;--accent:#9a4317;--sun:#e9a074;--ok:#2f6b4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3.5vw,40px)}
+header{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:Calistoga,Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1.05;margin:12px 0 12px}
+h2{font-family:Calistoga,Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;margin:0}
+p{max-width:64ch;margin:0 0 1em}
+.muted{color:var(--muted)}
+a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:20px;padding:36px 0 60px}
+.opt{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s}
+.opt.pick{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.hero{display:grid;place-items:center;min-height:280px;background:var(--bg);border-bottom:1px solid var(--line);position:relative}
+.hero .lock{display:flex;align-items:center;gap:18px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.opt:hover .hero .lock{transform:scale(1.04)}
+.mk{width:84px;height:84px}
+.word{font-family:Calistoga,Georgia,serif;font-size:36px;line-height:1;letter-spacing:-.01em}
+.word small{display:block;font-family:Figtree,sans-serif;font-size:11px;font-weight:700;letter-spacing:.24em;margin-top:8px;color:var(--muted)}
+.num{position:absolute;left:16px;top:14px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.row{display:grid;grid-template-columns:1.25fr 1fr .7fr;border-bottom:1px solid var(--line)}
+.row>div{display:grid;place-items:center;min-height:150px;padding:16px;border-left:1px solid var(--line)}
+.row>div:first-child{border-left:0}
+.dk{background:#1b1815;color:#f1ece5}
+.dk .word small{color:#a89e93}
+.stack{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.stack .mk{width:58px;height:58px}.stack .word{font-size:22px}
+.cap{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.dk .cap{color:#a89e93}
+.fav{display:flex;align-items:end;gap:14px}
+.fav .f32{width:32px;height:32px}.fav .f16{width:16px;height:16px}
+.bag{width:96px;height:124px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#f6e9dc;box-shadow:0 14px 18px -8px rgb(40 25 15/.35)}
+.bag::before{content:"";position:absolute;left:-2px;right:-2px;top:-6px;height:9px;background:inherit;filter:brightness(.85)}
+.bag .mk{width:34px;height:34px}
+.bag b{font-family:Calistoga,serif;font-weight:400;font-size:15px}
+.bag i{font-style:normal;font-size:6.5px;font-weight:700;letter-spacing:.16em}
+.tx{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tx .tags{display:flex;gap:6px;flex-wrap:wrap}
+.tx .tags span{font-size:12px;font-weight:600;padding:3px 9px;background:var(--sunk);border-radius:2px}
+.choose{margin-top:auto;align-self:flex-start;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;font:inherit;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.choose:hover{background:var(--ink);color:var(--bg)}
+.opt.pick .choose{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:16px 0;display:none}
+.bar.on{display:block}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.bar a{color:var(--sun);font-weight:700}
+@media(max-width:620px){.row{grid-template-columns:1fr 1fr}.row>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.hero .lock{flex-direction:column;text-align:center}.word{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">Steady Ground Co. · Logo directions</div>
+  <h1>Six logo ideas to choose from</h1>
+  <p class="muted">Each one is shown on light and dark backgrounds, at app-icon and browser-tab sizes, and on a coffee bag. Pick a favorite, or tell us which parts of two you'd like to combine.</p>
+  <p class="muted" style="font-size:14px">Back to the <a href="./">website</a>.</p>
+</header>
+<main class="wrap grid" id="grid"></main>
+<div class="bar" id="bar"><div class="wrap"><span id="barT"></span><span>Send the option number to put it on the site.</span></div></div>
+<script>
+const INK='#1b1815',SUN='#e9a074',RUST='#9a4317',PAPER='#f4f1ec';
+// each mark: (fg, bg, sun) => svg inner for viewBox 0 0 100 100
+const L=[
+ {n:'Sunrise Seal',idea:'A sun coming up over level ground, inside a round seal. The two lines below are the "ground" you stand on. A cleaner, bolder take on the current logo.',tags:['Warm','Classic','Familiar'],bag:'#8a3a1c',
+  m:(f,b,s,id)=>`<defs><clipPath id="k${id}"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="${f}"/><circle cx="50" cy="56" r="20" fill="${s}" clip-path="url(#k${id})"/><rect x="0" y="56" width="100" height="44" fill="${f}" clip-path="url(#k${id})"/><rect x="20" y="60" width="60" height="4.5" rx="2.25" fill="${b}"/><rect x="31" y="70" width="38" height="4.5" rx="2.25" fill="${b}" opacity=".55"/><g stroke="${s}" stroke-width="3.5" stroke-linecap="round"><path d="M50 22v-7M31 30l-5-5M69 30l5-5"/></g>`},
+ {n:'The Level',idea:'A builder\'s level, the tool that tells you the ground is steady, with a coffee bean as the bubble sitting right in the middle. Says "steady" without saying a word.',tags:['Clever','Modern','Memorable'],bag:'#2b2724',
+  m:(f,b,s)=>`<rect x="4" y="30" width="92" height="40" rx="20" fill="${f}"/><rect x="14" y="38" width="72" height="24" rx="12" fill="${b}"/><path d="M38 38v24M62 38v24" stroke="${f}" stroke-width="3"/><ellipse cx="50" cy="50" rx="9" ry="7.5" fill="${s}"/><path d="M42.5 50h15" stroke="${f}" stroke-width="2" stroke-linecap="round"/>`},
+ {n:'Level Bean',idea:'A coffee bean where the usual curvy center line is drawn perfectly straight, like a horizon. Simple, ownable and easy to print on anything.',tags:['Minimal','Bold','Coffee-first'],bag:'#c9622f',
+  m:(f,b,s,id)=>`<defs><clipPath id="k${id}"><ellipse cx="50" cy="50" rx="30" ry="42" transform="rotate(-24 50 50)"/></clipPath></defs><ellipse cx="50" cy="50" rx="30" ry="42" fill="${f}" transform="rotate(-24 50 50)"/><rect x="0" y="47" width="100" height="6" fill="${b}" clip-path="url(#k${id})"/><circle cx="78" cy="22" r="7" fill="${s}"/>`},
+ {n:'Ground Layers',idea:'Layers of earth stacked under a rising sun: what is underneath you holds you up. Reads like a landscape, a coffee bag stripe and a mountain all at once.',tags:['Earthy','Calm','Layered'],bag:'#2f6b4a',
+  m:(f,b,s)=>`<rect x="4" y="4" width="92" height="92" rx="10" fill="${b}" stroke="${f}" stroke-width="5"/><path d="M26 48a24 24 0 0 1 48 0z" fill="${s}"/><rect x="14" y="50" width="72" height="8" rx="2" fill="${f}"/><rect x="14" y="63" width="72" height="9" rx="2" fill="${f}" opacity=".8"/><rect x="14" y="77" width="72" height="10" rx="2" fill="${f}" opacity=".6"/>`},
+ {n:'Morning Badge',idea:'A roaster\'s stamp with your motto running around the edge and "SG" in the middle. Feels established, the kind of mark that looks great stamped on a cup sleeve.',tags:['Heritage','Badge','Crafted'],bag:'#8a3a1c',
+  m:(f,b,s,id)=>`<defs><path id="c${id}" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><circle cx="50" cy="50" r="48" fill="${f}"/><circle cx="50" cy="50" r="27" fill="none" stroke="${b}" stroke-width="1.5" opacity=".5"/><text font-family="Figtree,sans-serif" font-size="8" font-weight="700" fill="${b}"><textPath href="#c${id}" textLength="224" lengthAdjust="spacing">ONE MORNING AT A TIME · STEADY GROUND CO. ·</textPath></text><text x="50" y="58" text-anchor="middle" font-family="Calistoga,Georgia,serif" font-size="25" fill="${s}">SG</text>`},
+ {n:'Grounded S',idea:'A tall "S" standing firmly on a single line, with a small sun rising behind it. Personal and confident, like a signature for the two of you.',tags:['Monogram','Editorial','Simple'],bag:'#2b2724',
+  m:(f,b,s)=>`<circle cx="66" cy="34" r="16" fill="${s}"/><text x="44" y="80" text-anchor="middle" font-family="Calistoga,Georgia,serif" font-size="84" fill="${f}">S</text><rect x="8" y="84" width="84" height="6" rx="3" fill="${f}"/>`}
+];
+let uid=0;const svg=(o,f,b,s,cls)=>`<svg class="${cls||'mk'}" viewBox="0 0 100 100" aria-hidden="true">${o.m(f,b,s,'u'+(uid++))}</svg>`;
+const word=(dark)=>`<div class="word">Steady Ground<small>COFFEE CO.</small></div>`;
+document.getElementById('grid').innerHTML=L.map((o,i)=>`<article class="opt" data-i="${i}">
+ <div class="hero"><span class="num">OPTION ${i+1}</span><div class="lock">${svg(o,INK,PAPER,SUN)}${word()}</div></div>
+ <div class="row">
+  <div class="dk"><div class="stack">${svg(o,'#f1ece5','#1b1815',SUN)}<div class="word">Steady Ground</div></div></div>
+  <div><div><div class="fav">${svg(o,INK,'#fff',RUST,'f32')}${svg(o,INK,'#fff',RUST,'f16')}<div style="width:44px;height:44px;border-radius:11px;background:${o.bag};display:grid;place-items:center">${svg(o,'#f6e9dc',o.bag,SUN).replace('class="mk"','style="width:30px;height:30px"')}</div></div><div class="cap" style="text-align:center">Tab &amp; app icon</div></div></div>
+  <div><div><div class="bag" style="background:${o.bag}">${svg(o,'#f6e9dc',o.bag,SUN)}<b>Steady</b><i>12 OZ · MEDIUM</i></div><div class="cap" style="text-align:center;margin-top:14px">On the bag</div></div></div>
+ </div>
+ <div class="tx"><h2>${i+1}. ${o.n}</h2><p class="muted" style="margin:0">${o.idea}</p><div class="tags">${o.tags.map(t=>`<span>${t}</span>`).join('')}</div><button class="choose" data-c="${i}" style="margin-top:14px">I like this one</button></div>
+</article>`).join('');
+let pick=null;
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;pick=pick===i?null:i;
+ document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('pick',+o.dataset.i===pick));
+ document.querySelectorAll('.choose').forEach(c=>c.textContent=+c.dataset.c===pick?'Your pick':'I like this one');
+ document.getElementById('bar').classList.toggle('on',pick!==null);if(pick!==null)document.getElementById('barT').innerHTML=`Your pick: <strong>Option ${pick+1}, ${L[pick].n}</strong>`});
+</script>
+</body>
+</html>
