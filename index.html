@@ -14,7 +14,7 @@
 :root{
   --bg:#f4f1ec;--surface:#fff;--sunk:#ebe6de;--line:#ddd5c9;--line2:#c4baab;
   --ink:#1b1815;--muted:#6b6158;--accent:#9a4317;--accent-ink:#fff;--accent-soft:#f3e4d8;
-  --ok:#2f6b4a;--ok-soft:#e1eee5;
+  --ok:#2f6b4a;--ok-soft:#e1eee5;--leaf:#3f7a4e;
   --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.35,.5,1);
   --serif:Calistoga,Georgia,serif;
   --sans:Figtree,"Segoe UI Variable Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -23,7 +23,7 @@
 html.dark{
   --bg:#121110;--surface:#1b1917;--sunk:#171513;--line:#2c2825;--line2:#433d37;
   --ink:#f1ece5;--muted:#a89e93;--accent:#e9a074;--accent-ink:#1b0f08;--accent-soft:#2b1e16;
-  --ok:#70c08f;--ok-soft:#15261b;color-scheme:dark;
+  --ok:#70c08f;--ok-soft:#15261b;--leaf:#8fbf8a;color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:110px}
@@ -84,7 +84,7 @@ header.hide{transform:translateY(-100%)}
 .nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
 .nav a:hover::after,.nav a.on::after{transform:scaleX(1);transform-origin:left}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;justify-self:center}
-.logo svg{width:30px;height:30px;transition:transform .6s var(--spring)}
+.logo svg{width:36px;height:36px;transition:transform .6s var(--spring);transform-origin:50% 70%}
 .logo:hover svg{transform:rotate(-12deg)}
 .logo b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
 .hr{display:flex;justify-content:flex-end;align-items:center;gap:2px}
@@ -586,7 +586,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     <nav class="nav" id="nav" aria-label="Main"></nav>
     <button class="ib burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg></button>
     <a class="logo" href="#home" aria-label="Steady Ground Co. home" data-cursor="Home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--ink)"/><circle cx="16" cy="17.5" r="6" fill="#e9a074"/><rect x="5" y="17.5" width="22" height="9" fill="var(--ink)"/><rect x="6.5" y="18" width="19" height="2" rx="1" fill="var(--bg)"/></svg>
+      <svg viewBox="0 0 100 100" aria-hidden="true" id="hdmark"></svg>
       <b>Steady Ground Co.</b>
     </a>
     <div class="hr">
@@ -969,6 +969,10 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const money=n=>'$'+n.toFixed(2);
+const SG_C='M2 33 C -14 14, 14 -12, -1 -30 C -6 -40, -2 -47, 5 -53',SG_L1='M0 0 C 3 -11, 14 -16, 25 -14 C 22 -3, 11 3, 0 0Z',SG_L2='M0 0 C -2 -8, -10 -12, -18 -11 C -16 -3, -8 1, 0 0Z';
+function sgMark(f,b,leaf,id){return `<defs><clipPath id="k${id}"><ellipse rx="27" ry="36"/></clipPath><mask id="q${id}" maskUnits="userSpaceOnUse" x="-80" y="-100" width="160" height="200"><rect x="-80" y="-100" width="160" height="200" fill="#fff"/><ellipse rx="27.5" ry="36.5" fill="#000"/></mask></defs><g transform="translate(49 64) scale(.84) rotate(-20)"><ellipse rx="27" ry="36" fill="${f}"/><path d="${SG_C}" fill="none" stroke="${b}" stroke-width="5.5" stroke-linecap="round" clip-path="url(#k${id})"/><path d="${SG_C}" fill="none" stroke="${f}" stroke-width="4.5" stroke-linecap="round" mask="url(#q${id})"/><path transform="translate(5 -53) rotate(-28)" d="${SG_L1}" fill="${leaf}"/><path transform="translate(-2 -45) rotate(8)" d="${SG_L2}" fill="${leaf}" opacity=".85"/></g>`}
+document.getElementById('hdmark').innerHTML=sgMark('var(--ink)','var(--bg)','var(--leaf)','hd');
+(function(){const l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${sgMark('#1b1815','#f4f1ec','#3f7a4e','fv')}</svg>`);document.head.append(l)})();
 const U=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w||900}&q=72`;
 const dark=()=>document.documentElement.classList.contains('dark');
 let toastT;
@@ -987,7 +991,7 @@ const tbg=p=>dark()?p.dbg:p.bg;
 const byId=id=>P.find(p=>p.id===id);
 function pack(p,uid){
  uid=uid||p.id+Math.random().toString(36).slice(2,6);
- if(p.mug)return `<svg viewBox="0 0 220 200"><defs><linearGradient id="m${uid}" x1="0" x2="1"><stop offset="0" stop-color="#fbf8f3"/><stop offset=".55" stop-color="#efe9df"/><stop offset="1" stop-color="#d3c8b8"/></linearGradient></defs><ellipse cx="104" cy="186" rx="70" ry="8" fill="#000" opacity=".13"/><path d="M158 72c38-2 40 58 2 60" fill="none" stroke="#e2dacd" stroke-width="16" stroke-linecap="round"/><path d="M40 52h128v92c0 22-18 40-40 40H80c-22 0-40-18-40-40z" fill="url(#m${uid})"/><ellipse cx="104" cy="52" rx="64" ry="10" fill="#e6dfd3"/><ellipse cx="104" cy="53" rx="56" ry="6.5" fill="#2e1a10"/><g transform="translate(104 118)"><circle r="15" fill="#1b1815"/><circle cy="2" r="6" fill="#e9a074"/><rect x="-11" y="2" width="22" height="9" fill="#1b1815"/><rect x="-9.5" y="2.4" width="19" height="2" rx="1" fill="#f1ece4"/></g></svg>`;
+ if(p.mug)return `<svg viewBox="0 0 220 200"><defs><linearGradient id="m${uid}" x1="0" x2="1"><stop offset="0" stop-color="#fbf8f3"/><stop offset=".55" stop-color="#efe9df"/><stop offset="1" stop-color="#d3c8b8"/></linearGradient></defs><ellipse cx="104" cy="186" rx="70" ry="8" fill="#000" opacity=".13"/><path d="M158 72c38-2 40 58 2 60" fill="none" stroke="#e2dacd" stroke-width="16" stroke-linecap="round"/><path d="M40 52h128v92c0 22-18 40-40 40H80c-22 0-40-18-40-40z" fill="url(#m${uid})"/><ellipse cx="104" cy="52" rx="64" ry="10" fill="#e6dfd3"/><ellipse cx="104" cy="53" rx="56" ry="6.5" fill="#2e1a10"/><g transform="translate(104 116) scale(.36) translate(-50 -54)">${sgMark("#1b1815","#efe9df","#3f7a4e","g"+uid)}</g></svg>`;
  if(p.id==='daybreak'){const mini=(x,c,ink,n,s)=>`<g transform="translate(${x} ${s})"><rect width="62" height="92" fill="${c}"/><rect width="62" height="92" fill="url(#n${uid})" opacity=".5"/><rect x="0" y="0" width="10" height="92" fill="#fff" opacity=".12"/><text x="31" y="20" text-anchor="middle" font-family="Figtree,sans-serif" font-size="5.5" font-weight="700" letter-spacing="1.2" fill="${ink}" opacity=".8">STEADY GROUND</text><text x="31" y="56" text-anchor="middle" font-family="Calistoga,Georgia,serif" font-size="12" fill="${ink}">${n}</text><text x="31" y="82" text-anchor="middle" font-family="Figtree,sans-serif" font-size="5" font-weight="700" letter-spacing="1" fill="${ink}" opacity=".7">4 OZ</text></g>`;
   return `<svg viewBox="0 0 220 200"><defs><filter id="f${uid}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0"/></filter><pattern id="n${uid}" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" filter="url(#f${uid})"/></pattern></defs><ellipse cx="110" cy="186" rx="96" ry="7" fill="#000" opacity=".13"/>${mini(14,'#e8cf96','#3b2a12','First Light',88)}${mini(79,'#8a3a1c','#f6e9dc','Steady',80)}${mini(144,'#2b2724','#e9a074','Long Haul',88)}</svg>`}
  const n=p.name.split(' ');
@@ -1002,7 +1006,7 @@ function pack(p,uid){
  <path d="M28 10h144v16H28z" fill="${p.col}"/><path d="M28 10h144v16H28z" fill="#000" opacity=".14"/>
  <g stroke="#000" stroke-width=".8" opacity=".18"><path d="M30 14h140M30 18h140M30 22h140"/></g>
  <text x="100" y="54" text-anchor="middle" font-family="Figtree,sans-serif" font-size="8" font-weight="700" letter-spacing="2.6" fill="${p.ink}" opacity=".85">STEADY GROUND CO.</text>
- <g transform="translate(100 82)" opacity=".9"><circle r="9" fill="none" stroke="${p.ink}" stroke-width="1.4"/><circle cy="1.5" r="3.6" fill="${p.ink}"/><rect x="-7" y="1.5" width="14" height="6" fill="${p.col}"/><rect x="-6" y="2" width="12" height="1.2" fill="${p.ink}"/></g>
+ <g transform="translate(100 80) scale(.3) translate(-50 -54)">${sgMark(p.ink,p.col,p.ink,"b"+uid)}</g>
  <text x="100" y="${n[1]?132:142}" text-anchor="middle" font-family="Calistoga,Georgia,serif" font-size="${n[1]?27:32}" fill="${p.ink}">${n[0]}</text>
  ${n[1]?`<text x="100" y="160" text-anchor="middle" font-family="Calistoga,Georgia,serif" font-size="27" fill="${p.ink}">${n.slice(1).join(' ')}</text>`:''}
  <path d="M62 178h76" stroke="${p.ink}" stroke-width=".8" opacity=".45"/>

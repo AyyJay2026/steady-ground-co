@@ -61,8 +61,8 @@ a{color:inherit}
 <body>
 <header class="wrap">
   <div class="eyebrow">Steady Ground Co. · Logo directions</div>
-  <h1>Six logo ideas to choose from</h1>
-  <p class="muted">Each one is shown on light and dark backgrounds, at app-icon and browser-tab sizes, and on a coffee bag. Pick a favorite, or tell us which parts of two you'd like to combine.</p>
+  <h1>Logo ideas to choose from</h1>
+  <p class="muted"><strong style="color:var(--ink)">New: options 1 to 3 combine a coffee bean with recovery. Option 1, New Growth, is now on the website.</strong> Each one is shown on light and dark backgrounds, at app-icon and browser-tab sizes, and on a coffee bag. Pick a favorite, or tell us which parts of two you'd like to combine.</p>
   <p class="muted" style="font-size:14px">Back to the <a href="./">website</a>.</p>
 </header>
 <main class="wrap grid" id="grid"></main>
@@ -70,7 +70,24 @@ a{color:inherit}
 <script>
 const INK='#1b1815',SUN='#e9a074',RUST='#9a4317',PAPER='#f4f1ec';
 // each mark: (fg, bg, sun) => svg inner for viewBox 0 0 100 100
+const P_CREASE='M2 33 C -14 14, 14 -12, -1 -30 C -6 -40, -2 -47, 5 -53';
+const P_LEAF='M0 0 C 3 -11, 14 -16, 25 -14 C 22 -3, 11 3, 0 0Z';
+const P_LEAF2='M0 0 C -2 -8, -10 -12, -18 -11 C -16 -3, -8 1, 0 0Z';
+const sprout=(f,b,s,id,leaf)=>`<defs><clipPath id="k${id}"><ellipse rx="27" ry="36"/></clipPath><mask id="m${id}" maskUnits="userSpaceOnUse" x="-80" y="-100" width="160" height="200"><rect x="-80" y="-100" width="160" height="200" fill="#fff"/><ellipse rx="27.5" ry="36.5" fill="#000"/></mask></defs>
+ <g transform="translate(49 64) scale(.84) rotate(-20)"><ellipse rx="27" ry="36" fill="${f}"/>
+ <path d="${P_CREASE}" fill="none" stroke="${b}" stroke-width="5.5" stroke-linecap="round" clip-path="url(#k${id})"/>
+ <path d="${P_CREASE}" fill="none" stroke="${f}" stroke-width="4.5" stroke-linecap="round" mask="url(#m${id})"/>
+ <path transform="translate(5 -53) rotate(-28)" d="${P_LEAF}" fill="${leaf}"/>
+ <path transform="translate(-2 -45) rotate(8)" d="${P_LEAF2}" fill="${leaf}" opacity=".85"/></g>`;
 const L=[
+ {n:'New Growth',fresh:1,idea:'A coffee bean whose center line keeps going, out of the bean and up into a new sprout. The hard part is still there, but something new is growing out of it. Coffee and recovery in one simple shape.',tags:['Recovery','Coffee','Hopeful'],bag:'#2b2724',
+  m:(f,b,s,id)=>sprout(f,b,s,id,f==='#1b1815'?'#3f7a4e':'#8fbf8a')},
+ {n:'New Growth, sealed',fresh:1,idea:'The same sprouting bean set inside a round stamp with your motto around it. Made for cup sleeves, bag stickers and the shop sign.',tags:['Recovery','Badge','Crafted'],bag:'#2f6b4a',
+  m:(f,b,s,id)=>`<defs><path id="c${id}" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs><circle cx="50" cy="50" r="48" fill="none" stroke="${f}" stroke-width="2.5"/><text font-family="Figtree,sans-serif" font-size="7" font-weight="700" fill="${f}"><textPath href="#c${id}" textLength="243" lengthAdjust="spacing">GOOD COFFEE · GREATER PURPOSE · ONE MORNING AT A TIME ·</textPath></text><g transform="translate(50 52) scale(.6) translate(-49 -52)">${sprout(f,b,s,id,f==='#1b1815'?'#3f7a4e':'#8fbf8a')}</g>`},
+ {n:'Two Halves',fresh:1,idea:'A bean split into two halves, one slightly lifting the other. Two friends holding each other up, and the reason this company exists.',tags:['Friendship','Coffee','Bold'],bag:'#8a3a1c',
+  m:(f,b,s,id)=>`<defs><clipPath id="l${id}"><path d="M2 40 C -16 16, 16 -14, -2 -40 L -50 -40 L -50 40Z"/></clipPath><clipPath id="r${id}"><path d="M2 40 C -16 16, 16 -14, -2 -40 L 50 -40 L 50 40Z"/></clipPath></defs>
+ <g transform="translate(50 52) rotate(-24)"><ellipse rx="29" ry="39" fill="${f}" clip-path="url(#l${id})"/><g transform="translate(3 -4)"><ellipse rx="29" ry="39" fill="${f===INK?RUST:s}" clip-path="url(#r${id})"/></g></g>`},
+
  {n:'Sunrise Seal',idea:'A sun coming up over level ground, inside a round seal. The two lines below are the "ground" you stand on. A cleaner, bolder take on the current logo.',tags:['Warm','Classic','Familiar'],bag:'#8a3a1c',
   m:(f,b,s,id)=>`<defs><clipPath id="k${id}"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="${f}"/><circle cx="50" cy="56" r="20" fill="${s}" clip-path="url(#k${id})"/><rect x="0" y="56" width="100" height="44" fill="${f}" clip-path="url(#k${id})"/><rect x="20" y="60" width="60" height="4.5" rx="2.25" fill="${b}"/><rect x="31" y="70" width="38" height="4.5" rx="2.25" fill="${b}" opacity=".55"/><g stroke="${s}" stroke-width="3.5" stroke-linecap="round"><path d="M50 22v-7M31 30l-5-5M69 30l5-5"/></g>`},
  {n:'The Level',idea:'A builder\'s level, the tool that tells you the ground is steady, with a coffee bean as the bubble sitting right in the middle. Says "steady" without saying a word.',tags:['Clever','Modern','Memorable'],bag:'#2b2724',
@@ -87,7 +104,7 @@ const L=[
 let uid=0;const svg=(o,f,b,s,cls)=>`<svg class="${cls||'mk'}" viewBox="0 0 100 100" aria-hidden="true">${o.m(f,b,s,'u'+(uid++))}</svg>`;
 const word=(dark)=>`<div class="word">Steady Ground<small>COFFEE CO.</small></div>`;
 document.getElementById('grid').innerHTML=L.map((o,i)=>`<article class="opt" data-i="${i}">
- <div class="hero"><span class="num">OPTION ${i+1}</span><div class="lock">${svg(o,INK,PAPER,SUN)}${word()}</div></div>
+ <div class="hero"><span class="num">OPTION ${i+1}${o.fresh?' · <span style="color:var(--ok)">BEAN + RECOVERY</span>':''}</span><div class="lock">${svg(o,INK,PAPER,SUN)}${word()}</div></div>
  <div class="row">
   <div class="dk"><div class="stack">${svg(o,'#f1ece5','#1b1815',SUN)}<div class="word">Steady Ground</div></div></div>
   <div><div><div class="fav">${svg(o,INK,'#fff',RUST,'f32')}${svg(o,INK,'#fff',RUST,'f16')}<div style="width:44px;height:44px;border-radius:11px;background:${o.bag};display:grid;place-items:center">${svg(o,'#f6e9dc',o.bag,SUN).replace('class="mk"','style="width:30px;height:30px"')}</div></div><div class="cap" style="text-align:center">Tab &amp; app icon</div></div></div>
