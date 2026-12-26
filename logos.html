@@ -8,112 +8,108 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f1ec;--surface:#fff;--sunk:#ebe6de;--line:#ddd5c9;--ink:#1b1815;--muted:#6b6158;--accent:#9a4317;--sun:#e9a074;--ok:#2f6b4a}
+:root{--bg:#f4f1ec;--surface:#fff;--sunk:#ebe6de;--line:#ddd5c9;--ink:#1b1815;--muted:#6b6158;--accent:#9a4317;--ok:#2f6b4a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3.5vw,40px)}
 header{padding:56px 0 30px;border-bottom:1px solid var(--line)}
 .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 h1{font-family:Calistoga,Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1.05;margin:12px 0 12px}
-h2{font-family:Calistoga,Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;margin:0}
+h2{font-family:Calistoga,Georgia,serif;font-weight:400;font-size:32px;line-height:1.1;margin:0}
 p{max-width:64ch;margin:0 0 1em}
 .muted{color:var(--muted)}
 a{color:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:20px;padding:36px 0 60px}
-.opt{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s}
+.list{display:grid;gap:28px;padding:36px 0 80px}
+.opt{background:var(--surface);border:1px solid var(--line);transition:box-shadow .3s,border-color .3s}
 .opt.pick{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.hero{display:grid;place-items:center;min-height:280px;background:var(--bg);border-bottom:1px solid var(--line);position:relative}
-.hero .lock{display:flex;align-items:center;gap:18px;transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
-.opt:hover .hero .lock{transform:scale(1.04)}
-.mk{width:84px;height:84px}
-.word{font-family:Calistoga,Georgia,serif;font-size:36px;line-height:1;letter-spacing:-.01em}
-.word small{display:block;font-family:Figtree,sans-serif;font-size:11px;font-weight:700;letter-spacing:.24em;margin-top:8px;color:var(--muted)}
-.num{position:absolute;left:16px;top:14px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
-.row{display:grid;grid-template-columns:1.25fr 1fr .7fr;border-bottom:1px solid var(--line)}
-.row>div{display:grid;place-items:center;min-height:150px;padding:16px;border-left:1px solid var(--line)}
-.row>div:first-child{border-left:0}
-.dk{background:#1b1815;color:#f1ece5}
-.dk .word small{color:#a89e93}
-.stack{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.stack .mk{width:58px;height:58px}.stack .word{font-size:22px}
-.cap{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
-.dk .cap{color:#a89e93}
-.fav{display:flex;align-items:end;gap:14px}
-.fav .f32{width:32px;height:32px}.fav .f16{width:16px;height:16px}
-.bag{width:96px;height:124px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#f6e9dc;box-shadow:0 14px 18px -8px rgb(40 25 15/.35)}
-.bag::before{content:"";position:absolute;left:-2px;right:-2px;top:-6px;height:9px;background:inherit;filter:brightness(.85)}
-.bag .mk{width:34px;height:34px}
-.bag b{font-family:Calistoga,serif;font-weight:400;font-size:15px}
-.bag i{font-style:normal;font-size:6.5px;font-weight:700;letter-spacing:.16em}
-.tx{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.tx .tags{display:flex;gap:6px;flex-wrap:wrap}
-.tx .tags span{font-size:12px;font-weight:600;padding:3px 9px;background:var(--sunk);border-radius:2px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media(max-width:900px){.top{grid-template-columns:1fr}}
+.stage{position:relative;min-height:380px;display:grid;place-items:center;background:var(--bg);border-right:1px solid var(--line);padding:40px 20px}
+@media(max-width:900px){.stage{border-right:0;border-bottom:1px solid var(--line)}}
+.num{position:absolute;left:18px;top:16px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.lock{display:flex;align-items:center;gap:20px}
+.lock .mk{width:110px;height:110px;flex:none}
+.wm{font-family:Calistoga,Georgia,serif;font-size:44px;line-height:.95;letter-spacing:-.015em}
+.wm .sub{display:flex;align-items:center;gap:10px;font-family:Figtree,sans-serif;font-size:11px;font-weight:700;letter-spacing:.3em;margin-top:12px}
+.wm .sub i{flex:1;height:1px;background:currentColor;opacity:.5}
+.info{padding:30px 32px;display:flex;flex-direction:column;gap:10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:12px;font-weight:600;padding:3px 9px;background:var(--sunk);border-radius:2px}
 .choose{margin-top:auto;align-self:flex-start;min-height:46px;padding:0 20px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;font:inherit;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
 .choose:hover{background:var(--ink);color:var(--bg)}
 .opt.pick .choose{background:var(--accent);border-color:var(--accent);color:#fff}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+@media(max-width:900px){.uses{grid-template-columns:1fr 1fr}}
+.uses>div{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;border-left:1px solid var(--line);position:relative}
+.uses>div:first-child{border-left:0}
+.cap{position:absolute;left:14px;bottom:10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dk{background:#1b1815;color:#efe8de}.dk .cap{color:#a89e93}
+.kraft{background:#c8a678}
+.bag{width:120px;height:160px;position:relative;background:#b8925f;display:flex;flex-direction:column;align-items:center;padding-top:30px;gap:8px;color:#2a1a10;box-shadow:inset 8px 0 14px rgb(255 255 255/.12),inset -10px 0 16px rgb(0 0 0/.12),0 16px 20px -10px rgb(40 25 15/.45)}
+.bag::before{content:"";position:absolute;left:-2px;right:-2px;top:-8px;height:12px;background:#a6814f}
+.bag::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .05 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;pointer-events:none}
+.bag .mk{width:46px;height:46px;filter:url(#print)}
+.bag b{font-family:Calistoga,serif;font-weight:400;font-size:17px;line-height:1;filter:url(#print)}
+.bag em{font-style:normal;font-size:6.5px;font-weight:700;letter-spacing:.2em;filter:url(#print)}
+.sizes{display:flex;align-items:end;gap:16px}
+.sizes .a{width:56px;height:56px;border-radius:14px;display:grid;place-items:center}
+.sizes .a .mk{width:38px;height:38px}
+.sizes .f32{width:32px;height:32px}.sizes .f16{width:16px;height:16px}
+.cup{width:92px;height:118px;position:relative;background:linear-gradient(90deg,#efe9df,#fff 40%,#e4ddd2);clip-path:polygon(4% 0,96% 0,84% 100%,16% 100%);display:grid;place-items:center}
+.cup .sl{position:absolute;left:0;right:0;top:34%;height:40%;background:#2b2724;display:grid;place-items:center}
+.cup .sl .mk{width:30px;height:30px}
 .bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:16px 0;display:none}
 .bar.on{display:block}
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.bar a{color:var(--sun);font-weight:700}
-@media(max-width:620px){.row{grid-template-columns:1fr 1fr}.row>div:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.hero .lock{flex-direction:column;text-align:center}.word{font-size:30px}}
+@media(max-width:620px){.lock{flex-direction:column;text-align:center}.wm{font-size:36px}.wm .sub{justify-content:center}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="print" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feComponentTransfer in="n" result="m"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 0 1"/></feComponentTransfer><feComposite in="d" in2="m" operator="in"/></filter></svg>
 <header class="wrap">
-  <div class="eyebrow">Steady Ground Co. · Logo directions</div>
-  <h1>Logo ideas to choose from</h1>
-  <p class="muted"><strong style="color:var(--ink)">New: options 1 to 3 combine a coffee bean with recovery. Option 1, New Growth, is now on the website.</strong> Each one is shown on light and dark backgrounds, at app-icon and browser-tab sizes, and on a coffee bag. Pick a favorite, or tell us which parts of two you'd like to combine.</p>
+  <div class="eyebrow">Steady Ground Co. · Logo, round 3</div>
+  <h1>Bean + recovery, redrawn</h1>
+  <p class="muted">Three directions, all in one color, the way real roasters print them. The bean is drawn with hand-shaped curves instead of a perfect oval. Each one is shown stamped on a kraft bag, on a cup sleeve and at app-icon size. <strong style="color:var(--ink)">Option 1 is now on the website.</strong></p>
   <p class="muted" style="font-size:14px">Back to the <a href="./">website</a>.</p>
 </header>
-<main class="wrap grid" id="grid"></main>
+<main class="wrap list" id="list"></main>
 <div class="bar" id="bar"><div class="wrap"><span id="barT"></span><span>Send the option number to put it on the site.</span></div></div>
 <script>
-const INK='#1b1815',SUN='#e9a074',RUST='#9a4317',PAPER='#f4f1ec';
-// each mark: (fg, bg, sun) => svg inner for viewBox 0 0 100 100
-const P_CREASE='M2 33 C -14 14, 14 -12, -1 -30 C -6 -40, -2 -47, 5 -53';
-const P_LEAF='M0 0 C 3 -11, 14 -16, 25 -14 C 22 -3, 11 3, 0 0Z';
-const P_LEAF2='M0 0 C -2 -8, -10 -12, -18 -11 C -16 -3, -8 1, 0 0Z';
-const sprout=(f,b,s,id,leaf)=>`<defs><clipPath id="k${id}"><ellipse rx="27" ry="36"/></clipPath><mask id="m${id}" maskUnits="userSpaceOnUse" x="-80" y="-100" width="160" height="200"><rect x="-80" y="-100" width="160" height="200" fill="#fff"/><ellipse rx="27.5" ry="36.5" fill="#000"/></mask></defs>
- <g transform="translate(49 64) scale(.84) rotate(-20)"><ellipse rx="27" ry="36" fill="${f}"/>
- <path d="${P_CREASE}" fill="none" stroke="${b}" stroke-width="5.5" stroke-linecap="round" clip-path="url(#k${id})"/>
- <path d="${P_CREASE}" fill="none" stroke="${f}" stroke-width="4.5" stroke-linecap="round" mask="url(#m${id})"/>
- <path transform="translate(5 -53) rotate(-28)" d="${P_LEAF}" fill="${leaf}"/>
- <path transform="translate(-2 -45) rotate(8)" d="${P_LEAF2}" fill="${leaf}" opacity=".85"/></g>`;
+// hand-shaped bean: slightly fuller on the right, a touch pointed at the top
+const BEAN='M52 6 C 75 8, 89 31, 87 56 C 85 81, 67 96, 46 94 C 24 92, 11 73, 13 48 C 15 25, 30 5, 52 6Z';
+// crease that thickens in the middle, then opens into a leaf carved out of the bean
+const CUT='M44.5 92 C 34 75, 58 60, 52.5 40 L 49 41 C 52 59, 30 73, 41 92 Z';
+const LEAF_R='M52 41 C 53 29, 61 20, 74 16 C 74 29, 66 37, 52 41 Z';
+const LEAF_L='M50.5 40 C 47 32, 40 27, 31 26 C 33 34, 40 39, 50.5 40 Z';
+// plain tapered crease
+const CREASE='M44 93 C 33 75, 61 58, 51 36 C 48 27, 49 17, 53 7 C 47 16, 45 26, 47 37 C 55 58, 30 73, 40 93 Z';
+let n=0;
+const marks={
+ carved:c=>{const id='c'+(n++);return `<defs><mask id="${id}"><rect width="100" height="100" fill="#fff"/><path d="${CUT}" fill="#000"/><path d="${LEAF_R}" fill="#000"/><path d="${LEAF_L}" fill="#000"/></mask></defs><g transform="rotate(-18 50 50)"><path d="${BEAN}" fill="${c}" mask="url(#${id})"/></g>`},
+ seed:c=>{const id='s'+(n++);return `<defs><mask id="${id}"><rect width="100" height="100" fill="#fff"/><path d="${CREASE}" fill="#000"/></mask></defs><g transform="translate(44 70) scale(.6) rotate(-72) translate(-50 -50)"><path d="${BEAN}" fill="${c}" mask="url(#${id})"/></g><path d="M66 62 C 70 50, 69 38, 62 28" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M62 29 C 60 18, 66 9, 78 6 C 80 17, 73 26, 62 29 Z" fill="${c}"/><path d="M63 31 C 57 23, 49 21, 41 23 C 45 31, 53 34, 63 31 Z" fill="${c}"/><rect x="8" y="88" width="84" height="4" rx="2" fill="${c}"/>`},
+ line:c=>`<g transform="translate(50 54) scale(.86) rotate(-18) translate(-50 -50)" fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"><path d="M40 11 C 26 17, 13 31, 13 50 C 13 74, 27 93, 47 94 C 68 95, 86 80, 87 56 C 88 34, 77 14, 61 8" stroke-width="5.5"/><path d="M43 91 C 33 73, 60 60, 51 40 C 46 28, 47 14, 55 2" stroke-width="5"/><path d="M53 17 C 57 6, 68 -1, 82 0 C 79 11, 68 18, 54 18" stroke-width="4.5"/></g>`,
+ badge:c=>{const id='b'+(n++);return `<defs><path id="t${id}" d="M17 52 A33 33 0 0 1 83 52"/><path id="u${id}" d="M13 48 A37 37 0 0 0 87 48"/></defs><circle cx="50" cy="50" r="47.5" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="50" cy="50" r="41.5" fill="none" stroke="${c}" stroke-width="1"/><text font-family="Figtree,sans-serif" font-size="7.6" font-weight="700" letter-spacing="1.8" fill="${c}" text-anchor="middle"><textPath href="#t${id}" startOffset="50%">STEADY GROUND</textPath></text><text font-family="Figtree,sans-serif" font-size="5.6" font-weight="700" letter-spacing="1.2" fill="${c}" text-anchor="middle"><textPath href="#u${id}" startOffset="50%" dominant-baseline="hanging">ONE MORNING AT A TIME</textPath></text><text x="21" y="56" font-family="Figtree,sans-serif" font-size="6" font-weight="700" fill="${c}" text-anchor="middle">20</text><text x="79" y="56" font-family="Figtree,sans-serif" font-size="6" font-weight="700" fill="${c}" text-anchor="middle">26</text><g transform="translate(50 50) scale(.46) translate(-50 -50)">${marks.carved(c)}</g>`}
+};
 const L=[
- {n:'New Growth',fresh:1,idea:'A coffee bean whose center line keeps going, out of the bean and up into a new sprout. The hard part is still there, but something new is growing out of it. Coffee and recovery in one simple shape.',tags:['Recovery','Coffee','Hopeful'],bag:'#2b2724',
-  m:(f,b,s,id)=>sprout(f,b,s,id,f==='#1b1815'?'#3f7a4e':'#8fbf8a')},
- {n:'New Growth, sealed',fresh:1,idea:'The same sprouting bean set inside a round stamp with your motto around it. Made for cup sleeves, bag stickers and the shop sign.',tags:['Recovery','Badge','Crafted'],bag:'#2f6b4a',
-  m:(f,b,s,id)=>`<defs><path id="c${id}" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs><circle cx="50" cy="50" r="48" fill="none" stroke="${f}" stroke-width="2.5"/><text font-family="Figtree,sans-serif" font-size="7" font-weight="700" fill="${f}"><textPath href="#c${id}" textLength="243" lengthAdjust="spacing">GOOD COFFEE · GREATER PURPOSE · ONE MORNING AT A TIME ·</textPath></text><g transform="translate(50 52) scale(.6) translate(-49 -52)">${sprout(f,b,s,id,f==='#1b1815'?'#3f7a4e':'#8fbf8a')}</g>`},
- {n:'Two Halves',fresh:1,idea:'A bean split into two halves, one slightly lifting the other. Two friends holding each other up, and the reason this company exists.',tags:['Friendship','Coffee','Bold'],bag:'#8a3a1c',
-  m:(f,b,s,id)=>`<defs><clipPath id="l${id}"><path d="M2 40 C -16 16, 16 -14, -2 -40 L -50 -40 L -50 40Z"/></clipPath><clipPath id="r${id}"><path d="M2 40 C -16 16, 16 -14, -2 -40 L 50 -40 L 50 40Z"/></clipPath></defs>
- <g transform="translate(50 52) rotate(-24)"><ellipse rx="29" ry="39" fill="${f}" clip-path="url(#l${id})"/><g transform="translate(3 -4)"><ellipse rx="29" ry="39" fill="${f===INK?RUST:s}" clip-path="url(#r${id})"/></g></g>`},
-
- {n:'Sunrise Seal',idea:'A sun coming up over level ground, inside a round seal. The two lines below are the "ground" you stand on. A cleaner, bolder take on the current logo.',tags:['Warm','Classic','Familiar'],bag:'#8a3a1c',
-  m:(f,b,s,id)=>`<defs><clipPath id="k${id}"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="${f}"/><circle cx="50" cy="56" r="20" fill="${s}" clip-path="url(#k${id})"/><rect x="0" y="56" width="100" height="44" fill="${f}" clip-path="url(#k${id})"/><rect x="20" y="60" width="60" height="4.5" rx="2.25" fill="${b}"/><rect x="31" y="70" width="38" height="4.5" rx="2.25" fill="${b}" opacity=".55"/><g stroke="${s}" stroke-width="3.5" stroke-linecap="round"><path d="M50 22v-7M31 30l-5-5M69 30l5-5"/></g>`},
- {n:'The Level',idea:'A builder\'s level, the tool that tells you the ground is steady, with a coffee bean as the bubble sitting right in the middle. Says "steady" without saying a word.',tags:['Clever','Modern','Memorable'],bag:'#2b2724',
-  m:(f,b,s)=>`<rect x="4" y="30" width="92" height="40" rx="20" fill="${f}"/><rect x="14" y="38" width="72" height="24" rx="12" fill="${b}"/><path d="M38 38v24M62 38v24" stroke="${f}" stroke-width="3"/><ellipse cx="50" cy="50" rx="9" ry="7.5" fill="${s}"/><path d="M42.5 50h15" stroke="${f}" stroke-width="2" stroke-linecap="round"/>`},
- {n:'Level Bean',idea:'A coffee bean where the usual curvy center line is drawn perfectly straight, like a horizon. Simple, ownable and easy to print on anything.',tags:['Minimal','Bold','Coffee-first'],bag:'#c9622f',
-  m:(f,b,s,id)=>`<defs><clipPath id="k${id}"><ellipse cx="50" cy="50" rx="30" ry="42" transform="rotate(-24 50 50)"/></clipPath></defs><ellipse cx="50" cy="50" rx="30" ry="42" fill="${f}" transform="rotate(-24 50 50)"/><rect x="0" y="47" width="100" height="6" fill="${b}" clip-path="url(#k${id})"/><circle cx="78" cy="22" r="7" fill="${s}"/>`},
- {n:'Ground Layers',idea:'Layers of earth stacked under a rising sun: what is underneath you holds you up. Reads like a landscape, a coffee bag stripe and a mountain all at once.',tags:['Earthy','Calm','Layered'],bag:'#2f6b4a',
-  m:(f,b,s)=>`<rect x="4" y="4" width="92" height="92" rx="10" fill="${b}" stroke="${f}" stroke-width="5"/><path d="M26 48a24 24 0 0 1 48 0z" fill="${s}"/><rect x="14" y="50" width="72" height="8" rx="2" fill="${f}"/><rect x="14" y="63" width="72" height="9" rx="2" fill="${f}" opacity=".8"/><rect x="14" y="77" width="72" height="10" rx="2" fill="${f}" opacity=".6"/>`},
- {n:'Morning Badge',idea:'A roaster\'s stamp with your motto running around the edge and "SG" in the middle. Feels established, the kind of mark that looks great stamped on a cup sleeve.',tags:['Heritage','Badge','Crafted'],bag:'#8a3a1c',
-  m:(f,b,s,id)=>`<defs><path id="c${id}" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><circle cx="50" cy="50" r="48" fill="${f}"/><circle cx="50" cy="50" r="27" fill="none" stroke="${b}" stroke-width="1.5" opacity=".5"/><text font-family="Figtree,sans-serif" font-size="8" font-weight="700" fill="${b}"><textPath href="#c${id}" textLength="224" lengthAdjust="spacing">ONE MORNING AT A TIME · STEADY GROUND CO. ·</textPath></text><text x="50" y="58" text-anchor="middle" font-family="Calistoga,Georgia,serif" font-size="25" fill="${s}">SG</text>`},
- {n:'Grounded S',idea:'A tall "S" standing firmly on a single line, with a small sun rising behind it. Personal and confident, like a signature for the two of you.',tags:['Monogram','Editorial','Simple'],bag:'#2b2724',
-  m:(f,b,s)=>`<circle cx="66" cy="34" r="16" fill="${s}"/><text x="44" y="80" text-anchor="middle" font-family="Calistoga,Georgia,serif" font-size="84" fill="${f}">S</text><rect x="8" y="84" width="84" height="6" rx="3" fill="${f}"/>`}
+ {k:'carved',n:'The Carved Sprout',idea:'A solid bean where the center line (the crack every coffee bean has) grows upward and opens into a leaf carved right out of the bean. Recovery is part of the bean itself, not stuck on top. One color, so it works stamped, embroidered or as a tiny icon.',tags:['Recommended','One color','Ownable'],rec:1},
+ {k:'seed',n:'Breaking Ground',idea:'A coffee bean lying on the ground with a sprout rising out of it. That is how a real coffee plant starts: the bean itself is the seed. "Steady Ground" becomes literal, with something new growing from solid footing.',tags:['Story','Hopeful','Simple']},
+ {k:'badge',n:'Roaster\'s Stamp',idea:'The carved sprout inside a classic roaster stamp: "Steady Ground" across the top, your motto along the bottom, and the year you started. Looks right burned into a wooden crate or stamped on a bag.',tags:['Heritage','Badge','Crafted']}
 ];
-let uid=0;const svg=(o,f,b,s,cls)=>`<svg class="${cls||'mk'}" viewBox="0 0 100 100" aria-hidden="true">${o.m(f,b,s,'u'+(uid++))}</svg>`;
-const word=(dark)=>`<div class="word">Steady Ground<small>COFFEE CO.</small></div>`;
-document.getElementById('grid').innerHTML=L.map((o,i)=>`<article class="opt" data-i="${i}">
- <div class="hero"><span class="num">OPTION ${i+1}${o.fresh?' · <span style="color:var(--ok)">BEAN + RECOVERY</span>':''}</span><div class="lock">${svg(o,INK,PAPER,SUN)}${word()}</div></div>
- <div class="row">
-  <div class="dk"><div class="stack">${svg(o,'#f1ece5','#1b1815',SUN)}<div class="word">Steady Ground</div></div></div>
-  <div><div><div class="fav">${svg(o,INK,'#fff',RUST,'f32')}${svg(o,INK,'#fff',RUST,'f16')}<div style="width:44px;height:44px;border-radius:11px;background:${o.bag};display:grid;place-items:center">${svg(o,'#f6e9dc',o.bag,SUN).replace('class="mk"','style="width:30px;height:30px"')}</div></div><div class="cap" style="text-align:center">Tab &amp; app icon</div></div></div>
-  <div><div><div class="bag" style="background:${o.bag}">${svg(o,'#f6e9dc',o.bag,SUN)}<b>Steady</b><i>12 OZ · MEDIUM</i></div><div class="cap" style="text-align:center;margin-top:14px">On the bag</div></div></div>
+const svg=(k,c,cls,st)=>`<svg class="${cls||'mk'}" ${st?`style="${st}"`:''} viewBox="0 0 100 100" aria-hidden="true">${marks[k](c)}</svg>`;
+document.getElementById('list').innerHTML=L.map((o,i)=>`<article class="opt" data-i="${i}">
+ <div class="top">
+  <div class="stage"><span class="num">OPTION ${i+1}${o.rec?' · <span style="color:var(--ok)">RECOMMENDED</span>':''}</span>
+   <div class="lock">${svg(o.k,'#1b1815')}<div class="wm">Steady<br>Ground<div class="sub"><span>COFFEE CO.</span><i></i><span>2026</span></div></div></div></div>
+  <div class="info"><h2>${i+1}. ${o.n}</h2><p class="muted" style="margin:0">${o.idea}</p><div class="tags">${o.tags.map(t=>`<span>${t}</span>`).join('')}</div><button class="choose" data-c="${i}" style="margin-top:16px">I like this one</button></div>
  </div>
- <div class="tx"><h2>${i+1}. ${o.n}</h2><p class="muted" style="margin:0">${o.idea}</p><div class="tags">${o.tags.map(t=>`<span>${t}</span>`).join('')}</div><button class="choose" data-c="${i}" style="margin-top:14px">I like this one</button></div>
+ <div class="uses">
+  <div class="dk"><div class="lock" style="gap:12px">${svg(o.k,'#efe8de','mk','width:56px;height:56px')}<div class="wm" style="font-size:24px">Steady<br>Ground</div></div><span class="cap">Reversed</span></div>
+  <div class="kraft"><div class="bag">${svg(o.k,'#2a1a10')}<b>Steady</b><em>MEDIUM ROAST · 12 OZ</em></div><span class="cap" style="color:#4a3420">Stamped on kraft</span></div>
+  <div style="background:#e9e4dc"><div class="cup"><div class="sl">${svg(o.k,'#efe8de')}</div></div><span class="cap">Cup sleeve</span></div>
+  <div><div class="sizes"><div class="a" style="background:#1b1815">${svg(o.k,'#efe8de')}</div><div class="a" style="background:#9a4317">${svg(o.k,'#fff')}</div>${svg(o.k,'#1b1815','f32')}${svg(o.k,'#1b1815','f16')}</div><span class="cap">App &amp; tab icons</span></div>
+ </div>
 </article>`).join('');
 let pick=null;
-document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;pick=pick===i?null:i;
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;pick=pick===i?null:i;
  document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('pick',+o.dataset.i===pick));
  document.querySelectorAll('.choose').forEach(c=>c.textContent=+c.dataset.c===pick?'Your pick':'I like this one');
  document.getElementById('bar').classList.toggle('on',pick!==null);if(pick!==null)document.getElementById('barT').innerHTML=`Your pick: <strong>Option ${pick+1}, ${L[pick].n}</strong>`});
