@@ -117,16 +117,16 @@ html.js .rv:not(.in){opacity:0;transform:translateY(34px)}
 .htop{position:absolute;z-index:3;top:clamp(18px,2.6vw,32px);left:clamp(16px,3.5vw,48px);right:clamp(16px,3.5vw,48px);display:flex;justify-content:space-between;align-items:center;gap:16px}
 .htop .eyebrow{margin:0;color:rgb(255 255 255/.86)}
 .hm{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 0;border-bottom:1.5px solid currentColor;color:#fff}
-.hc0{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px;--ty:0px;transform:translateY(var(--ty))}
-.hh1{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0;color:#fff;max-width:none}
-.hh1 .big{font-family:var(--serif);font-size:clamp(64px,11.5vw,184px);line-height:.86;letter-spacing:-.035em;text-shadow:0 6px 70px rgb(0 0 0/.22)}
+.hc0{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:0 clamp(16px,6vw,96px);--ty:0px;transform:translateY(var(--ty));pointer-events:none}
+.hh1{display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:0;color:#fff;max-width:none}
+.hh1 .big{font-family:var(--serif);font-size:clamp(60px,9.2vw,156px);line-height:.86;letter-spacing:-.035em;text-shadow:0 6px 70px rgb(0 0 0/.22)}
 .hh1 .sub{font-family:var(--serif);font-size:clamp(26px,3.4vw,54px);line-height:1;color:#ffdcbd;margin-top:.4em;letter-spacing:-.01em}
 .hh1 .w{display:inline-block;animation:hin 1.2s var(--ease) both}
 @keyframes hin{from{opacity:0;transform:translateY(.35em);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
 .hcue{position:absolute;z-index:3;left:50%;bottom:clamp(18px,3vw,34px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgb(255 255 255/.82)}
 .hcue i{width:1.5px;height:34px;background:currentColor;animation:hcue 2s var(--ease) infinite}
 @keyframes hcue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.hcap{position:absolute;z-index:3;left:clamp(16px,6vw,96px);max-width:min(640px,86vw);color:#fff;opacity:0;visibility:hidden;--ty:0px}
+.hcap{position:absolute;z-index:3;left:clamp(16px,6vw,96px);max-width:min(600px,48vw);color:#fff;opacity:0;visibility:hidden;--ty:0px}
 .c1{top:50%;transform:translateY(calc(-50% + var(--ty)))}
 .c2{bottom:clamp(40px,10vh,104px);transform:translateY(var(--ty))}
 .hk{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgb(255 255 255/.82);margin:0 0 16px}
@@ -149,6 +149,29 @@ html.js .rv:not(.in){opacity:0;transform:translateY(34px)}
  .c2{bottom:28px}
  .c2 .hbtns .btn{flex:1}
  .hplay{top:16px;bottom:auto}
+}
+.hph{position:absolute;z-index:2;--y:0px;transform:translateY(var(--y)) rotate(var(--r,0deg));will-change:transform;animation:hfade 1.4s .35s var(--ease) both}
+@keyframes hfade{from{opacity:0}}
+.hph img{display:block;width:100%;height:100%;object-fit:cover;animation:hzoom 2.2s .35s var(--ease) both}
+@keyframes hzoom{from{transform:scale(1.18)}}
+.hph.cup,.hph.beans,.hph.pour{overflow:hidden;box-shadow:0 40px 80px -30px rgb(0 0 0/.65);background:#3a2a1e}
+.hph.cup{right:7vw;top:15vh;width:min(26vw,400px);aspect-ratio:4/5;border-radius:50% 50% 10px 10px/38% 38% 10px 10px}
+.hph.bag{right:calc(7vw + min(26vw,400px)*.66);top:calc(15vh + min(26vw,400px)*.78);width:min(11vw,170px);--r:-7deg;filter:drop-shadow(0 26px 24px rgb(0 0 0/.5));animation-delay:.6s}
+.hph.bag svg{display:block;width:100%;height:auto}
+.hph.beans{right:31vw;top:30vh;width:min(19vw,290px);aspect-ratio:1;border-radius:8px;--r:-3deg}
+.hph.pour{right:5vw;top:36vh;width:min(18vw,270px);aspect-ratio:3/4;border-radius:8px;--r:3deg}
+.hbags{position:absolute;z-index:2;right:6vw;bottom:5vh;width:min(46vw,660px);height:min(50vh,440px);opacity:0;visibility:hidden}
+.hbags a{position:absolute;bottom:0;width:27%;filter:drop-shadow(0 26px 28px rgb(0 0 0/.55));transition:translate .5s var(--ease)}
+.hbags a:hover,.hbags a:focus-visible{translate:0 -14px}
+.hbags a svg{display:block;width:100%;height:auto}
+@media(max-width:720px){
+ .hc0{align-items:flex-start;padding-top:20vh}
+ .hh1 .big{font-size:clamp(56px,18vw,92px)}
+ .hcap{max-width:88vw}
+ .hph.cup{right:6vw;top:auto;bottom:10vh;width:48vw}
+ .hph.bag{right:auto;left:10vw;top:auto;bottom:7vh;width:26vw}
+ .hph.beans{right:auto;left:6vw;top:14vh;width:44vw}
+ .hph.pour,.hbags{display:none}
 }
 /* ---- scroll engine pieces ---- */
 .sprog{position:fixed;left:0;top:0;width:100%;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:90;pointer-events:none}
@@ -174,6 +197,18 @@ html.js .rv:not(.in){opacity:0;transform:translateY(34px)}
 .sfan a:hover,.sfan a:focus-visible{filter:drop-shadow(0 30px 30px rgb(0 0 0/.5)) brightness(1.06)}
 .sfan a span{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:opacity .25s}
 .sfan a:hover span,.sfan a:focus-visible span{opacity:1}
+.miles{padding-block:clamp(50px,8vw,110px)}
+.miles h2{max-width:18ch;margin:14px 0 0}
+.msvg{display:block;width:100%;height:auto;margin-top:clamp(10px,3vw,30px);overflow:visible}
+.mbase{fill:none;stroke:var(--line2);stroke-width:2;stroke-dasharray:4 10}
+.mdraw{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round}
+.mpin circle{fill:var(--accent)}.mpin .halo{fill:var(--accent);opacity:.16}
+#mbean .bn{fill:var(--ink)}#mbean .bl{fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round}
+.mtx{font-family:var(--serif);font-size:30px;fill:var(--muted)}
+.mlab{display:flex;justify-content:space-between;gap:20px;margin-top:6px}
+.mlab>div:last-child{text-align:right}
+.mlab b{display:block;font-weight:400;font-size:clamp(26px,3vw,44px);line-height:1}
+.mlab span{display:block;margin-top:6px;color:var(--muted);font-size:15px}
 @media(max-width:860px){.sban{grid-template-columns:1fr}.sfan{height:240px;order:-1}.sbt{padding-top:8px}}
 /* product scroll story */
 .pst-notes{padding-block:clamp(70px,10vw,150px) clamp(30px,5vw,60px)}
@@ -356,6 +391,7 @@ body.hdhide .shopbar{top:0}
 .meter{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 4px}
 .meter i{height:6px;background:var(--line)}
 .meter i.f{background:var(--ink)}
+.mtx{font-family:var(--serif);font-size:30px;fill:var(--muted)}
 .mlab{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .opt{margin:22px 0 0}
 .opt>.lb{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
@@ -691,6 +727,11 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   <div class="hero" id="hero">
     <div class="hstage" id="hstage">
       <div class="hvw"><video id="hvid" muted loop playsinline preload="auto" aria-hidden="true" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_034306_229eccbe-fd8f-40fb-8002-9868ef2bb1a8.mp4#t=0.1"></video><div class="hscrim"></div><div class="hscrim2" id="hscrim2"></div></div>
+      <div class="hph cup" id="hpcup"><img src="https://images.unsplash.com/photo-1771736385651-c071580a9d78?w=900&q=70&auto=format&fit=crop" alt="A cup of coffee on a wooden table in morning light"></div>
+      <div class="hph bag" id="hpbag" aria-hidden="true"></div>
+      <div class="hph beans" id="hpbeans"><img src="https://images.unsplash.com/photo-1675306408031-a9aad9f23308?w=700&q=70&auto=format&fit=crop" alt="Freshly roasted coffee beans" loading="lazy"></div>
+      <div class="hph pour" id="hppour"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=70&auto=format&fit=crop" alt="Pour-over coffee being brewed" loading="lazy"></div>
+      <div class="hbags" id="hbags"></div>
       <div class="htop" id="htop"><div class="eyebrow">Small-batch coffee · Founded in recovery</div><a class="hm" href="#shop">Shop coffee <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       <div class="hc0" id="hc0"><h1 class="hh1"><span class="big"><span class="w" style="animation-delay:.15s">One</span> <span class="w" style="animation-delay:.27s">morning</span></span> <span class="sub w" style="animation-delay:.5s">at a time.</span></h1></div>
       <div class="hcue" id="hcue" aria-hidden="true"><i></i>Scroll</div>
@@ -856,11 +897,18 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     <h1 style="max-width:15ch;margin-top:16px">Two friends, one table, a lot of mornings.</h1>
     <p class="lede">We're both in recovery from gambling addiction, and we know how much it can take from a person and the people who love them. Coffee was part of the quiet mornings that helped us rebuild. Steady Ground Co. is what we're building from them.</p>
   </div>
+  <div class="wrap mani" style="padding-top:clamp(30px,5vw,60px)"><div class="eyebrow">Why we started</div><p class="sfill">Recovery taught us that a good life gets rebuilt one ordinary morning at a time. A cup of coffee, a quiet minute, a fresh start. That's what we want to share.</p></div>
   <div class="wrap"><div class="stats rv"><div><b class="serif">2</b><span>founders, both in recovery</span></div><div><b class="serif">2</b><span>states: California and Kentucky</span></div><div><b class="serif">$1</b><span>from every bag to recovery programs</span></div><div><b class="serif">0</b><span>pressure tactics, ever</span></div></div></div>
+  <div class="wrap miles" id="miles">
+    <div class="eyebrow">Two states, one company</div>
+    <h2>About 2,000 miles apart, building it together.</h2>
+    <svg class="msvg" viewBox="0 0 1000 300" aria-hidden="true"><path class="mbase" d="M110 230 Q500 -20 890 220"/><path class="mdraw" id="mdraw" d="M110 230 Q500 -20 890 220"/><g class="mpin" transform="translate(110 230)"><circle class="halo" r="26"/><circle r="10"/></g><g class="mpin" id="mpin2" transform="translate(890 220)"><circle class="halo" r="26"/><circle r="10"/></g><text x="500" y="70" text-anchor="middle" class="mtx">about 2,000 miles</text><g id="mbean"><ellipse rx="15" ry="11" class="bn"/><path d="M-12 0 Q0 -7 12 0" class="bl"/></g></svg>
+    <div class="mlab"><div><b class="serif">Sacramento</b><span>California · Arvin Jay</span></div><div><b class="serif">Kentucky</b><span>Elijah</span></div></div>
+  </div>
   <div class="wrap" style="padding-block:clamp(40px,6vw,80px)"><div class="sh"><div><div class="eyebrow" style="margin-bottom:10px">The founders</div><h2>Who's behind the bag</h2></div></div><div class="founders" id="founders"></div></div>
   <div class="wrap sec">
     <div class="sh"><div><div class="eyebrow" style="margin-bottom:10px">What we believe</div><h2>Four rules we built the company on</h2></div></div>
-    <div class="vals" id="vals"></div>
+    <div class="stk" id="vals" style="margin-top:28px"></div>
   </div>
   <section class="hj" id="hj" aria-label="The road so far">
     <div class="hj-pin" id="hjpin">
@@ -872,6 +920,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
       <div class="wrap hj-foot"><div class="hj-prog"><i id="hjp"></i></div><div class="hj-dots" id="hjd"></div></div>
     </div>
   </section>
+  <div class="mband" data-a="Elijah &amp; Arvin Jay|Sacramento to Kentucky" data-b="One morning at a time|$1 from every bag to recovery" aria-hidden="true"></div>
   <div class="wrap" style="padding-block:clamp(40px,6vw,80px) clamp(64px,9vw,140px)"><div class="storycta"><div><h2 style="font-size:clamp(28px,3.2vw,42px);margin:0">Follow along as we build it.</h2><p class="muted" style="margin:8px 0 0">We post the wins, the setbacks and the paperwork in the journal.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn mag" href="#journal" data-cursor="Read">Read the journal</a><a class="btn ghost mag" href="#community">Get the Morning Note</a></div></div><p class="small" style="margin:28px 0 0">Anything marked "In your words" is a space for Elijah and Arvin Jay to fill in.</p></div>
 </section>
 
@@ -1150,6 +1199,7 @@ hplay.addEventListener('click',()=>setPlay(!hwant));
 setPlay(!calm);
 const cl=x=>x<0?0:x>1?1:x,win=(p,a,b)=>cl((p-a)/(b-a)),ez=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 let hs=0,hgoal=0,hlast=0,hraf=0;
+const HPH=[['hpcup',0,125],['hpbag',0,175],['hpbeans',80,190],['hppour',110,230]].map(([id,a,b])=>[document.getElementById(id),a,b]);
 const hEl=['hc0','hcue','htop','hscrim2','hc1','hc2'].reduce((o,k)=>(o[k]=$('#'+k),o),{});
 function hProg(){const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;return span>0?cl(-r.top/span):0}
 function cap(el,o,ty){el.style.opacity=o;el.style.setProperty('--ty',ty+'px');el.style.visibility=o>.01?'visible':'hidden'}
@@ -1160,7 +1210,9 @@ function hPaint(p){
  const t=1-win(p,.04,.16);hEl.htop.style.opacity=t;hEl.htop.style.visibility=t>.01?'visible':'hidden';
  hEl.hscrim2.style.opacity=win(p,.3,.5);
  const i1=win(p,.33,.44),o1=win(p,.6,.7);cap(hEl.hc1,i1*(1-o1),(1-ez(i1))*34-o1*30);
- const i2=win(p,.72,.85);cap(hEl.hc2,i2,(1-ez(i2))*40)}
+ const i2=win(p,.72,.85);cap(hEl.hc2,i2,(1-ez(i2))*40);
+ const vh=innerHeight/100;HPH.forEach(([el,y0,tr])=>el.style.setProperty('--y',((y0-p*tr)*vh).toFixed(1)+'px'));
+ const b=ez(win(p,.74,.9)),hb=$('#hbags');hb.style.opacity=b;hb.style.visibility=b>.01?'visible':'hidden';hb.style.transform=`translateY(${((1-b)*50).toFixed(2)}vh)`}
 function hTick(now){hraf=0;const dt=Math.min(64,now-(hlast||now));hlast=now;hgoal=hProg();hs=calm?hgoal:hs+(hgoal-hs)*(1-Math.exp(-dt/120));hPaint(hs);if(Math.abs(hgoal-hs)>.0004)hreq();else hlast=0}
 function hreq(){if(!hraf)hraf=requestAnimationFrame(hTick)}
 function heroShow(){hs=hgoal=hProg();hPaint(hs)}
@@ -1185,6 +1237,7 @@ function fxPaint(){FX.raf=0;const ih=innerHeight,de=document.documentElement;
  $('#sprog').style.transform=`scaleX(${(scrollY/Math.max(1,de.scrollHeight-ih)).toFixed(4)})`;
  FX.fill.forEach(el=>{const r=el.getBoundingClientRect();if(r.top>ih||r.bottom<0)return;const p=cl((ih*.88-r.top)/(r.height+ih*.32)),ws=el.children,lit=Math.round(p*ws.length);if(el._lit===lit)return;el._lit=lit;for(let i=0;i<ws.length;i++)ws[i].classList.toggle('on',i<lit)});
  if(FX.v==='shop')fanPaint();
+ if(FX.v==='story'){const m=$('#miles'),d=$('#mdraw');if(m&&d){const r=m.getBoundingClientRect(),q=calm?1:ez(cl((ih*.85-r.top)/(r.height*.95))),L=d._L||(d._L=d.getTotalLength());d.style.strokeDasharray=L;d.style.strokeDashoffset=(L*(1-q)).toFixed(1);const pt=d.getPointAtLength(L*q),pt2=d.getPointAtLength(Math.min(L,L*q+2));$('#mbean').setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${(Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*57.3).toFixed(1)})`);$('#mpin2').style.opacity=.25+.75*(q>.97)}}
  if(calm)return;
  FX.zoom.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>ih)return;im.style.scale=(1.14-.14*ez(cl((ih-r.top)/(ih*.85)))).toFixed(4)});
  if(FX.root)FX.root.querySelectorAll(RISE).forEach(el=>{const r=el.getBoundingClientRect(),top=r.top-(el._ty||0);if(top>ih*1.15||r.bottom<-50){return}const par=el.parentElement,cf=par.clientWidth?cl((el.offsetLeft-par.offsetLeft)/par.clientWidth):0;const y=(1-ez(cl((ih-top)/(ih*.5))))*(46+cf*70);el._ty=y;el.style.translate=`0 ${y.toFixed(1)}px`});
@@ -1195,6 +1248,10 @@ function fxPaint(){FX.raf=0;const ih=innerHeight,de=document.documentElement;
 }
 function fxReq(){if(!FX.raf)FX.raf=requestAnimationFrame(fxPaint)}
 addEventListener('scroll',fxReq,{passive:true});addEventListener('resize',fxReq);
+/* hero bags */
+$('#hpbag').innerHTML=pack(byId('steady'),'hb0');
+$('#hbags').innerHTML=P.filter(x=>x.big).map((x,i)=>`<a href="#coffee-${x.id}" aria-label="${x.name}" style="left:${i*24}%;bottom:${[6,0,3,9][i]}%;rotate:${[-6,-2,3,7][i]}deg">${pack(x,'hb'+x.id)}</a>`).join('');
+heroShow();
 /* shop banner bags */
 $('#sfan').innerHTML=P.filter(x=>x.big).map(x=>`<a href="#coffee-${x.id}" aria-label="${x.name}" data-cursor="View"><span>${x.name}</span>${pack(x,'f'+x.id)}</a>`).join('');
 
@@ -1430,7 +1487,7 @@ const FOUNDERS=[
  {n:'Elijah',m:'E',c:'#2f6b4a',where:'Kentucky',bio:'Elijah is building Steady Ground from Kentucky. In recovery from gambling addiction too, he knows what a calm, steady morning can do for a day.',facts:[['Based in','Kentucky'],['Focus','In your words'],['Favorite brew','In your words'],['Best part of the day','In your words']],q:'In your words: one sentence on why this matters to you.'}];
 $('#founders').innerHTML=FOUNDERS.map(f=>`<article class="fc rv"><div class="fph" style="--fc:${f.c}"><span class="serif">${f.m}</span><small>Photo coming soon</small></div><div class="fbody"><div class="eyebrow">Co-founder · ${f.where}</div><div class="serif" style="font-size:clamp(32px,3vw,42px);line-height:1;margin:8px 0 14px">${f.n}</div><p style="margin:0 0 16px">${f.bio}</p><dl class="ffacts">${f.facts.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v==='In your words'?'todo':''}">${v}</dd></div>`).join('')}</dl><p class="ph" style="margin:16px 0 0">${f.q}</p></div></article>`).join('');
 $('#vals').innerHTML=[['One morning at a time','We grow at a pace we can keep. No overnight promises, for the business or for ourselves.'],['Honest on the label','Where the coffee is from, who roasted it and what it costs. The same goes for our story.'],['No pressure, ever','No countdown clocks, no spin-to-win, no rewards for spending more. You buy coffee when you want coffee.'],['Give some back','Part of every bag goes to recovery programs, so a good cup can help someone else get to their next good morning.']]
- .map((v,i)=>`<div class="val rv"><span class="serif">0${i+1}</span><h3>${v[0]}</h3><p class="muted" style="margin:0">${v[1]}</p></div>`).join('');
+ .map((v,i)=>`<article class="card2" style="--i:${i}"><div class="ct"><div class="n">0${i+1}</div><div><div class="eyebrow" style="margin-bottom:10px">Rule ${['one','two','three','four'][i]}</div><h3>${v[0]}</h3><p>${v[1]}</p></div></div><div class="ci"><img src="${U(['1662038271111-5b1c0b4157e8','1524350876685-274059332603','1522012188892-24beb302783d','1790492486342-5058f2637317'][i],1000)}" alt="" loading="lazy"></div></article>`).join('');
 
 const CH=[
  {s:'Before',t:'The hard part',d:'Gambling addiction took more from us than money. It hurt the people around us too.',ph:'In your words: what that time was like for each of you, as much as you want to share.',img:'1675306408031-a9aad9f23308',bg:'#ebe7e2',dbg:'#161412'},
