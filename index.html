@@ -455,17 +455,6 @@ html.fx dialog,html.fx dialog *{cursor:auto}html.fx dialog button,html.fx dialog
 .ffacts div{padding:10px 0;border-bottom:1px solid var(--line)}.ffacts dt{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.ffacts dd{margin:2px 0 0;font-weight:600}
 .ffacts dd.todo{color:var(--muted);font-weight:500;font-style:italic}
 .fc .ph,.chap .ph{font-size:14px;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px}
-.apart{background:var(--surface);border-block:1px solid var(--line);padding-block:clamp(56px,7vw,110px)}
-.route{position:relative;height:clamp(220px,26vw,300px);margin-top:10px;color:var(--line2)}
-.route .arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.route.both .arc path{color:var(--accent)}
-.city{position:absolute;bottom:0;color:var(--ink);display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--bg);border:1px solid var(--line);transition:border-color .4s,box-shadow .4s,transform .5s var(--spring)}
-.city.l{left:0}.city.r{right:0;flex-direction:row-reverse;text-align:right}
-.city .pin{width:14px;height:14px;border-radius:50%;margin-top:4px;background:var(--line2);box-shadow:0 0 0 5px color-mix(in srgb,var(--line2) 30%,transparent);transition:background .4s,box-shadow .4s;flex:none}
-.city.morn{border-color:var(--accent);transform:translateY(-6px)}.city.morn .pin{background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent)}
-.city .tm{font-size:clamp(30px,3.4vw,44px);line-height:1.05;margin-top:4px}.city .who{font-weight:700;margin-top:6px}
-@media(max-width:640px){.route{height:auto;display:grid;gap:10px;padding-top:70px}.route .arc{height:80px}.city{position:static}.city.r{flex-direction:row;text-align:left}}
-.slide{max-width:620px;margin:34px auto 0}
 .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));border-top:1px solid var(--ink)}
 .val{padding:24px 24px 28px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
 .val:hover{padding-left:12px}.val>span{display:block;color:var(--accent);font-size:20px;margin-bottom:22px}
@@ -481,6 +470,18 @@ html.fx dialog,html.fx dialog *{cursor:auto}html.fx dialog button,html.fx dialog
 .fld input,.fld textarea,.fld .sel{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:2px;background:var(--bg);padding:10px 14px;font:inherit;font-size:16px;color:inherit;transition:border-color .2s}
 .fld input:focus,.fld textarea:focus{border-color:var(--ink);outline:none}.fld textarea{resize:vertical}
 html.fx textarea{cursor:text}
+.proc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+@media(max-width:860px){.proc{grid-template-columns:1fr}}
+.proc>div>span{display:block;color:var(--accent);font-size:18px;margin:18px 0 6px}
+.proc h3{font-size:22px}
+.pim{aspect-ratio:4/3;overflow:hidden;background:var(--sunk)}.pim img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.proc>div:hover .pim img{transform:scale(1.05)}
+.fnews{display:flex;gap:8px;margin-top:22px;max-width:380px}
+.fnews input{flex:1;min-height:46px;border:1px solid rgb(255 255 255/.25);background:transparent;color:inherit;padding:0 14px;border-radius:2px;font-size:15px}
+.fnews input::placeholder{color:inherit;opacity:.55}
+.fnews button{min-height:46px;padding:0 16px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:2px}
+.fsoc{display:flex;gap:6px;margin-top:18px}.fsoc a{display:grid!important;place-items:center;width:40px;height:40px;border:1px solid rgb(255 255 255/.25);border-radius:50%;padding:0!important}
+.fsoc a:hover{border-color:var(--accent)}
 .cmp{display:grid;gap:18px}
 .cmp .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
 .cmp .tr{grid-column:1/-1;height:10px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
@@ -563,7 +564,7 @@ html.dark footer{background:#0b0a09;color:var(--ink)}
 footer h4{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:12px}
 footer a{display:block;text-decoration:none;padding:5px 0;opacity:.9}
 footer a:hover{opacity:1;color:var(--accent)}
-.giant{font-family:var(--serif);font-size:clamp(56px,13.5vw,220px);line-height:.85;margin-top:64px;white-space:nowrap;overflow:hidden;opacity:.95;letter-spacing:-.02em}
+.giant{font-family:var(--serif);font-size:clamp(56px,13.5vw,220px);line-height:1;padding-bottom:.04em;margin-top:64px;white-space:nowrap;overflow:hidden;opacity:.95;letter-spacing:-.02em}
 .giant span{display:inline-block;transition:transform .5s var(--spring),color .3s}
 .giant span:hover{transform:translateY(-10%);color:var(--accent)}
 .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;opacity:.6;margin-top:24px}
@@ -652,6 +653,15 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     <img class="top" src="https://images.unsplash.com/photo-1790492486342-5058f2637317?auto=format&fit=crop&w=2000&q=70" alt="Hands holding ripe red coffee cherries" loading="lazy">
     <div class="lens"><span>Roasted</span></div>
     <div class="cap"><div class="wrap"><h2>From cherry to cup, nothing to hide.</h2><div class="hint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5M13 10V4a2 2 0 0 1 4 0v7M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4 13.5a2 2 0 0 1 3.4-2.1L9 14V11"/></svg>Move across the photo to roast the cherries</div></div></div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="sh rv"><div><div class="eyebrow" style="margin-bottom:10px">How it gets to you</div><h2>Fresh, start to finish</h2></div><a class="ulink" href="#shop">Shop all coffee</a></div>
+    <div class="proc">
+      <div class="rv"><div class="pim"><img src="https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&w=800&q=70" alt="Green coffee beans in a burlap sack" loading="lazy"></div><span class="serif">01</span><h3>Carefully sourced</h3><p class="muted">We're choosing a licensed roasting partner who can tell us exactly where each coffee comes from. We'll put that on every bag.</p></div>
+      <div class="rv"><div class="pim"><img src="https://images.unsplash.com/photo-1607681034540-2c46cc71896d?auto=format&fit=crop&w=800&q=70" alt="Freshly roasted beans in a scoop" loading="lazy"></div><span class="serif">02</span><h3>Roasted to order</h3><p class="muted">Small batches on Mondays and Thursdays. Your coffee isn't sitting in a warehouse waiting for you.</p></div>
+      <div class="rv"><div class="pim"><img src="https://images.unsplash.com/photo-1495862433577-132cf20d7902?auto=format&fit=crop&w=800&q=70" alt="Coffee being poured into a mug" loading="lazy"></div><span class="serif">03</span><h3>At your door in days</h3><p class="muted">Shipped within three days of roasting, free over $40, so it arrives right when it tastes best.</p></div>
+    </div>
   </div>
 
   <div class="subband">
@@ -753,20 +763,8 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     <h1 style="max-width:15ch;margin-top:16px">Two friends, one table, a lot of mornings.</h1>
     <p class="lede">We're both in recovery from gambling addiction, and we know how much it can take from a person and the people who love them. Coffee was part of the quiet mornings that helped us rebuild. Steady Ground Co. is what we're building from them.</p>
   </div>
-  <div class="wrap"><div class="stats rv"><div><b class="serif">2</b><span>founders, both in recovery</span></div><div><b class="serif">2</b><span>states: California and Kentucky</span></div><div><b class="serif num">~2,000</b><span>miles between us</span></div><div><b class="serif">0</b><span>pressure tactics, ever</span></div></div></div>
+  <div class="wrap"><div class="stats rv"><div><b class="serif">2</b><span>founders, both in recovery</span></div><div><b class="serif">2</b><span>states: California and Kentucky</span></div><div><b class="serif">$1</b><span>from every bag to recovery programs</span></div><div><b class="serif">0</b><span>pressure tactics, ever</span></div></div></div>
   <div class="wrap" style="padding-block:clamp(40px,6vw,80px)"><div class="sh"><div><div class="eyebrow" style="margin-bottom:10px">The founders</div><h2>Who's behind the bag</h2></div></div><div class="founders" id="founders"></div></div>
-  <section class="apart" aria-label="Two mornings">
-    <div class="wrap">
-      <div class="sh"><div><div class="eyebrow" style="margin-bottom:10px">Two mornings</div><h2 style="max-width:16ch">Elijah's morning starts three hours before Arvin Jay's.</h2></div><p class="lede" style="margin:0;max-width:40ch">One of us is in Sacramento, the other in Kentucky. Slide through a day to see when our mornings line up.</p></div>
-      <div class="route" id="route">
-        <svg class="arc" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path id="arcp" d="M60 170 C 300 10, 700 10, 940 170" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8"/><circle id="arcdot" r="7" fill="var(--accent)"/></svg>
-        <div class="city l" id="cityL"><span class="pin"></span><div><div class="eyebrow">Sacramento, CA</div><div class="serif tm num" id="tSac">--:--</div><div class="small" id="sSac"></div><div class="who">Arvin Jay</div></div></div>
-        <div class="city r" id="cityR"><span class="pin"></span><div><div class="eyebrow">Kentucky</div><div class="serif tm num" id="tKy">--:--</div><div class="small" id="sKy"></div><div class="who">Elijah</div></div></div>
-      </div>
-      <div class="slide"><label for="dayr" class="eyebrow">Time in Sacramento</label><input class="range" type="range" id="dayr" min="0" max="1439" step="15"><div class="small" style="display:flex;justify-content:space-between"><span>Midnight</span><span>Noon</span><span>Midnight</span></div><button class="ulink small" id="daynow" style="margin-top:8px;font-weight:600">Back to right now</button></div>
-      <p class="small" style="margin:18px 0 0">Kentucky shown on Eastern Time. Western Kentucky runs on Central, one hour behind that.</p>
-    </div>
-  </section>
   <div class="wrap sec">
     <div class="sh"><div><div class="eyebrow" style="margin-bottom:10px">What we believe</div><h2>Four rules we built the company on</h2></div></div>
     <div class="vals" id="vals"></div>
@@ -936,7 +934,9 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 <footer>
   <div class="wrap">
     <div class="fcols">
-      <div><p class="serif" style="font-size:28px;line-height:1.15;max-width:16ch;margin:0">Good coffee. Greater purpose. One morning at a time.</p></div>
+      <div><p class="serif" style="font-size:28px;line-height:1.15;max-width:16ch;margin:0">Good coffee. Greater purpose. One morning at a time.</p>
+        <form class="fnews" id="fnews" novalidate><label for="fem" class="skip">Email for the Morning Note</label><input id="fem" type="email" placeholder="Email for the Morning Note" autocomplete="email"><button type="submit">Join</button></form>
+        <div class="fsoc"><a href="#community" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="#community" aria-label="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.2 1.7 3.7 4 4v3a7 7 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg></a><a href="#community" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12a31 31 0 0 0 .4 3.8 3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a></div></div>
       <div><h4>Shop</h4><a href="#shop">All coffee</a><a href="#subscribe">Subscriptions</a><a href="#coffee-daybreak">Sampler</a><a href="#coffee-mug">Gear</a></div>
       <div><h4>Mission</h4><a href="#story">Our story</a><a href="#journal">Journal</a><a href="#giveaway">Giveaways</a></div>
       <div><h4>Help</h4><a href="#help">FAQ &amp; contact</a><a href="#brew">Brew guide</a><a href="#community">Community</a><a href="#community">The Morning Note</a></div>
@@ -1086,7 +1086,7 @@ const FM={first:[.16,.24],slate:[.47,.36],steady:[.52,.6],haul:[.86,.8]};
 /* ---------------- journal data ---------------- */
 const J=[
  {t:'bld',a:'Arvin Jay',ttl:'Two states, one company',ex:'I\'m in Sacramento. Elijah is in Kentucky. Here\'s how we\'re building one coffee company from two time zones.',d:'Dec 25, 2026',img:'1524350876685-274059332603',body:['When we started looking into how to actually make the coffee, we hit our first real-world surprise. California lets people roast coffee at home under its cottage food rules, with a county permit. Kentucky\'s home-based food rules don\'t include roasted coffee yet, though a bill to change that has been filed.','So instead of each of us roasting in our own kitchens, we\'re starting with a licensed roasting partner. They roast and pack under our name, they can ship anywhere, and it means Elijah and I can split the work evenly no matter where we live.','The next step is samples. We\'ll order from a few roasters, ship a set to both of us, and taste them side by side on a video call.']},
- {t:'rec',a:'Arvin Jay & Elijah',ttl:'Why we took the "win" out of our giveaway',ex:'We wanted to thank our supporters. We didn\'t want to build anything that felt like a bet.',d:'Dec 24, 2026',img:'1662038271111-5b1c0b4157e8',body:['Our first draft of the giveaway page talked about "the chase." Reading it back, we didn\'t like how it sounded coming from two people in recovery.','So we changed it. It\'s a monthly thank-you now. One entry per order, never more for spending more. A free way to enter by postcard. No countdown clocks, no spinning wheels, no streaks.','And there\'s a switch to turn entries off completely. If any kind of prize draw feels risky for you, your orders still support the mission and nothing else changes.']},
+ {t:'rec',a:'Arvin Jay & Elijah',ttl:'Why we took the “win” out of our giveaway',ex:'We wanted to thank our supporters. We didn\'t want to build anything that felt like a bet.',d:'Dec 24, 2026',img:'1662038271111-5b1c0b4157e8',body:['Our first draft of the giveaway page talked about "the chase." Reading it back, we didn\'t like how it sounded coming from two people in recovery.','So we changed it. It\'s a monthly thank-you now. One entry per order, never more for spending more. A free way to enter by postcard. No countdown clocks, no spinning wheels, no streaks.','And there\'s a switch to turn entries off completely. If any kind of prize draw feels risky for you, your orders still support the mission and nothing else changes.']},
  {t:'bld',a:'Elijah',ttl:'Our first-steps list',ex:'Samples, a tasting call, small business advisors, and the company paperwork. What\'s on our list before the first bag ships.',d:'Dec 22, 2026',img:'1573628684835-ca186702bbde',body:['Taste first: order samples from three to five roasters who will make coffee under our brand.','Get free advice: both California and Kentucky have Small Business Development Centers that advise new businesses at no cost.','Form the company the right way, with an agreement in writing about who does what and how decisions get made.','Start small with plain bags and labels, sell to the people who know us, and grow one step at a time.']},
  {t:'rec',a:'Arvin Jay & Elijah',ttl:'Money rules, before there\'s money',ex:'Two people in recovery from gambling, starting a business. We\'re putting the guardrails in place first.',d:'Dec 20, 2026',img:'1771736385651-c071580a9d78',body:['Running a business means handling money, and for us that deserves extra care. So before we sell anything, these are the guardrails we\'re talking through:','A separate business bank account. Both of us sign off on any spend over an agreed amount. No personal credit cards for the business. And a monthly look at the numbers, together, every time.','In your words: anything else you two decide to add.']},
  {t:'rec',a:'Arvin Jay',ttl:'Putting our story on a website',ex:'Telling strangers we\'re in recovery felt scary. Here\'s why being open is part of the product.',d:'Dec 18, 2026',img:'1522012188892-24beb302783d'},
@@ -1258,23 +1258,12 @@ document.addEventListener('click',e=>{
 
 /* ---------------- story ---------------- */
 const FOUNDERS=[
- {n:'Arvin Jay',m:'AJ',c:'#8a3a1c',where:'Sacramento, California',bio:'Arvin Jay builds websites, this one included. In recovery from gambling addiction, he wanted to build something steady with a friend he trusts, and something that could help other people find their footing too.',facts:[['Based in','Sacramento, CA'],['Mornings start','Pacific Time'],['Favorite brew','In your words'],['Best part of the day','In your words']],q:'In your words: one sentence on why this matters to you.'},
- {n:'Elijah',m:'E',c:'#2f6b4a',where:'Kentucky',bio:'Elijah is building Steady Ground from Kentucky, about 2,000 miles from Arvin Jay. In recovery from gambling addiction too, he knows what a calm, steady morning can do for a day.',facts:[['Based in','Kentucky'],['Mornings start','Three hours earlier'],['Favorite brew','In your words'],['Best part of the day','In your words']],q:'In your words: one sentence on why this matters to you.'}];
+ {n:'Arvin Jay',m:'AJ',c:'#8a3a1c',where:'Sacramento, California',bio:'Arvin Jay builds websites, this one included. In recovery from gambling addiction, he wanted to build something steady with a friend he trusts, and something that could help other people find their footing too.',facts:[['Based in','Sacramento, CA'],['Focus','In your words'],['Favorite brew','In your words'],['Best part of the day','In your words']],q:'In your words: one sentence on why this matters to you.'},
+ {n:'Elijah',m:'E',c:'#2f6b4a',where:'Kentucky',bio:'Elijah is building Steady Ground from Kentucky. In recovery from gambling addiction too, he knows what a calm, steady morning can do for a day.',facts:[['Based in','Kentucky'],['Focus','In your words'],['Favorite brew','In your words'],['Best part of the day','In your words']],q:'In your words: one sentence on why this matters to you.'}];
 $('#founders').innerHTML=FOUNDERS.map(f=>`<article class="fc rv"><div class="fph" style="--fc:${f.c}"><span class="serif">${f.m}</span><small>Photo coming soon</small></div><div class="fbody"><div class="eyebrow">Co-founder · ${f.where}</div><div class="serif" style="font-size:clamp(32px,3vw,42px);line-height:1;margin:8px 0 14px">${f.n}</div><p style="margin:0 0 16px">${f.bio}</p><dl class="ffacts">${f.facts.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v==='In your words'?'todo':''}">${v}</dd></div>`).join('')}</dl><p class="ph" style="margin:16px 0 0">${f.q}</p></div></article>`).join('');
 $('#vals').innerHTML=[['One morning at a time','We grow at a pace we can keep. No overnight promises, for the business or for ourselves.'],['Honest on the label','Where the coffee is from, who roasted it and what it costs. The same goes for our story.'],['No pressure, ever','No countdown clocks, no spin-to-win, no rewards for spending more. You buy coffee when you want coffee.'],['Give some back','Part of every bag goes to recovery programs, so a good cup can help someone else get to their next good morning.']]
  .map((v,i)=>`<div class="val rv"><span class="serif">0${i+1}</span><h3>${v[0]}</h3><p class="muted" style="margin:0">${v[1]}</p></div>`).join('');
-/* two mornings */
-(function(){const r=$('#dayr');let live=true;
- const fmtT=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+(h<12?' am':' pm')};
- const part=m=>{m=((m%1440)+1440)%1440;return m<300?'Night':m<360?'Before dawn':m<600?'Morning':m<720?'Late morning':m<1020?'Afternoon':m<1260?'Evening':'Night'};
- function sacNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));return d.getHours()*60+d.getMinutes()}
- function draw(m){const k=m+180;$('#tSac').textContent=fmtT(m);$('#tKy').textContent=fmtT(k);$('#sSac').textContent=part(m);$('#sKy').textContent=part(k);
-  const mo=x=>{x=((x%1440)+1440)%1440;return x>=360&&x<720};$('#cityL').classList.toggle('morn',mo(m));$('#cityR').classList.toggle('morn',mo(k));
-  const both=mo(m)&&mo(k);$('#route').classList.toggle('both',both);
-  const path=$('#arcp'),L=path.getTotalLength(),t=((m%1440)/1440),pt=path.getPointAtLength(L*t);$('#arcdot').setAttribute('cx',pt.x);$('#arcdot').setAttribute('cy',pt.y);
-  r.value=m;r.setAttribute('aria-valuetext',fmtT(m)+' in Sacramento, '+fmtT(k)+' in Kentucky')}
- r.addEventListener('input',()=>{live=false;draw(+r.value)});$('#daynow').addEventListener('click',()=>{live=true;draw(sacNow())});
- draw(sacNow());setInterval(()=>{if(live)draw(sacNow())},30000)})();
+
 const CH=[
  {s:'Before',t:'The hard part',d:'Gambling addiction took more from us than money. It hurt the people around us too.',ph:'In your words: what that time was like for each of you, as much as you want to share.',img:'1675306408031-a9aad9f23308',bg:'#ebe7e2',dbg:'#161412'},
  {s:'The turn',t:'Choosing to stop',d:'Recovery started with one decision, then the next one, then the one after that.',ph:'In your words: the moment or the person that helped you turn around.',img:'1765990604870-fffd6d5f3961',bg:'#e4e9e1',dbg:'#121612'},
@@ -1313,6 +1302,7 @@ function drawJ(){$('#jf').innerHTML=[['all','All'],['rec','Recovery'],['bld','Bu
 $('#jf').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){jf=b.dataset.j;drawJ()}});
 $('#jq').addEventListener('input',e=>{jq=e.target.value.trim().toLowerCase();drawJ()});
 
+$('#fnews').addEventListener('submit',e=>{e.preventDefault();const v=$('#fem').value.trim();if(!valid(v)){toast('Enter an email like name@example.com');$('#fem').focus();return}e.target.reset();toast('You\'re on the list (mockup, nothing was sent)')});
 const reader=$('#reader');let rIdx=0;
 function openPost(i){rIdx=i;const p=J[i];$('#rlab').textContent=TG[p.t][0]+' · '+p.d;
  $('#rbody').innerHTML=`<div class="cv"><img src="${U(p.img,1400)}" alt=""></div><span class="lbl ${TG[p.t][1]}">${TG[p.t][0]}</span><h2 class="serif" id="rtitle">${p.ttl}</h2><div class="small">By ${p.a} · ${p.d} · About 4 min read</div><p class="lede" style="margin-top:22px;color:var(--ink)">${p.ex}</p>
