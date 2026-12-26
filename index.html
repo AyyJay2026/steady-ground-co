@@ -108,17 +108,46 @@ body.mopen .mnav a{transform:none;opacity:1}
 html.js .rv:not(.in){opacity:0;transform:translateY(34px)}
 
 /* hero */
-.hero{position:relative;height:min(calc(100svh - 100px),860px);min-height:540px;overflow:hidden;background:#2a2018;color:#fff}
-.hero .ph{position:absolute;inset:-4%;transition:transform 1.2s var(--ease)}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(20 14 10/.72),rgb(20 14 10/.25) 55%,rgb(20 14 10/.05)),linear-gradient(0deg,rgb(20 14 10/.45),transparent 40%)}
-.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vw,96px)}
-.hero h1{max-width:11ch;font-size:clamp(46px,7vw,104px);line-height:.98;margin-bottom:18px;transition:transform 1.2s var(--ease)}
-.hero p{font-size:clamp(17px,1.5vw,21px);max-width:44ch;color:rgb(255 255 255/.88);margin-bottom:30px}
-.hero .eyebrow{color:rgb(255 255 255/.8);margin-bottom:18px}
-.hbtns{display:flex;flex-wrap:wrap;gap:12px}
-.hmeta{position:absolute;right:clamp(16px,3.5vw,48px);bottom:clamp(40px,7vw,96px);z-index:2;text-align:right;font-size:13px;color:rgb(255 255 255/.75);display:flex;flex-direction:column;gap:4px}
-@media(max-width:760px){.hmeta{display:none}}
+.hero{position:relative;height:min(calc(100svh - 100px),880px);min-height:580px;overflow:hidden;background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(18px,2.6vw,32px) clamp(16px,3.5vw,48px) clamp(22px,3vw,40px)}
+.hlines{position:absolute;inset:0;width:100%;height:100%;color:#fff;pointer-events:none}
+.dark .hlines{color:rgb(255 255 255/.06)}
+.htop,.hmid,.hfoot{position:relative;z-index:1}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--muted)}
+.htop .eyebrow{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hmid{--fs:min(16.5vh,8.2vw);font-size:var(--fs);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hrow{display:flex;align-items:center;gap:.085em;font-family:var(--serif);line-height:.8;letter-spacing:-.035em}
+.hw{display:block;padding:.08em 0}
+.pill{position:relative;display:block;flex:none;width:2.6em;height:.9em;border-radius:999px;overflow:hidden;background:#d6cbbd;transform:translateY(.03em);isolation:isolate}
+.pill video{position:absolute;top:0;left:50%;height:100%;width:max(100%,2.6em);object-fit:cover;object-position:74% 58%;transform:translateX(-50%) scale(1.04);transition:transform 1.2s var(--ease)}
+.pill .hair{position:absolute;inset:0;background:#b3a798;opacity:0;pointer-events:none}
+.pic{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;color:#fff;opacity:.9}
+.pic.l{left:clamp(14px,1.6vw,24px)}
+button.pic.r{right:clamp(10px,1.3vw,20px);width:40px;height:40px;margin-top:-20px;border:0;border-radius:50%;background:rgb(20 14 10/.22);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;opacity:1;transition:background .25s}
+button.pic.r:hover{background:rgb(20 14 10/.4)}
+button.pic.r:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button.pic.r svg{width:16px;height:16px}
+.hsub{font-family:var(--serif);font-size:.3em;line-height:1;color:var(--accent);margin-top:.5em;letter-spacing:-.01em}
+.hfoot{display:flex;align-items:flex-end;gap:clamp(18px,3vw,44px)}
+.hp{max-width:40ch;font-size:15.5px;line-height:1.5;color:var(--muted);margin:0}
+.hp .dc{float:left;font-family:var(--serif);font-size:3.25em;line-height:.88;margin:.04em .09em 0 -.02em;color:var(--ink);position:relative;top:-.16em}
+.hrule{flex:1;height:1px;background:var(--line2);align-self:center;min-width:24px}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px;flex:none}
+html.js .hero.pre .pill{width:.012em}
+html.js .hero.pre .hair{opacity:1}
+html.js .hero.pre :is(.htop,.hfoot,.hsub,.hlines,.pic){opacity:0}
+@media(max-width:720px){
+ .hero{height:auto;min-height:calc(100svh - 96px)}
+ .htop .hm{display:none}
+ .hmid{--fs:min(19vw,12vh);padding:28px 0}
+ .hrow{flex-direction:column;gap:.1em}
+ .pill{width:calc(100vw - 32px);height:calc((100vw - 32px)/2.05);transform:none}
+ .pill video{width:100%}
+ .hfoot{flex-direction:column;align-items:stretch;gap:18px}
+ .hrule{display:none}
+ .hbtns .btn{flex:1}
+ html.js .hero.pre .pill{width:calc(100vw - 32px);height:1.5px}
+}
 
 /* usp strip */
 .usp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
@@ -602,15 +631,19 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 
 <!-- HOME -->
 <section class="view" id="v-home">
-  <div class="hero" id="hero">
-    <div class="ph" id="heroph"><img src="https://images.unsplash.com/photo-1662038271111-5b1c0b4157e8?auto=format&fit=crop&w=2000&q=75" alt="A steaming white mug on a wooden table in front of a sunlit window" fetchpriority="high"></div>
-    <div class="wrap in">
-      <div class="eyebrow">Small-batch coffee · Founded in recovery</div>
-      <h1 id="herot">Good coffee. Greater purpose.</h1>
-      <p>One morning at a time. Roasted to order by two friends who know what a steady start is worth.</p>
-      <div class="hbtns"><a class="btn light mag" href="#shop" data-cursor="Shop">Shop coffee</a><a class="btn light ghost mag" href="#story" data-cursor="Read">Our story</a></div>
+  <div class="hero pre" id="hero">
+    <svg class="hlines" id="hlines" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="htop"><div class="eyebrow">Small-batch coffee · Founded in recovery</div><span class="hm">Roasted Mondays &amp; Thursdays · Pre-launch mockup</span></div>
+    <div class="hmid">
+      <h1 class="sr">One morning at a time.</h1>
+      <div class="hrow"><span class="hw" aria-hidden="true">One</span><span class="pill" id="pill"><video id="hvid" muted loop playsinline preload="auto" aria-hidden="true" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_034306_229eccbe-fd8f-40fb-8002-9868ef2bb1a8.mp4#t=0.1"></video><span class="hair"></span><svg class="pic l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 16h16M7 16a5 5 0 0 1 10 0M12 6V4M5.6 9.6 4.2 8.2M18.4 9.6l1.4-1.4M8 20h8"/></svg><button class="pic r" id="hplay" type="button" aria-label="Pause video"></button></span><span class="hw" aria-hidden="true">morning</span></div>
+      <div class="hsub" aria-hidden="true">at a time.</div>
     </div>
-    <div class="hmeta"><span>Roasted Mondays &amp; Thursdays</span><span>Pre-launch mockup</span></div>
+    <div class="hfoot">
+      <p class="hp"><span class="dc">G</span>ood coffee for a greater purpose. Roasted to order by two friends in recovery, one in Sacramento and one in Kentucky, who know what a steady start is worth.</p>
+      <i class="hrule" aria-hidden="true"></i>
+      <div class="hbtns"><a class="btn mag" href="#shop" data-cursor="Shop">Shop coffee</a><a class="btn ghost mag" href="#story" data-cursor="Read">Our story</a></div>
+    </div>
   </div>
   <div class="usp wrap" style="padding:0">
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 2-6 5-9z"/><path d="M12 21v-4"/></svg><div><strong>Roasted to order</strong><span>Ships within 3 days of roasting</span></div></div>
@@ -1048,11 +1081,37 @@ const step=()=>rail.querySelector('.tile').getBoundingClientRect().width+20;
 $('#rprev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:calm?'auto':'smooth'}));
 $('#rnext').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:calm?'auto':'smooth'}));
 
-/* hero parallax */
-const hero=$('#hero');
-if(fine&&!calm){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- $('#heroph').style.transform=`translate(${-x*26}px,${-y*18}px) scale(1.04)`;$('#herot').style.transform=`translate(${x*12}px,${y*8}px)`});
- hero.addEventListener('pointerleave',()=>{$('#heroph').style.transform='';$('#herot').style.transform=''})}
+/* hero: a hairline between the words opens into a window on the morning */
+const hero=$('#hero'),pill=$('#pill'),hv=$('#hvid'),hplay=$('#hplay');
+$('#hlines').innerHTML=Array.from({length:15},(_,i)=>{const y=880-i*58,a=(i*37)%90;return `<path d="M-60 ${y} C ${360+a} ${y-120-a}, ${820-a} ${y+90}, 1500 ${y-260-a*.6}" fill="none" stroke="currentColor" stroke-width="${(1.2+(i*7%10)*.27).toFixed(2)}" opacity="${(.55+(i*3%10)*.03).toFixed(2)}" vector-effect="non-scaling-stroke"/>`}).join('');
+const PAUSE='<svg viewBox="0 0 16 16" fill="#fff"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>',PLAY='<svg viewBox="0 0 16 16" fill="#fff"><path d="M4.5 2.8v10.4L13 8z"/></svg>';
+let hplaying=false;
+function setPlay(on){hplaying=on;if(on)hv.play().catch(()=>{});else hv.pause();hplay.innerHTML=on?PAUSE:PLAY;hplay.setAttribute('aria-label',on?'Pause video':'Play video')}
+hplay.addEventListener('click',()=>setPlay(!hplaying));
+setPlay(!calm);
+function heroReveal(){
+ if(calm||!hero.animate){hero.classList.remove('pre');return}
+ const mob=matchMedia('(max-width:720px)').matches;
+ hero.classList.remove('pre');const r=pill.getBoundingClientRect(),fs=parseFloat(getComputedStyle($('.hmid')).fontSize);
+ const O={duration:2100,fill:'both'},E=['cubic-bezier(.5,0,.3,1)','cubic-bezier(.45,0,.3,1)','cubic-bezier(.4,0,.2,1)'];
+ const anims=[];const go=(el,kf,o)=>anims.push(el.animate(kf,{...O,...o}));
+ if(mob){const H=r.height;go(pill,[{height:'1.5px'},{height:'1.5px',offset:.14,easing:E[0]},{height:H*.1+'px',offset:.3,easing:E[1]},{height:H*.55+'px',offset:.58,easing:E[2]},{height:H+'px'}]);
+  go(pill,[{clipPath:'inset(0 50% round 999px)'},{clipPath:'inset(0 0% round 999px)',offset:.14},{clipPath:'inset(0 0% round 999px)'}],{composite:'replace'})}
+ else{const W=r.width,H=r.height;go(pill,[{width:fs*.012+'px'},{width:fs*.012+'px',offset:.14,easing:E[0]},{width:fs*.16+'px',offset:.3,easing:E[1]},{width:H+'px',offset:.58,easing:E[2]},{width:W+'px'}]);
+  go(pill,[{clipPath:'inset(50% 0 round 999px)'},{clipPath:'inset(0% 0 round 999px)',offset:.14},{clipPath:'inset(0% 0 round 999px)'}])}
+ go(pill.querySelector('.hair'),[{opacity:1},{opacity:1,offset:.14},{opacity:0,offset:.3},{opacity:0}]);
+ go($('#hlines'),[{opacity:0},{opacity:0,offset:.45},{opacity:1,offset:.78},{opacity:1}]);
+ go($('.htop'),[{opacity:0,transform:'translateY(-140%)'},{opacity:0,transform:'translateY(-140%)',offset:.5,easing:'cubic-bezier(.2,.8,.2,1)'},{opacity:1,transform:'none',offset:.86},{opacity:1,transform:'none'}]);
+ go($('.hfoot'),[{opacity:0,transform:'translateY(60px)'},{opacity:0,transform:'translateY(60px)',offset:.52,easing:'cubic-bezier(.2,.8,.2,1)'},{opacity:1,transform:'none',offset:.9},{opacity:1,transform:'none'}]);
+ go($('.hsub'),[{opacity:0,transform:'translateY(.4em)'},{opacity:0,transform:'translateY(.4em)',offset:.55,easing:'cubic-bezier(.2,.8,.2,1)'},{opacity:1,transform:'none',offset:.9},{opacity:1,transform:'none'}]);
+ go($('.hrule'),[{transform:'scaleX(0)'},{transform:'scaleX(0)',offset:.4,easing:'cubic-bezier(.4,0,.2,1)'},{transform:'scaleX(1)',offset:.95},{transform:'scaleX(1)'}]);
+ pill.querySelectorAll('.pic').forEach(el=>go(el,[{opacity:0},{opacity:0,offset:.8},{opacity:1}]));
+ Promise.all(anims.map(a=>a.finished)).then(()=>anims.forEach(a=>a.cancel())).catch(()=>{});
+ addEventListener('resize',()=>anims.forEach(a=>a.finish()),{once:true});
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(heroReveal);
+if(fine&&!calm){hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;hv.style.transform=`translateX(calc(-50% + ${-x*18}px)) translateY(${-y*8}px) scale(1.08)`});
+ hero.addEventListener('pointerleave',()=>{hv.style.transform=''})}
 
 /* scroll parallax on images */
 function plx(){if(calm)return;$$('.plx').forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;img.style.transform=`translateY(${(k*-(+img.dataset.plx)*100).toFixed(1)}px) translateY(-6%)`})}
